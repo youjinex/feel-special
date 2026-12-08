@@ -1037,7 +1037,7 @@ const d=h('input',{type:'date',class:'fx-inp','aria-label':'날짜'}),tm=h('inpu
    const map=()=>{const l=A.trip?'':[C.area,A.place].filter(Boolean).join(' ');return l?'https://map.naver.com/p/search/'+encodeURIComponent(l):''};
    let sent=0;const pay=()=>{const p={k:sk,t:c.title||'',n:C.to||'',f:C.from||'',d:A.date||'',tm:A.time||'',p:A.place||'',pe:A.placeEm||'',a:C.area||'',tr:A.trip||'',te:A.tripEm||'',g:A.gift||'',ge:A.giftEm||'',m:note.value.trim()};Object.keys(p).forEach(k=>{if(!p[k])delete p[k]});return p};
    const rlink=()=>M.inviteUrl?M.inviteUrl:M.replyBase?M.replyBase+'#r-'+b32e(new TextEncoder().encode(JSON.stringify(pay()))):'';
-   const rshare=()=>({title:`${C.to||'친구'}님이 초대를 수락했어요`,desc:[A.date?fmt(A.date,A.time):'',A.trip||A.place||'',A.gift||''].filter(Boolean).join(' · '),url:rlink()||M.makerUrl||'',btn:'확정된 초대장 보기'});
+   const rshare=()=>({title:`${C.to||'친구'}님이 초대를 수락했어요`,desc:[A.date?fmt(A.date,A.time):'',A.trip||A.place||'',A.gift||''].filter(Boolean).join(' · '),url:rlink()||M.makerUrl||'',btn:'확정된 초대장 보기',kind:'ok'});
    const txt=()=>{const r=REP[sk]||REP.date,to=C.to||'나',m=note.value.trim(),rl=rlink(),vals=[A.date?fmt(A.date,A.time):'',A.trip?A.trip+(A.tripCode?' ('+A.tripCode+')':''):A.place?A.place+(C.area?' · '+C.area:''):'',A.gift||''],ic=r.mono?r.i:[r.i[0],A.tripEm||A.placeEm||r.i[1],A.giftEm||r.i[2]],o=[];const tl=c.title||'우리 약속';
     if(r.mono){o.push(`> ${to} accepted the invitation ✓`,`> ${tl}`);vals.forEach((x,j)=>{if(x)o.push(`> ${r.i[j]} : ${x}`)});if(m)o.push(`> msg   : ${m}`);if(rl)o.push('',rl)}
     else{o.push(`💌 ${to}님이 초대를 수락했어요`,tl,'');vals.forEach((x,j)=>{if(x)o.push(`${ic[j]} ${x}`)});if(m)o.push('','❄ 함께 온 메시지',m);if(rl)o.push('','확정된 초대장 보기',rl)}return o.join('\n')};
@@ -1111,8 +1111,8 @@ const dlP=Promise.resolve({save:async({filename,data})=>{const u=URL.createObjec
 const asP=Promise.resolve(true);
 let kP=null;const kakao=()=>kP||(kP=CFG.kakaoKey?new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://t1.kakaocdn.net/kakao_js_sdk/2.8.2/kakao.min.js';sc.crossOrigin='anonymous';sc.onload=()=>{try{if(!Kakao.isInitialized())Kakao.init(CFG.kakaoKey);ok(Kakao)}catch(e){no(e)}};sc.onerror=()=>no(new Error('sdk'));document.head.append(sc)}):Promise.reject(new Error('nokey')));
 if(CFG.kakaoKey)kakao().catch(()=>{});
-const IMG=new URL('thumb.jpg',MAKER).href;
-async function share({title,desc,url,btn}){try{const K=await kakao();K.Share.sendDefault({objectType:'feed',content:{title,description:desc||'',imageUrl:IMG,imageWidth:1200,imageHeight:630,link:{mobileWebUrl:url,webUrl:url}},buttons:[{title:btn,link:{mobileWebUrl:url,webUrl:url}}]});return'kakao'}catch(e){}
+const IMG=new URL('thumb.jpg',MAKER).href;const IMG_OK=new URL('thumb_ok.jpg',MAKER).href;
+async function share({title,desc,url,btn,kind}){try{const K=await kakao();K.Share.sendDefault({objectType:'feed',content:{title,description:desc||'',imageUrl:kind==='ok'?IMG_OK:IMG,imageWidth:1200,imageHeight:630,link:{mobileWebUrl:url,webUrl:url}},buttons:[{title:btn,link:{mobileWebUrl:url,webUrl:url}}]});return'kakao'}catch(e){}
  if(navigator.share){try{await navigator.share({title,text:desc?title+'\n'+desc:title,url});return'native'}catch(e){if(e&&e.name==='AbortError')return'abort'}}
  try{await navigator.clipboard.writeText([title,desc,url].filter(Boolean).join('\n'));return'copy'}catch(e){return'fail'}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1390,7 +1390,7 @@ function rsvp(g,p,o){o=o||{};const T=x=>String(x==null?'':x).slice(0,80);const e
  const dl=el('dl');const row=(k,v)=>{if(v){dl.append(el('dt','',k),el('dd','',v))}};row('언제',when);row(p.tr?'어디로':'먹을 거',T(p.tr?((p.te?p.te+' ':'')+p.tr):((p.pe?p.pe+' ':'')+(p.p||''))).trim());row('동네',p.tr?'':T(p.a));row('받고 싶은 거',T((p.ge?p.ge+' ':'')+(p.g||'')).trim());card.append(dl);
  if(p.m){const mm=el('div','rs-msg');mm.append(el('small','','함께 온 메시지'),document.createTextNode(T(p.m)));card.append(mm)}
  const url=o.url||(MAKER+location.hash);const kb=el('button','rs-kk');kb.type='button';const ic=el('span','kk-i');ic.innerHTML=FS.KKSVG;kb.append(ic,el('span','','카카오톡으로 공유하기'));
- kb.onclick=async()=>{const desc=[when,p.tr||p.p||'',p.g||''].filter(Boolean).join(' · ');if(typeof share==='function'){await share({title:`${T(p.n)||'친구'}님이 초대를 수락했어요`,desc,url,btn:'확정된 초대장 보기'});return}try{await navigator.clipboard.writeText(`💌 ${T(p.n)||'친구'}님이 초대를 수락했어요\n${desc}\n\n${url}`);kb.lastChild.textContent='복사됐어요. 카톡에 붙여넣어줘'}catch(e){kb.lastChild.textContent='복사가 안 돼요'}};
+ kb.onclick=async()=>{const desc=[when,p.tr||p.p||'',p.g||''].filter(Boolean).join(' · ');if(typeof share==='function'){await share({title:`${T(p.n)||'친구'}님이 초대를 수락했어요`,desc,url,btn:'확정된 초대장 보기',kind:'ok'});return}try{await navigator.clipboard.writeText(`💌 ${T(p.n)||'친구'}님이 초대를 수락했어요\n${desc}\n\n${url}`);kb.lastChild.textContent='복사됐어요. 카톡에 붙여넣어줘'}catch(e){kb.lastChild.textContent='복사가 안 돼요'}};
  const mk=el('a','rs-mk2','나도 초대장 만들기 →');mk.href=MAKER;mk.target='_blank';mk.rel='noopener';
  inn.append(card,kb,mk);wrap.append(inn);g.replaceChildren(wrap)}
 window.addEventListener('hashchange',()=>{if(/^#[ixr]-/.test(location.hash))location.reload()});
