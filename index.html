@@ -40,17 +40,17 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .top{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(10px,2vw,22px)}
 .brand{font:italic 400 28px/1 "Instrument Serif",Georgia,serif;margin:0 0 18px;letter-spacing:0}
 .top h1{font:800 clamp(34px,5.2vw,56px)/1.14 Pretendard,sans-serif;letter-spacing:-.035em;margin:0;text-wrap:balance}
-.lead{margin:14px 0 0;max-width:44ch;color:var(--mute);font-size:17px}
+.lead{margin:14px 0 0;max-width:44ch;color:var(--mute);font-size:17px;word-break:keep-all;text-wrap:balance}.lead span{display:block;text-wrap:balance}
 .wrap{max-width:1240px;margin:0 auto;padding:16px max(5vw,16px) 72px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:clamp(24px,4vw,56px);align-items:start}
 .pv{position:sticky;top:20px;grid-column:2;grid-row:1}
 .slip{grid-column:1;grid-row:1}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.pv{position:static;grid-column:1}.slip{grid-row:2}}
-.fresh .pv{display:none}.fresh .wrap{grid-template-columns:minmax(0,760px);justify-content:start}.fresh .slip{grid-row:auto}
+.fresh .pv{display:none}.fresh .wrap{grid-template-columns:minmax(0,760px);justify-content:center}.fresh .top{text-align:center}.fresh .lead{margin-left:auto;margin-right:auto;max-width:40em}.fresh .slip{grid-row:auto}
 </style>
 <header class="top">
 <p class="brand">Feel Special</p>
 <h1>받는 사람이 직접 고르는 초대장</h1>
-<p class="lead">사진이랑 취향만 적으면 돼요. 날짜, 장소, 선물은 친구가 고르고 마지막엔 초대장이 완성돼요.</p>
+<p class="lead"><span>링크 하나만 보내면 돼요.</span><span>친구가 날짜·메뉴·선물을 고르면 확정된 초대장이 완성돼요.</span></p>
 </header>
 <main class="wrap">
 
@@ -732,7 +732,7 @@ details.ed .sub{margin-bottom:0}
 
 <section class="card">
 <h2>어떤 날이야?</h2>
-<p class="sub">상황에 맞춰 대본이랑 화면 구성이 달라져요.</p>
+<p class="sub">고른 날에 맞춰 문구랑 화면이 바뀌어요.</p>
 <div class="occ" role="radiogroup" aria-label="어떤 날">
 <label><input type="radio" name="occ" value="생일"><span><i>🎂</i>생일</span></label>
 <label><input type="radio" name="occ" value="어버이날"><span><i>💐</i>어버이날</span></label>
@@ -744,7 +744,7 @@ details.ed .sub{margin-bottom:0}
 
 <section class="card">
 <h2>누구한테 보낼 거야?</h2>
-<p class="sub">취향을 자세히 적을수록 대본이 그 사람한테 딱 맞게 나와요.</p>
+<p class="sub">적어준 만큼 그 사람한테 맞는 문구가 나와요.</p>
 <p class="sample">지금 칸에 든 건 예시예요.</p>
 <div class="grid3">
 <label class="fld"><span>부를 이름</span><input name="name" maxlength="12"></label>
@@ -761,7 +761,7 @@ details.ed .sub{margin-bottom:0}
 
 <section class="card">
 <h2>친구 사진</h2>
-<p class="sub">1장부터 3장까지. 얼굴 잘 나온 사진이면 초대장이랑 트리 장식에 예쁘게 들어가요.</p>
+<p class="sub">최대 3장. 초대장 화면 곳곳에 들어가요.</p>
 <div class="drop" id="drop"></div>
 <input type="file" id="file" accept="image/*" multiple hidden>
 </section>
@@ -793,7 +793,7 @@ details.ed .sub{margin-bottom:0}
 
 <section class="card">
 <h2 id="mtitle">메뉴 후보</h2>
-<p class="sub" id="msub">친구한테 보여줄 메뉴를 5개까지 골라요. 안 고르면 관계랑 취향 보고 알아서 골라요.</p>
+<p class="sub" id="msub">친구한테 보여줄 메뉴, 최대 5개. 안 고르면 취향 보고 골라줘요.</p>
 <p class="mcount" id="mcount" aria-live="polite"></p>
 <div id="menu"></div>
 <div class="madd"><label class="fld"><span>목록에 없는 메뉴</span><input id="mcustom" maxlength="14" placeholder="예: 엄마표 김치찌개"></label><button type="button" class="ghost" id="maddb">추가</button></div>
@@ -801,7 +801,7 @@ details.ed .sub{margin-bottom:0}
 
 <section class="card" id="giftcard">
 <h2>선물 후보</h2>
-<p class="sub">친구가 이 중에서 하나 골라요. 4개까지 넣을 수 있어요.</p>
+<p class="sub">친구가 이 중 하나를 골라요. 최대 4개.</p>
 <div class="gseg" role="radiogroup" aria-label="선물 후보 정하는 방법">
 <label><input type="radio" name="gmode" value="pick"><span>추천에서 고르기</span></label>
 <label><input type="radio" name="gmode" value="own"><span>정해둔 게 있어</span></label>
@@ -821,14 +821,14 @@ details.ed .sub{margin-bottom:0}
 
 <section class="card" hidden>
 <h2>둘만 아는 퀴즈</h2>
-<p class="sub">본인 확인용이에요. 정답을 정해두면 틀렸을 때 다시 풀어야 하고, 안 정하면 아무거나 골라도 통과예요.</p>
+<p class="sub">본인 확인용 퀴즈예요. 정답을 정해두면 맞혀야 넘어가요.</p>
 <div id="quiz"></div>
 <button class="add" type="button" id="qadd">+ 퀴즈 추가</button>
 </section>
 
 <section class="card">
 <h2>템플릿</h2>
-<p class="sub">눌러서 고르면 오른쪽 미리보기가 바로 바뀌어요.</p>
+<p class="sub">초대장 분위기를 골라요.</p>
 <div class="themes" id="themes"></div>
 <div class="chr"><h3 class="chr-h">말랑 캐릭터 이미지 <small>선택</small></h3><p class="sub">말랑 템플릿에서 토끼 대신 이 캐릭터가 화면마다 나와요. 흰 배경은 자동으로 지워요.</p><div class="drop" id="chrs"></div><input type="file" id="chrfile" accept="image/*" multiple hidden></div>
 <div class="bgm"><label for="bgm">배경음악</label><div class="bgm-row"><select id="bgm"></select><button type="button" class="bgm-play" id="bgmplay" aria-label="미리듣기">▶</button></div><p class="sub" id="bgmcredit"></p></div>
@@ -1255,7 +1255,7 @@ for(const[id,arr,max,fn]of[['#drop',photos,3,proc]]){const dz=$(id);dz.addEventL
 
 /* 메뉴 */
 let mmode='';
-function drawMenu(){const tr=curSkin()==='resort';mmode=tr?'trip':'menu';if(tr)return drawDest();$('#mtitle').textContent='메뉴 후보';$('#msub').textContent='친구한테 보여줄 메뉴를 5개까지 골라요. 안 고르면 관계랑 취향 보고 알아서 골라요.';$('#mcustom').placeholder='예: 엄마표 김치찌개';$('#mcustom').previousElementSibling.textContent='목록에 없는 메뉴';const box=$('#menu');box.replaceChildren();const groups=custom.length?[...MENU,['직접 추가',custom.map(n=>[n,'🍽️'])]]:MENU;const full=menu.length>=5;
+function drawMenu(){const tr=curSkin()==='resort';mmode=tr?'trip':'menu';if(tr)return drawDest();$('#mtitle').textContent='메뉴 후보';$('#msub').textContent='친구한테 보여줄 메뉴, 최대 5개. 안 고르면 취향 보고 골라줘요.';$('#mcustom').placeholder='예: 엄마표 김치찌개';$('#mcustom').previousElementSibling.textContent='목록에 없는 메뉴';const box=$('#menu');box.replaceChildren();const groups=custom.length?[...MENU,['직접 추가',custom.map(n=>[n,'🍽️'])]]:MENU;const full=menu.length>=5;
  for(const[g,items]of groups){const w=document.createElement('div');w.className='mgrp';const h3=document.createElement('h3');h3.textContent=g;const t=document.createElement('div');t.className='mtiles';
   for(const[n,e]of items){const on=menu.includes(n);const b=document.createElement('button');b.type='button';b.className='mtile';b.setAttribute('aria-pressed',String(on));b.disabled=full&&!on;const i=document.createElement('i');i.textContent=e;i.setAttribute('aria-hidden','true');const sp=document.createElement('span');sp.textContent=n;b.append(i,sp);
    b.onclick=()=>{if(menu.includes(n))menu=menu.filter(x=>x!==n);else if(menu.length<5)menu.push(n);menuChanged()};t.append(b)}
