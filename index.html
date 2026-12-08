@@ -1170,7 +1170,7 @@ function copy(sk,v){
  };
  const c=JSON.parse(JSON.stringify(V[sk]));
  if(pol&&!['lux','vn','resort'].includes(sk)){Object.assign(c.intro,{t:v.occ==='어버이날'?`${who} 사랑해요`:who,s:'작은 초대장 하나 만들어봤어요',btn:'열어보기'});Object.assign(c.ask,{t:'이번에 저랑 맛있는 거 드시러 가실래요?',yes:'좋아요',no:'다음에',after:'감사해요',afterSub:'잘 모실게요',afterBtn:'다음',taunts:['에이 그래도요','한 번만 더 생각해 주세요']});Object.assign(c.date,{t:'언제가 편하세요?',s:'',btn:'이 날'});Object.assign(c.place,{t:'뭐 드시고 싶으세요?',s:'',btn:'이걸로'});Object.assign(c.gift,{t:'요즘 갖고 싶으신 거 있으세요?',s:'',free:'다른 거 적기',btn:'이걸로'});Object.assign(c.candle,{t:'촛불 불어주세요',s:'소원도 빌고요',done:'건강하세요'});c.invite.closing=note||'그날 뵐게요'}
- if(!note&&!['ascii','lux'].includes(sk))c.invite.closing=closeOf(v,sk);
+ if(!note&&sk!=='ascii'&&!(sk==='lux'&&pol))c.invite.closing=closeOf(v,sk);
  c.place={...c.place,...opt.place};c.gift={...c.gift,...opt.gift};
  return c;
 }
