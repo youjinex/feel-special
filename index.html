@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8C%3C/text%3E%3C/svg%3E">
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Black+Han+Sans&family=Diphylleia&family=Do+Hyeon&family=Gaegu:wght@700&family=Gasoek+One&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Urbanist:wght@300;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Hahmlet:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600;700&family=Pinyon+Script&family=Playfair+Display:ital,wght@1,400&family=Instrument+Serif:ital@1&family=Jua&family=Kirang+Haerang&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Black+Han+Sans&family=Diphylleia&family=Do+Hyeon&family=Gaegu:wght@700&family=Gasoek+One&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Urbanist:wght@300;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Hahmlet:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600;700&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@1,400&family=Instrument+Serif:ital@1&family=Jua&family=Kirang+Haerang&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <style>
@@ -373,35 +373,48 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .xm-post{position:absolute;right:-74px;top:-8px;width:132px;opacity:.9;transform:rotate(8deg);pointer-events:none}
 .xm-inv-post{position:absolute;right:-14px;top:-22px;width:118px;transform:rotate(10deg);opacity:.85;pointer-events:none;z-index:2}
 
-/* 화이트 럭셔리 */
-[data-s=lux]{background:#f6f1e7;color:#4a3d2a;font-family:"Gowun Batang",serif;background-image:repeating-linear-gradient(45deg,#0000000a 0 1px,transparent 1px 6px)}
-[data-s=lux] .fx-card{background:#fffdf8;padding:36px 24px 28px;box-shadow:0 12px 30px -14px #8a6d3b66;outline:1px solid #c9a96e;outline-offset:-10px;max-width:330px}
-[data-s=lux] .fx-t{font:400 24px/1.4 Diphylleia,"Gowun Batang",serif}
-[data-s=lux] .fx-s{font-size:14px;color:#7d6a4c}
-[data-s=lux] .fx-btn{background:none;border:1px solid #b08d57;color:#6b5530;border-radius:0;letter-spacing:.04em}
-[data-s=lux] .fx-btn.go{background:#b08d57;color:#fff}
-[data-s=lux] .fx-grid{grid-template-columns:1fr;gap:0}
-[data-s=lux] .fx-opt{background:none;border:0;border-bottom:1px solid #e3d5bb;border-radius:0;min-height:54px}
 
-[data-s=lux] .fx-opt[aria-pressed=true]{background:#f3ead8}
-[data-s=lux] .fx-inp{border:0;border-bottom:1px solid #b08d57;background:none;border-radius:0;font-family:inherit}
-[data-s=lux] .fx-inv{background:#fffdf8;padding:34px 24px 26px;text-align:center;outline:1px solid #c9a96e;outline-offset:-10px;box-shadow:0 0 0 1px #e6d7b8,0 12px 30px -14px #8a6d3b66}
-[data-s=lux] .fx-inv h4{font-family:Diphylleia,serif;font-size:26px;color:#8a6a3a}
-[data-s=lux] .fx-kv{text-align:left}
-[data-s=lux] .fx-head{border-radius:50%;border:0;outline:1px solid #b08d57;outline-offset:3px;box-shadow:none}
-[data-s=lux] .fx-id{border-bottom:1px solid #e3d5bb}[data-s=lux] .fx-id img{border-radius:50%}
-.lx-env{position:relative;width:260px;height:172px;margin-top:46px}
-.lx-env::before{content:"";position:absolute;inset:0;background:#ece2cf;z-index:2;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);box-shadow:0 12px 24px -12px #6b5530}
-.lx-let{position:absolute;left:14px;right:14px;top:8px;height:154px;background:#fffdf8;border:1px solid #d8c7a5;z-index:1;display:flex;align-items:center;justify-content:center;transition:transform .8s .25s ease}
-.lx-let img{width:80px;height:100px;border-radius:50%;object-fit:cover;outline:1px solid #b08d57;outline-offset:4px}
-.lx-flap{position:absolute;inset:0;background:#e2d4b9;clip-path:polygon(0 0,100% 0,50% 56%);transform-origin:top;transition:transform .6s;z-index:3}
-.lx-seal{position:absolute;left:50%;top:56%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#a8414c,#7a2530);color:#f3d9a4;display:flex;align-items:center;justify-content:center;font:700 20px "Gowun Batang",serif;z-index:4;box-shadow:0 2px 4px #0004;transition:opacity .3s}
-.lx-env.open .lx-flap{transform:rotateX(180deg);z-index:0}
-.lx-env.open .lx-seal{opacity:0}
-.lx-env.open .lx-let{transform:translateY(-62%);z-index:3}
 
 /* 휴양지 탑승권 */
 /* 여행: 기내 창문 + 글래스 UI (흐린 사진 위 유리 카드) */
+/* 버건디 럭셔리 */
+[data-s=lux]{background:repeating-linear-gradient(135deg,#ffffff07 0 1px,transparent 1px 5px),radial-gradient(120% 75% at 50% 0,#7c1a25 0,#5c1018 48%,#3a070d 100%);color:#5a0f17;font-family:"Noto Serif KR",serif;letter-spacing:-.01em}
+[data-s=lux] .fx-card,[data-s=lux] .fx-inv{position:relative;background:#f6eee2;background-clip:padding-box;border:11px solid transparent;border-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2730%27%20height%3D%2730%27%20viewBox%3D%270%200%2030%2030%27%3E%3Cg%20fill%3D%27%23f6eee2%27%3E%3Crect%20x%3D%275%27%20y%3D%275%27%20width%3D%2720%27%20height%3D%2720%27/%3E%3Ccircle%20cx%3D%2715%27%20cy%3D%275%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%2715%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%2715%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%2715%27%20cy%3D%2725%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%275%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%275%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%2725%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%2725%27%20r%3D%275%27/%3E%3C/g%3E%3Cg%20fill%3D%27%235a0f17%27%20fill-opacity%3D%27.55%27%3E%3Ccircle%20cx%3D%2715%27%20cy%3D%274%27%20r%3D%271.5%27/%3E%3Ccircle%20cx%3D%274%27%20cy%3D%2715%27%20r%3D%271.5%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2715%27%20r%3D%271.5%27/%3E%3Ccircle%20cx%3D%2715%27%20cy%3D%2726%27%20r%3D%271.5%27/%3E%3Ccircle%20cx%3D%274%27%20cy%3D%274%27%20r%3D%271.5%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%274%27%20r%3D%271.5%27/%3E%3Ccircle%20cx%3D%274%27%20cy%3D%2726%27%20r%3D%271.5%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2726%27%20r%3D%271.5%27/%3E%3C/g%3E%3C/svg%3E") 10 round;border-radius:0;box-shadow:0 18px 40px -16px #000a;max-width:330px}
+[data-s=lux] .fx-card{padding:30px 22px 26px}
+[data-s=lux] .fx-card::before,[data-s=lux] .fx-inv::before{content:"";position:absolute;inset:6px;border:1px solid #c9a15a99;pointer-events:none}
+[data-s=lux] .fx-t{font:600 22px/1.45 "Noto Serif KR",serif;color:#5a0f17;letter-spacing:-.02em}
+[data-s=lux] .fx-s{font-size:13.5px;color:#8a5a4a}
+[data-s=lux] .fx-btn{background:none;border:1px solid #6b1520;color:#6b1520;border-radius:2px;font-family:"Noto Serif KR",serif;letter-spacing:.06em}
+[data-s=lux] .fx-btn.go{background:#6b1520;color:#f6eee2;border-color:#6b1520;box-shadow:inset 0 0 0 1px #c9a15a88}
+[data-s=lux] .fx-grid{grid-template-columns:1fr;gap:0}
+[data-s=lux] .fx-opt{background:none;border:0;border-bottom:1px solid #e2cfb3;border-radius:0;min-height:52px;color:#5a0f17}
+[data-s=lux] .fx-opt[aria-pressed=true]{background:#efe0cb;box-shadow:inset 3px 0 0 #b0822f}
+[data-s=lux] .fx-inp{border:0;border-bottom:1px solid #6b1520;background:none;border-radius:0;font-family:inherit;color:#5a0f17}
+[data-s=lux] .fx-inv{padding:30px 22px 44px;text-align:center;margin-bottom:30px;border:0;border-image:none;background:#fbf6ee;box-shadow:0 0 0 1px #c9a15a,0 0 0 4px #fbf6ee,0 0 0 5px #c9a15a88,0 10px 24px -12px #5a0f1780}
+[data-s=lux] .fx-inv::before{display:none}
+[data-s=lux] .fx-inv::after{content:"";position:absolute;left:50%;bottom:-38px;width:58px;height:58px;transform:translateX(-50%);border-radius:47% 53% 49% 51%/53% 47% 52% 48%;background:radial-gradient(circle at 36% 30%,#f7e2a6 0,#d9b062 34%,#b0822f 68%,#7d5a1d 100%);box-shadow:inset 0 0 0 5px #00000012,inset 0 0 0 7px #f7e2a655,0 6px 14px #0007}
+[data-s=lux] .fx-inv h4{font:600 22px/1.3 "Noto Serif KR",serif;color:#5a0f17;letter-spacing:.12em;margin-top:4px}
+[data-s=lux] .fx-inv h4::before{content:"You're Invited";display:block;font:400 34px/1.1 "Pinyon Script",cursive;letter-spacing:0;color:#7a1a25;margin-bottom:8px}
+[data-s=lux] .fx-inv h4::after{content:"— ✦ —";display:block;font-size:11px;letter-spacing:.3em;color:#b0822f;margin-top:8px}
+[data-s=lux] .fx-kv{text-align:left}
+[data-s=lux] .fx-kv dt{font-size:11.5px;letter-spacing:.18em;color:#a37a36}
+[data-s=lux] .fx-kv dd{color:#4a0c13;font-weight:600}
+[data-s=lux] .fx-close{font-style:italic;color:#7a1a25}
+[data-s=lux] .fx-head{border-radius:50%;border:0;outline:1.5px solid #b0822f;outline-offset:3px;box-shadow:none}
+[data-s=lux] .fx-id{border-bottom:1px solid #e2cfb3}
+[data-s=lux] .fx-id img{border-radius:50%}
+.lx-hero{display:flex;flex-direction:column;align-items:center;margin-top:30px}
+.lx-script{margin:0 0 18px;font:400 46px/1 "Pinyon Script",cursive;color:#e6c27a;text-shadow:0 2px 10px #0006}
+.lx-env{position:relative;width:272px;height:178px}
+.lx-env::before{content:"";position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(135deg,#ffffff0a 0 1px,transparent 1px 4px),linear-gradient(160deg,#8a1f2b,#5e111a);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);box-shadow:0 16px 30px -12px #000}
+.lx-let{position:absolute;left:14px;right:14px;top:8px;height:160px;background:#f6eee2;z-index:1;display:flex;align-items:center;justify-content:center;transition:transform .8s .25s ease}
+.lx-let img{width:82px;height:102px;border-radius:50%;object-fit:cover;outline:1.5px solid #b0822f;outline-offset:4px}
+.lx-flap{position:absolute;inset:0;background:repeating-linear-gradient(135deg,#ffffff0a 0 1px,transparent 1px 4px),linear-gradient(180deg,#7a1925,#651420);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .6s;z-index:3;filter:drop-shadow(0 4px 4px #0005)}
+.lx-seal{position:absolute;left:50%;top:56%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:47% 53% 49% 51%/53% 47% 52% 48%;background:radial-gradient(circle at 36% 30%,#f7e2a6 0,#d9b062 34%,#b0822f 68%,#7d5a1d 100%);color:#7a5418;display:flex;align-items:center;justify-content:center;font:600 21px "Noto Serif KR",serif;text-shadow:0 1px 0 #f7e2a6;box-shadow:inset 0 0 0 5px #00000014,inset 0 0 0 7px #f7e2a655,0 6px 12px #0007;z-index:4;transition:opacity .3s}
+.lx-env.open .lx-flap{transform:rotateX(180deg);z-index:0}
+.lx-env.open .lx-seal{opacity:0}
+.lx-env.open .lx-let{transform:translateY(-62%);z-index:3}
+[data-s=lux] .fx-done .fx-ok{color:#5a0f17}
 [data-s=resort]{background:#0a1d3b;color:#fff;font-family:Pretendard,sans-serif}
 .tr-bg{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 80% at 50% 18%,#2a5a98 0,#11305c 52%,#07142b 100%)}
 .tr-bg>img{position:absolute;left:-60px;top:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(42px) saturate(1.25) brightness(.72)}
@@ -845,7 +858,7 @@ details.ed .sub{margin-bottom:0}
 
 <script id="engine">
 window.FS=(()=>{
-const SK={date:{n:'데이트 신청 카드',e:'💌'},vn:{n:'핑크 게임기',e:'🎮'},island:{n:'픽셀 섬',e:'🏝️'},maltang:{n:'말랑 캐릭터',e:'🐰'},ascii:{n:'블랙 아스키',e:'>_'},xmas:{n:'럭셔리 크리스마스',e:'🎄'},lux:{n:'화이트 럭셔리',e:'✉️'},resort:{n:'여행',e:'✈️'},stadium:{n:'스타디움 전광판',e:'⚾'}};
+const SK={date:{n:'데이트 신청 카드',e:'💌'},vn:{n:'핑크 게임기',e:'🎮'},island:{n:'픽셀 섬',e:'🏝️'},maltang:{n:'말랑 캐릭터',e:'🐰'},ascii:{n:'블랙 아스키',e:'>_'},xmas:{n:'럭셔리 크리스마스',e:'🎄'},lux:{n:'버건디 럭셔리',e:'✉️'},resort:{n:'여행',e:'✈️'},stadium:{n:'스타디움 전광판',e:'⚾'}};
 function h(t,p,...k){const e=document.createElement(t);for(const[a,v]of Object.entries(p||{})){if(v==null||v===false)continue;if(a==='class')e.className=v;else if(a.slice(0,2)==='on')e.addEventListener(a.slice(2),v);else e.setAttribute(a,v===true?'':v)}for(const c of k.flat(9)){if(c==null||c===false||c==='')continue;e.append(c instanceof Node?c:String(c))}return e}
 const SIL=c=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="${c}"/><circle cx="100" cy="84" r="38" fill="#fff" opacity=".75"/><path d="M34 200c4-46 32-68 66-68s62 22 66 68z" fill="#fff" opacity=".75"/></svg>`);
 const PH=[SIL('#f3a3bd'),SIL('#a3c3f3'),SIL('#b5dfa2')];
@@ -982,7 +995,7 @@ function mount(root,C,M,start){
   if(sk==='maltang'){if(st!=='intro')return null;const c=h('div',{class:'mt-cush'});if(REAL)c.append(h('img',{src:P[0].head,alt:''}));else c.innerHTML=MHEART;return h('div',{class:'mt-hero'},peek(),c)}
   if(sk==='ascii'){if(st==='intro'){const pre=h('pre',{class:'as-art','aria-label':'사진으로 만든 아스키 초상화'});asciiOf(P[0].head,46,pre);return pre}if(st==='ask')return h('pre',{class:'as-art sm','aria-hidden':'true'},HEART);return null}
   if(sk==='xmas'&&st==='intro'){const sp=h('div',{class:'xm-stamp'});if(REAL)sp.append(h('img',{src:P[0].head,alt:''}));else sp.innerHTML=HOUSE;const po=h('div',{class:'xm-post'});po.innerHTML=POST(C.fixedDate);sp.append(po);return h('div',{class:'xm-hero'},h('p',{class:'xm-script'},'Merry',h('span',{},'Christmas')),h('p',{class:'xm-sub'},`for ${C.to||'you'}`),sp)}
-  if(sk==='lux'&&st==='intro')return h('div',{class:'lx-env'},h('div',{class:'lx-let'},h('img',{src:P[0].head,alt:''})),h('div',{class:'lx-flap'}),h('span',{class:'lx-seal'},(C.from||'F').trim().slice(0,1)));
+  if(sk==='lux'&&st==='intro')return h('div',{class:'lx-hero'},h('p',{class:'lx-script'},"You're Invited"),h('div',{class:'lx-env'},h('div',{class:'lx-let'},h('img',{src:P[0].head,alt:''})),h('div',{class:'lx-flap'}),h('span',{class:'lx-seal'},(C.from||'F').trim().slice(0,1))));
   if(sk==='resort'&&st==='intro'){const gl=h('div',{class:'tr-gl'});if(REAL)gl.append(h('img',{src:P[0].full,alt:''}));else[[10,62,120,40],[60,72,150,46],[-10,82,170,50]].forEach(([x,y,w,hh],k)=>gl.append(h('i',{class:'cl',style:`left:${x}%;top:${y}%;width:${w}px;height:${hh}px;animation-delay:-${k*4}s`})));
    gl.append(h('div',{class:'tr-inf'},h('div',{class:'rw'},h('div',{},'FROM',h('b',{},C.from||'ME')),h('span',{style:'font-size:16px'},'✈'),h('div',{},'TO',h('b',{},'???'))),h('hr'),h('div',{class:'g'},h('div',{},'SEAT',h('b',{},'1A')),h('div',{},'GATE',h('b',{},'B')),h('div',{},'FLIGHT',h('b',{},fno())),h('div',{},'DATE',h('b',{},C.fixedDate?C.fixedDate.slice(5).replace('-','.'):'TBD'))),h('div',{class:'bc'})));
    return h('div',{class:'tr-hero'},h('div',{class:'tr-win'},gl),h('p',{class:'tr-big'},'WHERE TO',h('br'),'NEXT?'))}
