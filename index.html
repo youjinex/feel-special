@@ -898,7 +898,8 @@ details.ed .sub{margin-bottom:0}
 <label class="fld"><span>부르는 말</span><select name="ho"><option value="auto">자동</option><option value="ya">이름+야</option><option value="name">이름만</option><option value="오빠">오빠</option><option value="언니">언니</option><option value="형">형</option><option value="누나">누나</option><option value="자기">자기</option><option value="custom">직접 쓰기</option></select></label>
 <label class="fld" id="hocf" hidden><span>이렇게 불러줘</span><input name="hoc" maxlength="10" placeholder="예: 민준 오빠"></label>
 </div>
-<label class="fld mt"><span>취향·특징</span><textarea name="taste" maxlength="300" placeholder="요즘 빠진 거, 좋아하는 음식, 못 먹는 거, 말버릇 같은 거"></textarea></label>
+<label class="fld mt"><span>요즘 빠져 있는 거 <small>선택</small></span><textarea name="taste" maxlength="200" rows="2" placeholder="예: 마라탕, 고양이, 헬스, 아이돌"></textarea></label>
+<p class="hint">적어준 단어가 '싫어' 버튼 문구랑 메뉴·선물 추천에 들어가요</p>
 <label class="fld mt"><span>보내는 사람 (나)</span><input name="from" maxlength="12" placeholder="내 이름" autocomplete="off"></label>
 </section>
 
@@ -1278,7 +1279,9 @@ const GIFT=[['액세서리',[['목걸이','📿','매일 하고 다니게'],['�
 const GONE=n=>{for(const[,it]of GIFT)for(const g of it)if(g[0]===n)return{name:g[0],emoji:g[1],desc:g[2]};return{name:n,emoji:'🎁',desc:''}};
 const DONE=n=>{for(const[,it]of DEST)for(const d of it)if(d[0]===n)return{name:d[0],code:d[1],tz:d[2],fly:d[3],emoji:d[4]};return{name:n,code:'',tz:'Asia/Seoul',fly:'',emoji:'📍'}};
 const EMO=n=>{for(const[,it]of MENU)for(const[a,e]of it)if(a===n)return e;return'🍽️'};
-function defaultMenu(v){const spicy=/매운\s*거\s*(하나도\s*)?못|맵찔|매운거\s*못|안\s*매운/.test(v.taste);const rel=v.rel;let m=rel==='부모님'||v.occ==='어버이날'?['한정식','한우','갈비','회·오마카세','초밥']:rel==='연인'||rel==='썸'||v.occ==='기념일'?['파스타','스테이크','회·오마카세','와인바','디저트 카페']:rel==='직장 동료'?['한우','초밥','파스타','이자카야','브런치']:['삼겹살','곱창·막창','파스타','초밥','이자카야'];if(spicy)m=m.filter(x=>!['마라탕·훠궈','떡볶이','쭈꾸미'].includes(x));return m}
+function tasteKws(v){return String(v.taste||'').split(/[,，、·\/\n]+|\s{2,}|(?:이랑|하고)\s+|\s(?:그리고|랑)\s/).map(x=>x.trim().replace(/(좋아함|좋아해|좋아하는|덕질|중독)$/,'').trim()).filter(x=>x&&x.length<=8&&x.split(' ').length<=2)}
+function tasteKw(v){return tasteKws(v)[0]||''}
+function defaultMenu(v){const spicy=/매운\s*거\s*(하나도\s*)?못|맵찔|매운거\s*못|안\s*매운/.test(v.taste);const rel=v.rel;let m=rel==='부모님'||v.occ==='어버이날'?['한정식','한우','갈비','회·오마카세','초밥']:rel==='연인'||rel==='썸'||v.occ==='기념일'?['파스타','스테이크','회·오마카세','와인바','디저트 카페']:rel==='직장 동료'?['한우','초밥','파스타','이자카야','브런치']:['삼겹살','곱창·막창','파스타','초밥','이자카야'];if(spicy)m=m.filter(x=>!['마라탕·훠궈','떡볶이','쭈꾸미'].includes(x));const ks=tasteKws(v),all=MENU.flatMap(([,a])=>a.map(([n])=>n));const hit=all.filter(n=>n.split('·').some(pt=>ks.some(k=>k.length>=2&&(k.includes(pt)||pt.includes(k)))));if(hit.length)m=[...hit,...m.filter(x=>!hit.includes(x))].slice(0,5);return m}
 function slotCfg(){return dmode==='slots'&&dsl.dates.length?{dates:[...dsl.dates].sort(),times:FS.BK.filter(k=>dsl.times.includes(k))}:null}
 function giftOpts(){if(gmode==='own'){const o=gown.filter(r=>r.name.trim()||r.img).slice(0,4).map((r,k)=>({name:r.name.trim().slice(0,20)||`후보 ${k+1}`,desc:'',emoji:r.img?'':'🎁',img:r.img||''}));return o.length?o:null}return gifts.length?gifts.slice(0,4).map(GONE):null}
 function tripOpts(){return(dests.length?dests:read().occ==='여행'?['제주','부산','강릉','도쿄']:['도쿄','다낭','파리','제주']).slice(0,4).map(DONE)}
@@ -1352,7 +1355,7 @@ function copy(sk,v){
  };
  const c=JSON.parse(JSON.stringify(V[sk]));
  if(pol&&!['lux','vn','resort'].includes(sk)){Object.assign(c.intro,{t:v.occ==='어버이날'?`${who} 사랑해요`:who,s:'작은 초대장 하나 만들어봤어요',btn:'열어보기'});Object.assign(c.ask,{t:'이번에 저랑 맛있는 거 드시러 가실래요?',yes:'좋아요',no:'다음에',after:'감사해요',afterSub:'잘 모실게요',afterBtn:'다음',taunts:['에이 그래도요','한 번만 더 생각해 주세요']});Object.assign(c.date,{t:'언제가 편하세요?',s:'',btn:'이 날'});Object.assign(c.place,{t:'뭐 드시고 싶으세요?',s:'',btn:'이걸로'});Object.assign(c.gift,{t:'요즘 갖고 싶으신 거 있으세요?',s:'',free:'다른 거 적기',btn:'이걸로'});Object.assign(c.candle,{t:'촛불 불어주세요',s:'소원도 빌고요',done:'건강하세요'});if(c.quiz&&sk!=='ascii')Object.assign(c.quiz,{lead:'잠깐 퀴즈 하나만 풀어주세요',ok:'정답이에요',ng:'다시 한 번 골라주세요'});c.invite.closing=note||'그날 뵐게요'}
- if(!note&&sk!=='ascii'&&!(sk==='lux'&&pol))c.invite.closing=closeOf(v,sk);
+ if(!note&&sk!=='ascii'&&!(sk==='lux'&&pol))c.invite.closing=closeOf(v,sk);{const kw=tasteKw(v);if(kw&&!pol&&c.ask&&!['vn','lux','ascii'].includes(sk))c.ask.taunts=[`${kw}보다 내가 별로야?`,...(c.ask.taunts||[])].slice(0,5)}
  if(v.occ==='여행'&&sk!=='resort'){c.trip=sk==='vn'?{who:'집사',t:'이번엔 여행 코스로 준비했습니다',s:'어디로 모실까요?',btn:'여기로'}:pol||sk==='lux'?{t:'어디로 모시고 갈까요?',s:'',btn:'여기로'}:{t:'어디로 떠날까?',s:'제일 끌리는 데로 골라줘',btn:'여기로'};if(c.ask&&!pol&&/먹|밥/.test(c.ask.t||''))c.ask={...c.ask,t:'나랑 여행 갈래?'};if(pol)c.ask={...c.ask,t:'저랑 같이 여행 가실래요?'}}
  c.place={...c.place,...opt.place};c.gift={...c.gift,...opt.gift};
  return c;
@@ -1374,7 +1377,7 @@ function prompt(v,base){
 상황: ${v.occ} / 이름: ${v.name||'(없음)'} / 관계: ${v.rel} / 나이: ${v.age||'모름'}
 부르는 말: ${callOf(v).call} (대사에서 받는 사람을 부를 땐 이 말 그대로만 써. 이름+아/야로 바꾸지 마)
 보내는 사람: ${v.from||'나'}
-취향·특징: ${v.taste||'없음'}
+요즘 빠져 있는 거: ${v.taste||'없음'}
 지역: ${v.area||'미정'} / 1인 예산: ${v.budget||'미정'}
 날짜: ${v.date?'정해짐 '+v.date:'받는 사람이 고름'}
 ${base.steps.includes('trip')?'여행지 후보(보내는 사람이 고름, 받는 사람이 하나 고름): '+base.trip.options.map(o=>o.name).join(', '):'메뉴 후보(보내는 사람이 고름): '+base.place.options.map(o=>o.name).join(', ')}
@@ -1394,7 +1397,7 @@ ${TONE}
 - quiz.items를 쓴다면 type은 "mc", 답이 뭐든 통과하는 장난 질문으로 1~2개.
 - runaway(아니오 버튼 도망)는 장난이 통하는 사이일 때만 true.
 - invite.closing에 {time}을 쓰면 실제 약속 시간으로 바뀜. invite.closing은 관계·상황에 맞춘 한 줄로: 연인은 다정하게, 친구·형제는 장난스럽게, 썸은 살짝 티 나게, 부모님·직장 동료는 존댓말. '나 엄청 기대하는 중'처럼 아무한테나 쓸 수 있는 말 금지.
-${v.date?'':'- 날짜가 아직 안 정해졌어. intro·ask·after에서 \'그날\', \'그날 저녁\', \'시간 비워놨지\'처럼 날짜가 정해진 것 같은 말 금지. 날짜는 date 화면에서 받는 사람이 고름.\n'}- "reason" 키에 이렇게 쓴 이유 한 줄.
+${v.date?'':'- 날짜가 아직 안 정해졌어. intro·ask·after에서 \'그날\', \'그날 저녁\', \'시간 비워놨지\'처럼 날짜가 정해진 것 같은 말 금지. 날짜는 date 화면에서 받는 사람이 고름.\n'}${v.taste?'- 요즘 빠져 있는 거에 적힌 단어는 꼭 눈에 보이게 써: ask.taunts 중 하나에 그 단어를 그대로 넣고(예: "마라탕 사줄게 다시 생각해봐"), place.options desc 한 곳, 선물을 새로 제안할 땐 그 단어와 관련된 물건 하나. 억지로 모든 문장에 넣지는 마.\n':''}- "reason" 키에 이렇게 쓴 이유 한 줄.
 
 [기본 대본]
 ${JSON.stringify(b)}`;
