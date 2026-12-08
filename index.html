@@ -676,7 +676,7 @@ label.slot:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .tchips button{min-height:42px;border:0;border-radius:12px;background:var(--fill);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 .tchips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 #dsum{margin:12px 0 0 2px}
-.gseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin-bottom:18px;border-radius:16px;background:var(--fill)}
+.gseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;margin-bottom:18px;border-radius:16px;background:var(--fill)}
 .gseg label{position:relative}
 .gseg input{position:absolute;opacity:0;pointer-events:none}
 .gseg span{display:block;padding:11px 8px;border-radius:12px;text-align:center;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
@@ -997,9 +997,9 @@ function mount(root,C,M,start){
   ask(){const c=L('ask');const t=T(c.t),s=Sb(c.s);const tz=c.taunts&&c.taunts.length?c.taunts:['진짜?','다시 생각해봐'];let n=0;const box=h('div',{class:'fx-a'});
    const yes=B(c.yes||'응','go',()=>{yes.disabled=true;no.disabled=true;burst();if(c.after){t.textContent=c.after;s.textContent=c.afterSub||'';yes.style.transform='';no.remove();box.replaceChildren(B(c.afterBtn||'다음','go',next))}else setTimeout(next,900)});
    const no=B(c.no||'싫어','no fx-no');
-   if(C.runaway){const flee=e=>{e.preventDefault();if(no.disabled)return;const sc=no.closest('.fx-stage');if(!sc)return;if(!no.classList.contains('run')){no.classList.add('run');sc.append(no)}const r=sc.getBoundingClientRect(),b=no.getBoundingClientRect(),y0=yes.getBoundingClientRect();let x,y,g=0;do{x=rnd(8,Math.max(10,r.width-b.width-8));y=rnd(8,Math.max(10,r.height-b.height-8));g++}while(g<12&&r.left+x<y0.right+8&&r.left+x+b.width>y0.left-8&&r.top+y<y0.bottom+8&&r.top+y+b.height>y0.top-8);no.style.left=x+'px';no.style.top=(y+sc.scrollTop)+'px';s.textContent=tz[n++%tz.length];sfx('no');yes.style.transform=`scale(${Math.min(1+n*.07,1.5)})`};['pointerenter','pointerdown','click'].forEach(ev=>no.addEventListener(ev,flee))}
+   if(C.runaway){let armed=false;setTimeout(()=>{armed=true},700);const flee=e=>{e.preventDefault();if(no.disabled)return;if(!armed&&(e.type==='pointerenter'||e.type==='pointermove'))return;const sc=no.closest('.fx-stage');if(!sc)return;if(!no.classList.contains('run')){no.classList.add('run');sc.append(no)}const r=sc.getBoundingClientRect(),b=no.getBoundingClientRect(),y0=yes.getBoundingClientRect();let x,y,g=0;do{x=rnd(8,Math.max(10,r.width-b.width-8));y=rnd(8,Math.max(10,r.height-b.height-8));g++}while(g<12&&r.left+x<y0.right+8&&r.left+x+b.width>y0.left-8&&r.top+y<y0.bottom+8&&r.top+y+b.height>y0.top-8);no.style.left=x+'px';no.style.top=(y+sc.scrollTop)+'px';s.textContent=tz[n++%tz.length];sfx('no');yes.style.transform=`scale(${Math.min(1+n*.07,1.5)})`};['pointerenter','pointermove','pointerdown','click'].forEach(ev=>no.addEventListener(ev,flee))}
    else no.addEventListener('click',()=>{if(n>=2){yes.click();return}s.textContent=tz[n++%tz.length];if(n===2)no.textContent=c.yes||'응'});
-   box.append(yes,no);return{t,s,hero:hero('ask'),a:[box],who:c.who,room:true}},
+   box.append(no,yes);return{t,s,hero:hero('ask'),a:[box],who:c.who,room:true}},
   quiz(){const c=L('quiz');const items=(c.items||[]).filter(q=>q&&(q.type==='id'||(q.type==='age'&&C.age)||(q.type==='mc'&&q.q&&q.options&&q.options.length>1)));if(!items.length){setTimeout(next);return{t:T(''),s:Sb(''),a:[]}}
    let k=0;const t=T(''),s=Sb(c.lead||''),body=h('div',{class:'fx-in',style:'animation:none;gap:10px'}),act=h('div',{class:'fx-a'});
    const done=()=>{k++;setTimeout(k<items.length?dr:next,1100)};
