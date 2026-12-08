@@ -26,12 +26,12 @@
    PICTURE: 오른쪽 폰에서 실제로 돌아가는 초대 웹 + 템플릿 실물 썸네일
    COLOUR+TYPE: 따뜻한 오프화이트, 블러된 핑크·라일락·살구 빛, 거의 검은 잉크 / Pretendard + Instrument Serif 워드마크
    LAYOUT: 왼쪽 카드 스택, 오른쪽 폰(고정). 좁으면 제목, 폰, 카드 순 */
-:root{color-scheme:dark;--bg:#4d0b14;--card:#2a070dd9;--edge:#d9b26a2e;--edge2:#d9b26a59;--fill:#3d0e16;--paper:#230509;--ink:#fbefdc;--mute:#dcbfa9;--acc:#e7c27c;--b1:#4a1d31;--b2:#29224d;--b3:#3a2816}
+:root{color-scheme:dark;--bg:#1f3528;--card:#11201ad9;--edge:#d9b26a26;--edge2:#d9b26a50;--fill:#1d3227;--paper:#0d1913;--ink:#f6efdc;--mute:#bfc9b6;--acc:#e7c27c;--b1:#4a1d31;--b2:#29224d;--b3:#3a2816}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,system-ui,sans-serif;letter-spacing:-.03em;overflow-x:clip;word-break:keep-all}
-body{background:#4d0b14}
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:#4d0b14 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='214'%3E%3Crect width='150' height='214' fill='%23500c16'/%3E%3Cpath d='M75 0L150 107L75 214L0 107Z' fill='%234a0b14'/%3E%3Cpath d='M0 0L150 214M150 0L0 214' stroke='%23e0bb72' stroke-opacity='.1' stroke-width='1' stroke-dasharray='3 5'/%3E%3C/svg%3E") 50% 0/150px 214px}
+body{background:#1f3528}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:#1f3528 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Crect width='6' height='6' fill='%231f3528'/%3E%3Cpath d='M-1 1l2-2M0 6l6-6M5 7l2-2' stroke='%23000' stroke-opacity='.16' stroke-width='1.1'/%3E%3Cpath d='M-1 4l5-5M2 7l5-5' stroke='%23fff' stroke-opacity='.025' stroke-width='.8'/%3E%3C/svg%3E") 0 0/6px 6px}
 body::after{content:"";position:fixed;inset:-200px 0 0;z-index:-1;pointer-events:none;opacity:.45;background-image:radial-gradient(circle at 20px 30px,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle at 120px 90px,#ffffffcc 0 1.2px,transparent 2px),radial-gradient(circle at 70px 160px,#ffffffb0 0 2px,transparent 2.8px),radial-gradient(circle at 170px 40px,#ffffffaa 0 1px,transparent 1.8px),radial-gradient(circle at 60px 10px,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle at 30px 120px,#ffffffcc 0 1.2px,transparent 2px),radial-gradient(circle at 150px 140px,#ffffffb0 0 2px,transparent 2.8px),radial-gradient(circle at 100px 60px,#ffffffaa 0 1px,transparent 1.8px);background-size:200px 200px,200px 200px,200px 200px,200px 200px,260px 260px,260px 260px,260px 260px,260px 260px;animation:fssnow 26s linear infinite}
 @keyframes fssnow{to{background-position:0 200px,0 200px,0 200px,0 200px,0 260px,0 260px,0 260px,0 260px}}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}}
@@ -40,7 +40,7 @@ body::after{content:"";position:fixed;inset:-200px 0 0;z-index:-1;pointer-events
 @keyframes fsspk{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.75;transform:scale(1) rotate(45deg)}}
 @media(prefers-reduced-motion:reduce){.spk i{animation:none;opacity:.6}}
 .orn{position:absolute;left:0;right:0;top:0;height:0;z-index:0;pointer-events:none}
-.orn i{position:absolute;top:0;left:var(--x);width:var(--s);margin-left:calc(var(--s)/-2);display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:fsswing var(--t) ease-in-out var(--d) infinite;filter:drop-shadow(0 10px 12px #2a000880)}
+.orn i{position:absolute;top:0;left:var(--x);width:var(--s);margin-left:calc(var(--s)/-2);display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:fsswing var(--t) ease-in-out var(--d) infinite;filter:drop-shadow(0 10px 12px #00100880)}
 .orn i::before{content:"";width:1.4px;height:var(--l);background:#e0bb72b0;margin-bottom:-2px}
 .orn svg{display:block;width:100%}
 @keyframes fsswing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
@@ -55,8 +55,8 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 <style>
 .top{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(84px,8vw,104px) max(5vw,16px) clamp(10px,2vw,22px)}
 .brand{font:italic 400 28px/1 "Instrument Serif",Georgia,serif;margin:0 0 18px;letter-spacing:0}
-.top h1{font:400 clamp(66px,10vw,124px)/1.08 "Pinyon Script",cursive;letter-spacing:0;margin:0;color:#f8e7c3;text-shadow:0 2px 0 #2a000a55;text-wrap:balance}
-.lead{margin:6px 0 0;max-width:44ch;color:#efd8bd;font-size:17px;word-break:keep-all;text-wrap:balance}.lead span{display:block;text-wrap:balance}
+.top h1{font:400 clamp(66px,10vw,124px)/1.08 "Pinyon Script",cursive;letter-spacing:0;margin:0;color:#f8e7c3;text-shadow:0 2px 0 #06120b66;text-wrap:balance}
+.lead{margin:6px 0 0;max-width:44ch;color:#e6dfc8;font-size:17px;word-break:keep-all;text-wrap:balance}.lead span{display:block;text-wrap:balance}
 .wrap{max-width:1240px;margin:0 auto;padding:16px max(5vw,16px) 72px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:clamp(24px,4vw,56px);align-items:start}
 .pv{position:sticky;top:20px;grid-column:2;grid-row:1}
 .slip{grid-column:1;grid-row:1}
@@ -612,12 +612,12 @@ button.fx-lnk{font:inherit;font-size:14px;font-weight:600;border:0;cursor:pointe
 body.guest>*:not(#guest){display:none!important}
 #guest{position:fixed;inset:0;z-index:50;background:#120f16}
 #guest .g-app{position:absolute;inset:0;max-width:480px;margin:0 auto;overflow:hidden}
-.g-msg,.g-load{position:absolute;inset:0;display:grid;place-items:center;padding:24px;color:#fbefdc;text-align:center;font:15px/1.6 Pretendard,sans-serif;background:#4d0b14 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='214'%3E%3Crect width='150' height='214' fill='%23500c16'/%3E%3Cpath d='M75 0L150 107L75 214L0 107Z' fill='%234a0b14'/%3E%3Cpath d='M0 0L150 214M150 0L0 214' stroke='%23e0bb72' stroke-opacity='.1' stroke-width='1' stroke-dasharray='3 5'/%3E%3C/svg%3E") 50% 0/150px 214px}
+.g-msg,.g-load{position:absolute;inset:0;display:grid;place-items:center;padding:24px;color:#fbefdc;text-align:center;font:15px/1.6 Pretendard,sans-serif;background:#1f3528 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Crect width='6' height='6' fill='%231f3528'/%3E%3Cpath d='M-1 1l2-2M0 6l6-6M5 7l2-2' stroke='%23000' stroke-opacity='.16' stroke-width='1.1'/%3E%3Cpath d='M-1 4l5-5M2 7l5-5' stroke='%23fff' stroke-opacity='.025' stroke-width='.8'/%3E%3C/svg%3E") 0 0/6px 6px}
 .g-load{place-content:center;gap:0}
-.gl-env{width:150px;margin:0 auto;animation:glfloat 2.6s ease-in-out infinite;filter:drop-shadow(0 18px 18px #1a000699)}.gl-env svg{display:block;width:100%}
+.gl-env{width:150px;margin:0 auto;animation:glfloat 2.6s ease-in-out infinite;filter:drop-shadow(0 18px 18px #04100999)}.gl-env svg{display:block;width:100%}
 @keyframes glfloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
 .gl-sc{margin:22px 0 0;font:400 52px/1 "Pinyon Script",cursive;color:#f8e7c3;text-shadow:0 0 22px #f3d58e55}
-.gl-t{margin:12px 0 0;font-weight:600;letter-spacing:-.03em;color:#efd8bd}.gl-t span{animation:gldot 1.2s infinite both}.gl-t span:nth-child(2){animation-delay:.2s}.gl-t span:nth-child(3){animation-delay:.4s}
+.gl-t{margin:12px 0 0;font-weight:600;letter-spacing:-.03em;color:#e6dfc8}.gl-t span{animation:gldot 1.2s infinite both}.gl-t span:nth-child(2){animation-delay:.2s}.gl-t span:nth-child(3){animation-delay:.4s}
 @keyframes gldot{0%,80%,100%{opacity:.2}40%{opacity:1}}
 .rs{position:absolute;inset:0;overflow:auto;background:radial-gradient(120% 90% at 70% 10%,#ffd6df 0,#ff9fb4 50%,#f2738f 100%);font-family:Pretendard,sans-serif;color:#3a1e28}
 .rs-in{max-width:420px;margin:0 auto;padding:56px 22px 40px}
