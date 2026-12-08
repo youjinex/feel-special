@@ -121,6 +121,7 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .fx-tms .fx-opt.fx-tm{min-height:44px;padding:6px;align-items:center;text-align:center;font-size:14px}
 [data-s=resort] .fx-day::after,[data-s=resort] .fx-tm::after{display:none}[data-s=resort] .fx-opt.fx-day,[data-s=resort] .fx-opt.fx-tm{padding:8px 4px}
 .fx-done{display:flex;flex-direction:column;gap:10px;width:100%;animation:fxup .5s both}
+[data-s=vn] .fx-done .fx-ok,[data-s=vn] .fx-done .fx-tiny2,[data-s=vn] .fx-done .fx-mk2,[data-s=xmas] .fx-done .fx-ok,[data-s=xmas] .fx-done .fx-tiny2,[data-s=xmas] .fx-done .fx-mk2{color:#fff;opacity:1;text-shadow:0 1px 8px #000a}
 .fx-ok{margin:0;font-size:17px;font-weight:700;text-align:center}
 .fx-tiny2{margin:-4px 0 0;font-size:12.5px;text-align:center;opacity:.8}
 .fx-rep{margin:0;max-height:160px;overflow:auto;padding:10px 12px;border-radius:12px;background:#ffffffe6;color:#222;font:12px/1.5 Pretendard,sans-serif;white-space:pre-wrap;user-select:all;-webkit-user-select:all}
@@ -139,7 +140,7 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 @keyframes fxup{from{opacity:0;transform:translateY(14px)}}
 .fx-inv{animation:fxinv .7s cubic-bezier(.2,.9,.3,1.15) both}@keyframes fxinv{from{opacity:0;transform:translateY(24px) scale(.95)}}
 .fx-btn:active{transform:scale(.95)}.fx-opt:active{transform:scale(.97)}
-.fx-opt[aria-pressed=true]{animation:fxsel .32s ease}@keyframes fxsel{45%{transform:scale(1.05)}}
+.fx-days .fx-opt[aria-pressed=true],.fx-tms .fx-opt[aria-pressed=true]{animation:fxsel .32s ease}@keyframes fxsel{45%{transform:scale(1.05)}}
 .ck-t1,.ck-t2,.ck-cd,.ck-fw{transform-box:view-box}
 .ck-t1{animation:ckdrop .55s cubic-bezier(.3,1.4,.6,1) both}.ck-t2{animation:ckdrop .55s .22s cubic-bezier(.3,1.4,.6,1) both}
 .ck-cd{animation:ckrise .4s cubic-bezier(.3,1.6,.6,1) both}.ck-fw{animation:ckpop .3s both}
@@ -989,7 +990,7 @@ function mount(root,C,M,start){
   if(sk==='giftbox'&&st==='intro')return heads(3,'fx-heads gb-heads');
   return null}
  function pick(key){const c=L(key);let sel='',selEm='',free=null;const go=B(c.btn||'이걸로','go',()=>{A[key]=sel||(free?free.value.trim():'');A[key+'Em']=sel?selEm:'';next()});go.disabled=true;
-  const bs=(c.options||[]).slice(0,6).map((o,k)=>h('button',{class:'fx-opt',type:'button','aria-pressed':'false',onclick:()=>{sel=o.name;selEm=o.emoji||'';bs.forEach(b=>b.setAttribute('aria-pressed','false'));bs[k].setAttribute('aria-pressed','true');if(free)free.value='';go.disabled=false}},o.img?h('img',{class:'fx-oimg',src:o.img,alt:''}):o.emoji?h('span',{class:'em'},o.emoji):null,h('b',{},o.name),o.desc&&key!=='gift'?h('small',{},o.desc):null));
+  const bs=(c.options||[]).slice(0,6).map((o,k)=>h('button',{class:'fx-opt',type:'button','aria-pressed':'false',onclick:()=>{sel=o.name;selEm=o.emoji||'';bs.forEach(b=>b.setAttribute('aria-pressed','false'));bs[k].setAttribute('aria-pressed','true');try{bs[k].animate([{transform:'scale(1)'},{transform:'scale(1.05)',offset:.45},{transform:'scale(1)'}],{duration:320,easing:'ease'})}catch(x){}if(free)free.value='';go.disabled=false}},o.img?h('img',{class:'fx-oimg',src:o.img,alt:''}):o.emoji?h('span',{class:'em'},o.emoji):null,h('b',{},o.name),o.desc&&key!=='gift'?h('small',{},o.desc):null));
   if(c.free){free=h('input',{class:'fx-inp',placeholder:c.free,maxlength:'40'});free.addEventListener('input',()=>{if(free.value.trim()){sel='';bs.forEach(b=>b.setAttribute('aria-pressed','false'))}go.disabled=!sel&&!free.value.trim()})}
   return{t:T(c.t),s:Sb(c.s),b:[h('div',{class:'fx-grid'},bs),free],a:[go],who:c.who}}
  const S={
@@ -1041,17 +1042,17 @@ const d=h('input',{type:'date',class:'fx-inp','aria-label':'날짜'}),tm=h('inpu
    const txt=()=>{const r=REP[sk]||REP.date,to=C.to||'나',m=note.value.trim(),rl=rlink(),vals=[A.date?fmt(A.date,A.time):'',A.trip?A.trip+(A.tripCode?' ('+A.tripCode+')':''):A.place?A.place+(C.area?' · '+C.area:''):'',A.gift||''],ic=r.mono?r.i:[r.i[0],A.tripEm||A.placeEm||r.i[1],A.giftEm||r.i[2]],o=[];const tl=c.title||'우리 약속';
     if(r.mono){o.push(`> ${to} accepted the invitation ✓`,`> ${tl}`);vals.forEach((x,j)=>{if(x)o.push(`> ${r.i[j]} : ${x}`)});if(m)o.push(`> msg   : ${m}`);if(rl)o.push('',rl)}
     else{o.push(`💌 ${to}님이 초대를 수락했어요`,tl,'');vals.forEach((x,j)=>{if(x)o.push(`${ic[j]} ${x}`)});if(m)o.push('','💬 함께 온 메시지',m);if(rl)o.push('','확정된 초대장 보기',rl)}return o.join('\n')};
-   const done=h('div',{class:'fx-done',hidden:true});const showDone=ok=>{const ks=!!M.share;const pre=h('pre',{class:'fx-rep',hidden:ok||ks},txt());const ic=h('span',{class:'kk-i','aria-hidden':'true'});ic.innerHTML=KKSVG;
-    const kb=h('button',{class:'fx-kk',type:'button',onclick:async ev=>{const t=ev.currentTarget;if(M.share){M.share(rshare());return}try{await navigator.clipboard.writeText(txt());t.lastChild.textContent='복사됐어요. 카톡에 붙여넣어줘'}catch(x){pre.hidden=false;t.lastChild.textContent='아래 답장을 길게 눌러 복사해줘'}}},ic,h('span',{},'카카오톡으로 공유하기'));
+   const done=h('div',{class:'fx-done',hidden:true});const PV=!M.onAccept&&!M.share&&!M.makerUrl&&!M.replyBase&&!M.inviteUrl;const showDone=ok=>{const ks=!!M.share;const pre=h('pre',{class:'fx-rep',hidden:ok||ks},txt());const ic=h('span',{class:'kk-i','aria-hidden':'true'});ic.innerHTML=KKSVG;
+    const kb=h('button',{class:'fx-kk',type:'button',onclick:async ev=>{const t=ev.currentTarget;if(M.share){M.share(rshare());return}if(PV){t.lastChild.textContent='미리보기에선 실제로 보내지지 않아요';return}try{await navigator.clipboard.writeText(txt());t.lastChild.textContent='복사됐어요. 카톡에 붙여넣어줘'}catch(x){pre.hidden=false;t.lastChild.textContent='아래 답장을 길게 눌러 복사해줘'}}},ic,h('span',{},'카카오톡으로 공유하기'));
     const mk=h(M.makerUrl?'a':'button',M.makerUrl?{class:'fx-mk2',href:M.makerUrl,target:'_blank',rel:'noopener'}:{class:'fx-mk2',type:'button',onclick:()=>root.dispatchEvent(new CustomEvent('fs-make',{bubbles:true}))},'나도 초대장 만들기 →');
-    done.replaceChildren(h('p',{class:'fx-ok'},'초대를 수락했어요 ✓'),h('p',{class:'fx-tiny2'},ks?'보낸 사람한테 카톡으로 알려줘':ok?'답장이 복사됐어요. 카톡에 붙여넣어서 보내줘':'아래 답장을 길게 눌러 복사해서 보내줘'),pre,kb,mk);done.hidden=false;burst();setTimeout(()=>done.scrollIntoView({behavior:'smooth',block:'nearest'}),60)};
+    done.replaceChildren(h('p',{class:'fx-ok'},'초대를 수락했어요 ✓'),h('p',{class:'fx-tiny2'},PV?'미리보기예요. 친구 화면에선 여기서 바로 카톡 공유창이 열려요':ks?'보낸 사람한테 카톡으로 알려줘':ok?'답장이 복사됐어요. 카톡에 붙여넣어서 보내줘':'아래 답장을 길게 눌러 복사해서 보내줘'),PV?'':pre,kb,mk);done.hidden=false;burst();setTimeout(()=>done.scrollIntoView({behavior:'smooth',block:'nearest'}),60)};
    const top=[];if(sk==='resort')top.push(h('div',{class:'bp-h'},h('b',{},'Boarding Pass'),h('span',{},`✈ Gate B · Flight ${fno()}`)),h('div',{class:'bp-r'},'ICN',h('span',{},'✈'),A.tripCode||'???'),h('div',{class:'bp-n'},h('span',{},'서울 인천'),h('span',{},A.trip||'어디든')));
    if(sk==='maltang')top.push(peek());
-   if(sk==='stadium')top.push(h('div',{class:'tk-top'},h('span',{},'HOME'),h('span',{},'VS'),h('span',{},'BIRTHDAY')));
+   if(sk==='stadium')top.push(h('div',{class:'tk-top'},h('span',{},'HOME'),h('span',{},'VS'),h('span',{},C.occ&&C.occ!=='생일'?'GUEST':'BIRTHDAY')));
    const ex=sk==='resort'?[h('dt',{},'좌석'),h('dd',{},'1A · 퍼스트')]:sk==='stadium'?[h('dt',{},'좌석'),h('dd',{},'VIP 1루석 1열')]:[];
    if(sk==='xmas'){const po=h('div',{class:'xm-inv-post'});po.innerHTML=POST(A.date||C.fixedDate);top.push(po,h('span',{class:'xm-sc'},'Merry Christmas'))}
    const card=h('div',{class:'fx-inv'},top,sk==='resort'?null:heads(3,'fx-heads inv-heads'),h('h4',{},c.title||'우리 약속'),h('dl',{class:'fx-kv'},rows.map(([a,b])=>[h('dt',{},a),h('dd',{},b)]),ex),sk==='vn'?null:h('p',{class:'fx-close'},close),(sk==='resort'||sk==='stadium')?h('div',{class:'fx-bar'}):null);
-   return{t:T(sk==='vn'?close:''),s:Sb(''),b:[card,note,done],a:[B(c.btn||'답장 보내기','go',async e=>{const b=e.currentTarget;if(M.onAccept&&!sent){sent=1;try{M.onAccept(pay())}catch(x){}}if(M.share){showDone(true);M.share(rshare());if(b)b.hidden=true;return}let ok=true;try{await navigator.clipboard.writeText(txt())}catch(x){ok=false}showDone(ok);if(b)b.hidden=true}),msg,h('button',{class:'fx-link',type:'button',onclick:()=>{A={...A0};i=0;draw()}},c.re||'처음부터 다시')],who:sk==='vn'?(C.from||'나'):c.who,friend:true,inv:true,stk:true}}
+   return{t:T(sk==='vn'?close:''),s:Sb(''),b:[card,note,done],a:[B(c.btn||'답장 보내기','go',async e=>{const b=e.currentTarget;if(M.onAccept&&!sent){sent=1;try{M.onAccept(pay())}catch(x){}}if(M.share){showDone(true);M.share(rshare());if(b)b.hidden=true;return}if(PV){showDone(true);if(b)b.hidden=true;return}let ok=true;try{await navigator.clipboard.writeText(txt())}catch(x){ok=false}showDone(ok);if(b)b.hidden=true}),msg,h('button',{class:'fx-link',type:'button',onclick:()=>{A={...A0};i=0;draw()}},c.re||'처음부터 다시')],who:sk==='vn'?(C.from||'나'):c.who,friend:true,inv:true,stk:true}}
  };
  function typeIn(t){if(RM())return;const full=t.textContent;if(!full)return;t.textContent='';let k=0;const iv=setInterval(()=>{if(t.textContent!==full.slice(0,k)){clearInterval(iv);return}t.textContent=full.slice(0,++k);if(k>=full.length)clearInterval(iv)},40)}
  function actor(){let head;if(ST[0])head=h('img',{src:ST[0],alt:''});else{head=h('div',{class:'fc'});head.innerHTML=STAFF}const body=h('div');body.innerHTML=SUIT;return h('div',{class:'vn-actor'},head,body)}
