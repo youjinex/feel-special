@@ -1127,7 +1127,7 @@ function callOf(v){const nm=v.name||'너',ho=v.ho||'auto',hc=(v.hoc||'').trim();
  else if(TITLE.test(nm))call=nm;else if(v.rel==='직장 동료')call=nm+' 님';else if(['연인','썸','형제·자매','가족','부모님'].includes(v.rel))call=nm;else call=nm+ya(nm);
  return{who,call}}
 const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6).map(n=>({name:n.slice(0,30),desc:''}));
-function pickSkin(v){const s=v.taste+' '+v.note;const K=[[/야구|축구|농구|배구|스포츠|헬스|직관|운동|러닝/,'stadium'],[/크리스마스|연말|산타|겨울/,'xmas'],[/여행|바다|휴양|해외|비행/,'resort'],[/게임|닌텐도|롤|오락|RPG/i,'vn'],[/고양이|강아지|동물|섬|힐링|캠핑/,'island'],[/귀여|캐릭터|인형|키링|파스텔|산리오/,'maltang'],[/시크|블랙|미니멀|개발|코딩|흑백/,'ascii'],[/와인|격식|럭셔리|클래식|명품/,'lux']];for(const[r,k]of K)if(r.test(s))return k;if((v.date.slice(5,7)||v.slotMonth)==='12'&&v.occ!=='어버이날')return'xmas';if(v.occ==='어버이날')return'lux';if(v.occ==='기념일'||v.rel==='연인'||v.rel==='썸')return'date';if(v.occ==='그냥')return'date';return v.occ==='생일'?'vn':'date'}
+function pickSkin(v){const s=v.taste+' '+v.note;const K=[[/야구|축구|농구|배구|스포츠|헬스|직관|운동|러닝/,'stadium'],[/크리스마스|연말|산타|겨울/,'xmas'],[/여행|바다|휴양|해외|비행/,'island'],[/게임|닌텐도|롤|오락|RPG/i,'vn'],[/고양이|강아지|동물|섬|힐링|캠핑/,'island'],[/귀여|캐릭터|인형|키링|파스텔|산리오/,'maltang'],[/시크|블랙|미니멀|개발|코딩|흑백/,'ascii'],[/와인|격식|럭셔리|클래식|명품/,'lux']];for(const[r,k]of K)if(r.test(s))return k;if((v.date.slice(5,7)||v.slotMonth)==='12'&&v.occ!=='어버이날')return'xmas';if(v.occ==='어버이날')return'lux';if(v.occ==='기념일'||v.rel==='연인'||v.rel==='썸')return'date';if(v.occ==='그냥')return'date';return v.occ==='생일'?'vn':'date'}
 function stepsFor(sk,v,hasQ){const bd=v.occ==='생일',pr=v.occ==='약속';const s=['intro'];if(sk==='giftbox')s.push('box');s.push('ask');if(!v.date)s.push('date');s.push(sk==='resort'?'trip':'place');if(!pr)s.push('gift');if(bd&&sk!=='lux')s.push('candle');s.push('invite');return s}
 function userQuiz(){return quiz.map(q=>({type:'mc',q:(q.q||'').trim().slice(0,60),options:String(q.options||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4).map(x=>x.slice(0,24)),answer:q.answer==null||q.answer===''?-1:+q.answer})).filter(q=>q.q&&q.options.length>1)}
 
@@ -1319,13 +1319,13 @@ let qt;
 
 /* 템플릿 */
 const thumbs=[];const ro=new ResizeObserver(es=>{for(const e of es)e.target.style.setProperty('--k',(e.contentRect.width/390).toFixed(4))});
-function drawSkins(){const box=$('#themes');box.replaceChildren();thumbs.length=0;const v=read(),ak=pickSkin(v);
+const HIDE_SK=new Set(['resort']);function drawSkins(){if(HIDE_SK.has(skin))skin='auto';const box=$('#themes');box.replaceChildren();thumbs.length=0;const v=read(),ak=pickSkin(v);
  const mk=(k,label)=>{const b=document.createElement('button');b.type='button';b.className='th';b.setAttribute('aria-pressed',String(skin===k));
   const vp=document.createElement('span');vp.className='th-vp';const inn=document.createElement('span');inn.className='th-in';inn.inert=true;inn.setAttribute('aria-hidden','true');vp.append(inn);ro.observe(vp);
   const t=document.createElement('span');t.className='th-n';t.textContent=label;b.append(vp,t);
   b.onclick=()=>{skin=k;persist();box.querySelectorAll('.th').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));cfg=ruleCfg(read());show();drawEditor();why.textContent=k==='auto'?'':'템플릿을 바꾸면 대본도 그 템플릿 말투로 바뀌어요. 초대장 다시 만들기를 누르면 취향까지 넣어줘요.'};
   box.append(b);thumbs.push([inn,k==='auto'?ak:k])};
- mk('auto',`자동 · ${FS.SK[ak].n}`);for(const[k,x]of Object.entries(FS.SK))mk(k,x.n);paintThumbs()}
+ mk('auto',`자동 · ${FS.SK[ak].n}`);for(const[k,x]of Object.entries(FS.SK))if(!HIDE_SK.has(k))mk(k,x.n);paintThumbs()}
 function paintThumbs(){const v=read();for(const[inn,k]of thumbs){try{FS.mount(inn,ruleCfg(v,k),{photos,stickers:stks,chars})}catch(e){}}}
 let tt;const thumbsSoon=()=>{clearTimeout(tt);tt=setTimeout(drawSkins,600)};
 
