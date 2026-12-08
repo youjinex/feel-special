@@ -1023,7 +1023,7 @@ const d=h('input',{type:'date',class:'fx-inp','aria-label':'날짜'}),tm=h('inpu
    bx.addEventListener('click',()=>{bx.classList.add('open');el.classList.add('opened');setTimeout(()=>{t.textContent=c.reveal||'짜잔';s.textContent=c.revealSub||'';nx.hidden=false;burst()},sk==='giftbox'?850:450)},{once:true});
    return{t,s,hero:bx,a:[nx],who:c.who}},
   invite(){const c=L('invite');const rows=[];if(A.date)rows.push(['언제',fmt(A.date,A.time)]);if(A.trip)rows.push(['어디로',(A.tripEm?A.tripEm+' ':'')+A.trip]);if(A.place)rows.push(['먹을 거',(A.placeEm?A.placeEm+' ':'')+A.place]);if(A.place&&C.area)rows.push(['동네',C.area]);if(A.gift)rows.push(['받고 싶은 거',A.gift]);
-   const close=(c.closing||'그날 보자').replace(/\{time\}/g,A.time?fT(A.time):'그날');const msg=h('p',{class:'fx-tiny'});
+   const close=(c.closing||'그날 보자').replace(/\{time\}에/g,A.time?fT(A.time)+'에':'그날').replace(/\{time\}/g,A.time?fT(A.time):'그날');const msg=h('p',{class:'fx-tiny'});
    const note=h('input',{class:'fx-inp fx-note',placeholder:c.msgPh||'한마디 남기기 (선택)',maxlength:'60'});
    const map=()=>{const l=A.trip?'':[C.area,A.place].filter(Boolean).join(' ');return l?'https://map.naver.com/p/search/'+encodeURIComponent(l):''};
    let sent=0;const pay=()=>{const p={k:sk,t:c.title||'',n:C.to||'',f:C.from||'',d:A.date||'',tm:A.time||'',p:A.place||'',pe:A.placeEm||'',a:C.area||'',tr:A.trip||'',te:A.tripEm||'',g:A.gift||'',ge:A.giftEm||'',m:note.value.trim()};Object.keys(p).forEach(k=>{if(!p[k])delete p[k]});return p};
@@ -1121,6 +1121,21 @@ function pickSkin(v){const s=v.taste+' '+v.note;const K=[[/야구|축구|농구|
 function stepsFor(sk,v,hasQ){const bd=v.occ==='생일',pr=v.occ==='약속';const s=['intro'];if(sk==='giftbox')s.push('box');s.push('ask');if(!v.date)s.push('date');s.push(sk==='resort'?'trip':'place');if(!pr)s.push('gift');if(bd&&sk!=='lux')s.push('candle');s.push('invite');return s}
 function userQuiz(){return quiz.map(q=>({type:'mc',q:(q.q||'').trim().slice(0,60),options:String(q.options||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4).map(x=>x.slice(0,24)),answer:q.answer==null||q.answer===''?-1:+q.answer})).filter(q=>q.q&&q.options.length>1)}
 
+const CLOSE={
+ fr:{생일:['생일 축하해. 그날은 네가 주인공','{time}에 봐. 생일이니까 지각은 봐줌'],기념일:['{time}에 봐. 우리 벌써 이렇게 됐네'],약속:['{time}에 봐. 늦으면 커피 쏘기','그날 보자. 할 얘기 쌓였어'],그냥:['그냥 얼굴 보고 싶었음. {time}에 봐','{time}에 봐. 할 얘기 쌓였어']},
+ lov:{생일:['생일 축하해. 태어나줘서 고마워','{time}에 봐. 하루 종일 같이 있자'],기념일:['벌써 이렇게 됐네. {time}에 봐','앞으로도 잘 부탁해'],약속:['{time}에 봐. 보고 싶었어'],그냥:['그냥 보고 싶어서. {time}에 봐','{time}에 봐. 보고 싶었어']},
+ some:{생일:['생일 축하해. 시간 내줘서 고마워','{time}에 봐. 옷 고민 좀 할 듯'],약속:['{time}에 봐. 은근 기다려짐','그날 보자. 할 말 좀 있음'],그냥:['{time}에 봐. 은근 기다려짐','그날 보자. 할 말 좀 있음']},
+ sib:{생일:['생일 축하해. 그날은 안 싸우는 걸로','생일 축하해. 이번만 다 맞춰줌'],약속:['{time}에 봐. 늦으면 네가 계산','그날 보자. 엄마한텐 비밀'],그냥:['그날 보자. 엄마한텐 비밀']},
+ fam:{생일:['생일 축하해. 그날 다 같이 보자'],어버이날:['늘 고마워. 그날 다 같이 보자'],약속:['그날 다 같이 보자']},
+ par:{생일:['생일 축하해요. 늘 고마워요','{time}에 봬요. 맛있는 거 먹어요'],어버이날:['늘 고마워요. 그날 봬요','말로는 잘 못 하지만 고마워요'],기념일:['결혼기념일 축하해요. 그날 봬요'],약속:['{time}에 봬요. 맛있는 거 먹어요']},
+ work:{생일:['생일 축하드려요. 그날 봬요','{time}에 봬요. 맛있게 먹어요'],약속:['{time}에 봬요. 맛있게 먹어요']}
+};
+const CLOSE_TRIP={ban:['짐은 가볍게. 그날 보자','여권 챙겨. 그날 보자'],lov:['같이 가고 싶었어. 그날 보자','여권 챙겨. 보고 싶었어'],jon:['이번엔 편하게 쉬다 와요','여권 챙겨 오세요. 그날 봬요']};
+function closeOf(v,sk){const r=v.rel,g=r==='부모님'?'par':r==='직장 동료'?'work':r==='연인'?'lov':r==='썸'?'some':r==='형제·자매'?'sib':r==='가족'?'fam':'fr',jon=g==='par'||g==='work';
+ let pool;if(sk==='resort')pool=jon?CLOSE_TRIP.jon:g==='lov'?CLOSE_TRIP.lov:CLOSE_TRIP.ban;
+ else if(sk==='stadium')pool=jon?['{time}에 경기장에서 봬요']:['{time}에 경기장에서 보자'];
+ else{const t=CLOSE[g];pool=t[v.occ]||t.약속||t.그냥||t.생일}
+ let hs=0;for(const ch of (v.name||'')+v.occ+r+sk)hs=(hs*31+ch.charCodeAt(0))>>>0;return pool[hs%pool.length]}
 function copy(sk,v){
  const nm=v.name||'너',me=v.from||'나',area=v.area||'우리 동네',bd=v.occ==='생일',pol=v.rel==='부모님'||v.rel==='직장 동료';
  const{who,call}=callOf(v),P=lines(v.places),G=lines(v.gifts);
@@ -1142,6 +1157,7 @@ function copy(sk,v){
  };
  const c=JSON.parse(JSON.stringify(V[sk]));
  if(pol&&!['lux','vn','resort'].includes(sk)){Object.assign(c.intro,{t:v.occ==='어버이날'?`${who} 사랑해요`:who,s:'작은 초대장 하나 만들어봤어요',btn:'열어보기'});Object.assign(c.ask,{t:'이번에 저랑 맛있는 거 드시러 가실래요?',yes:'좋아요',no:'다음에',after:'감사해요',afterSub:'잘 모실게요',afterBtn:'다음',taunts:['에이 그래도요','한 번만 더 생각해 주세요']});Object.assign(c.date,{t:'언제가 편하세요?',s:'',btn:'이 날'});Object.assign(c.place,{t:'뭐 드시고 싶으세요?',s:'',btn:'이걸로'});Object.assign(c.gift,{t:'요즘 갖고 싶으신 거 있으세요?',s:'',free:'다른 거 적기',btn:'이걸로'});Object.assign(c.candle,{t:'촛불 불어주세요',s:'소원도 빌고요',done:'건강하세요'});c.invite.closing=note||'그날 뵐게요'}
+ if(!note&&!['ascii','lux'].includes(sk))c.invite.closing=closeOf(v,sk);
  c.place={...c.place,...opt.place};c.gift={...c.gift,...opt.gift};
  return c;
 }
@@ -1151,7 +1167,7 @@ function ruleCfg(v,force){
  c.quiz={...c.quiz,items};if(c.trip)c.trip={...c.trip,options:tripOpts()};
  return{source:'rule',skin:sk,to:v.name||'너',from:v.from||'나',age:v.age,area:v.area,fixedDate:v.date,slots:slotCfg(),time:'18:00',runaway:!pol&&sk!=='lux',steps:stepsFor(sk,v,uq.length>0),...c,reason:'기본 대본이에요. AI로 쓰면 취향을 넣어서 새로 써요.'};
 }
-const TONE='진짜 친구한테 카톡 보내듯 짧고 담백하게 써. 한 줄 30자 안쪽. 웃음은 상황에서 나오게: 과하게 진지한 역할극, 반전, 그 사람만 아는 디테일(취향 콕 집기). 마지막 초대장 멘트만 진심 한 줄.\n이런 말투 절대 금지: ~지롱, ~했당, 뿅, 짜잔, 두근두근, 특별한 너에게, 소중한 너, 근사하게, 올해 연말은, 세상에 하나뿐인, 너만을 위한, 너만 볼 수 있는, 행복한 하루 보내, 잘 골라~, 기대해~, 물결(~) 남발, 감성 광고 카피, 시 같은 표현, 귀여운 척하는 말투.\n좋은 말투 예시: "잠시만.. 좋다고??", "솔직히 싫다고 할 줄 알았음", "그래서.. 언제가 편해?", "13시에 보자. 나 엄청 기대하는 중", "요즘 어떤 게 필요해? 제일 끌리는 걸 골라줘", "초 꺼야 됨. 소원 빌고 후-", "어서오세요... 앗..?", "오늘 VIP로 예약하신 지수 님 맞으십니까?", "그 버튼은 현재 비활성화 상태입니다", "엄마가 양배추 사오래 누나". 부제(s)는 꼭 필요할 때만 쓰고 웬만하면 비워. "예약해둘게, 데리러 갈게, 그날 저녁만 비워줘, 준비할게, 잡아둘게, 포장해갈게, 계산할게" 같은 약속·설명 멘트는 절대 쓰지 마. "진지하게 대답해줘" 같은 뻔한 도입 멘트도 금지.';
+const TONE='진짜 친구한테 카톡 보내듯 짧고 담백하게 써. 한 줄 30자 안쪽. 웃음은 상황에서 나오게: 과하게 진지한 역할극, 반전, 그 사람만 아는 디테일(취향 콕 집기). 마지막 초대장 멘트만 진심 한 줄.\n이런 말투 절대 금지: ~지롱, ~했당, 뿅, 짜잔, 두근두근, 특별한 너에게, 소중한 너, 근사하게, 올해 연말은, 세상에 하나뿐인, 너만을 위한, 너만 볼 수 있는, 행복한 하루 보내, 잘 골라~, 기대해~, 물결(~) 남발, 감성 광고 카피, 시 같은 표현, 귀여운 척하는 말투.\n좋은 말투 예시: "잠시만.. 좋다고??", "솔직히 싫다고 할 줄 알았음", "그래서.. 언제가 편해?", "요즘 어떤 게 필요해? 제일 끌리는 걸 골라줘", "초 꺼야 됨. 소원 빌고 후-", "어서오세요... 앗..?", "오늘 VIP로 예약하신 지수 님 맞으십니까?", "그 버튼은 현재 비활성화 상태입니다", "엄마가 양배추 사오래 누나". 부제(s)는 꼭 필요할 때만 쓰고 웬만하면 비워. "예약해둘게, 데리러 갈게, 그날 저녁만 비워줘, 준비할게, 잡아둘게, 포장해갈게, 계산할게" 같은 약속·설명 멘트는 절대 쓰지 마. "진지하게 대답해줘" 같은 뻔한 도입 멘트도 금지.';
 const VOICE={date:'설레는데 담백한 연인·친구 말투. 이모지는 문장당 0~1개만.',vn:'고급 레스토랑 직원 역할극. 직원 대사는 과하게 정중한 서비스 말투(~십니까), 마지막 초대장 멘트만 보내는 사람 본인 반말 진심.',island:'동물 친구가 말하는 짧고 다정한 반말. 이모지 금지.',maltang:'귀엽지만 오글거리지 않는 건조한 반말. 이모지 금지.',ascii:'무심하고 시크한 터미널 말투. 짧은 문장, 영어 소문자 섞어도 됨.',xmas:'분위기는 디자인이 다 하니까 말은 담백하게. 친구한테 저녁 약속 잡듯 짧고 자연스럽게. 근사하게·특별한·설레는·잊지 못할·따뜻한 연말 같은 수식어와 광고 카피 금지. 이모지 금지.',lux:'우아하고 정중한 초대장 문어체.',resort:'같이 해외여행 가자는 초대. 기장·승무원 안내방송 말투(~십시오)를 짧게 섞고, 목적지는 받는 사람이 고르게 둬. 마지막 멘트만 보내는 사람 본인 반말.',stadium:'야구장 장내 아나운서·캐스터 역할극. 과하게 흥분.',giftbox:'확실한 병맛·똘끼 말투. 거창하게 띄웠다가 허무하게 반전. 밈은 양념이라 대본 전체에서 두세 번만 쓰고 같은 밈은 절대 반복하지 마(줴줴이야·야르는 각각 최대 한 번). 날짜 확정 버튼은 캘빡. 어설프게 착하거나 설명하는 말 금지. 반전 문구는 그 사람 취향으로 비틀어.'};
 function prompt(v,base){
  const keep=base.quiz.items.some(q=>q.type==='mc'&&userQuiz().length);
@@ -1181,7 +1197,7 @@ ${TONE}
 - 선물: 사용자 후보 있으면 그대로, 없으면 취향·예산 맞는 물건 종류 3~4개. 브랜드·캐릭터 이름 금지. emoji 1개씩.
 - quiz.items를 쓴다면 type은 "mc", 답이 뭐든 통과하는 장난 질문으로 1~2개.
 - runaway(아니오 버튼 도망)는 장난이 통하는 사이일 때만 true.
-- invite.closing에 {time}을 쓰면 실제 약속 시간으로 바뀜.
+- invite.closing에 {time}을 쓰면 실제 약속 시간으로 바뀜. invite.closing은 관계·상황에 맞춘 한 줄로: 연인은 다정하게, 친구·형제는 장난스럽게, 썸은 살짝 티 나게, 부모님·직장 동료는 존댓말. '나 엄청 기대하는 중'처럼 아무한테나 쓸 수 있는 말 금지.
 - "reason" 키에 이렇게 쓴 이유 한 줄.
 
 [기본 대본]
