@@ -745,18 +745,17 @@ details.ed .sub{margin-bottom:0}
 <section class="card">
 <h2>누구한테 보낼 거야?</h2>
 <p class="sub">적어준 만큼 그 사람한테 맞는 문구가 나와요.</p>
-<p class="sample">지금 칸에 든 건 예시예요.</p>
 <div class="grid3">
-<label class="fld"><span>부를 이름</span><input name="name" maxlength="12"></label>
+<label class="fld"><span>부를 이름</span><input name="name" maxlength="12" placeholder="예: 지수" autocomplete="off"></label>
 <label class="fld"><span>관계</span><select name="rel"><option>친구</option><option>연인</option><option>썸</option><option>형제·자매</option><option>가족</option><option>부모님</option><option>직장 동료</option></select></label>
-<label class="fld"><span>나이</span><input name="age" type="number" min="1" max="120" inputmode="numeric"></label>
+<label class="fld"><span>나이</span><input name="age" type="number" min="1" max="120" inputmode="numeric" placeholder="예: 26"></label>
 </div>
 <div class="grid3 two ho-row">
 <label class="fld"><span>부르는 말</span><select name="ho"><option value="auto">자동</option><option value="ya">이름+야</option><option value="name">이름만</option><option value="오빠">오빠</option><option value="언니">언니</option><option value="형">형</option><option value="누나">누나</option><option value="자기">자기</option><option value="custom">직접 쓰기</option></select></label>
 <label class="fld" id="hocf" hidden><span>이렇게 불러줘</span><input name="hoc" maxlength="10" placeholder="예: 민준 오빠"></label>
 </div>
 <label class="fld mt"><span>취향·특징</span><textarea name="taste" maxlength="300" placeholder="요즘 빠진 거, 좋아하는 음식, 못 먹는 거, 말버릇 같은 거"></textarea></label>
-<label class="fld mt"><span>보내는 사람 (나)</span><input name="from" maxlength="12"></label>
+<label class="fld mt"><span>보내는 사람 (나)</span><input name="from" maxlength="12" placeholder="내 이름" autocomplete="off"></label>
 </section>
 
 <section class="card">
@@ -786,7 +785,7 @@ details.ed .sub{margin-bottom:0}
 </div>
 <div class="grid3 two">
 <label class="fld"><span>동네</span><input name="area" maxlength="20" placeholder="예: 성수"></label>
-<label class="fld"><span>1인 예산</span><input name="budget" maxlength="20"></label>
+<label class="fld"><span>1인 예산</span><input name="budget" maxlength="20" placeholder="예: 5만 원"></label>
 </div>
 <label class="fld mt"><span>마지막에 하고 싶은 말</span><input name="note" maxlength="80" placeholder="초대장 맨 아래에 들어가요"></label>
 </section>
@@ -1088,8 +1087,8 @@ return{mount,SK,BGM,BGMD,b32e,b32d,KKSVG};
 const $=s=>document.querySelector(s);
 const form=$('#slip'),screen=$('#screen'),st=$('#status'),why=$('#why'),flow=$('#flow'),go=$('#go'),saveBtn=$('#save');
 const KEY='fs-draft-v2';
-const SAMPLE={occ:'생일',name:'지수',rel:'친구',age:'26',ho:'auto',hoc:'',taste:'고양이 집사, 필름 카메라 모으는 중, 매운 거 하나도 못 먹음, 요즘 뜨개질에 빠짐',from:'유진',date:'',area:'성수',budget:'5만 원',places:'',gifts:'',note:''};
-const SAMPLEQ=[{q:'내 카톡 프사 지금 뭐게',options:'고양이\n노을 사진\n아무것도 없음\n너랑 찍은 거',answer:1}];
+const SAMPLE={occ:'생일',name:'',rel:'친구',age:'',ho:'auto',hoc:'',taste:'',from:'',date:'',area:'',budget:'',places:'',gifts:'',note:''};
+const SAMPLEQ=[];
 const NAMES={trip:'여행지',intro:'인트로',ask:'질문',quiz:'본인확인 퀴즈',date:'날짜',place:'메뉴',gift:'선물',candle:'촛불',box:'선물 상자',invite:'초대장'};
 let dmode='free',dsl={dates:[],times:[]},calY=0,calM=0,gmode='pick',gifts=[],gcust=[],gown=[{name:'',img:''},{name:'',img:''}],chars=[],photos=[],stks=[],quiz=[],menu=[],custom=[],cfg=null,skin='auto',inst=null,bgm='auto',dests=[],dcustom=[];
 const MENU=[['고기',[['삼겹살','🥓'],['한우','🐂'],['갈비','🍖'],['곱창·막창','🔥'],['닭갈비','🐔'],['양꼬치','🍢'],['치킨','🍗'],['족발·보쌈','🐷']]],['한식',[['국밥','🍲'],['칼국수','🥣'],['찜닭','🥘'],['한정식','🍱'],['쭈꾸미','🐙'],['떡볶이','🌶️'],['김밥·분식','🍙']]],['양식',[['파스타','🍝'],['피자','🍕'],['수제버거','🍔'],['스테이크','🥩'],['브런치','🥞'],['타코','🌮'],['샐러드','🥗']]],['일식',[['초밥','🍣'],['회·오마카세','🐟'],['돈카츠·텐동','🍤'],['라멘','🍜'],['카레','🍛']]],['중식·아시안',[['마라탕·훠궈','🫕'],['짜장·짬뽕','🥡'],['딤섬·만두','🥟'],['쌀국수','🥢']]],['술 한잔',[['이자카야','🏮'],['호프·치맥','🍺'],['와인바','🍷'],['칵테일바','🍸'],['루프탑바','🥂'],['포차','🍶']]],['카페·디저트',[['디저트 카페','🍰'],['빙수','🍧'],['베이커리','🥐'],['와플·크로플','🧇']]]];
@@ -1339,10 +1338,10 @@ function drawEditor(){const box=$('#edbox');box.replaceChildren();if(!cfg)return
   w.append(g);box.append(w)}}
 let et;
 
-function hoSync(){const f=form.elements,v=read(),nm=v.name||'지수',o=f.ho.options;o[0].textContent=`자동 (${callOf({...v,ho:'auto'}).call})`;o[1].textContent=TITLE.test(nm)?nm:nm+ya(nm);o[2].textContent=nm;$('#hocf').hidden=f.ho.value!=='custom'}
+function hoSync(){const f=form.elements,v=read(),nm=v.name||'지수',o=f.ho.options;o[0].textContent=v.name?`자동 (${callOf({...v,ho:'auto'}).call})`:'자동';o[1].textContent=v.name?(TITLE.test(nm)?nm:nm+ya(nm)):'이름+야';o[2].textContent=v.name?nm:'이름만';$('#hocf').hidden=f.ho.value!=='custom'}
 form.addEventListener('input',e=>{if(['name','rel','ho'].includes(e.target.name))hoSync()});
 let timer;form.addEventListener('input',e=>{if(e.target.closest('#quiz,#edbox,#menu,.madd,.bgm,#giftcard,#dslots')||e.target.name==='dmode'||e.target.type==='file')return;persist();clearTimeout(timer);timer=setTimeout(()=>{if(!cfg||cfg.source==='rule'&&!cfg.edited){cfg=ruleCfg(read());show(inst&&inst.step());drawEditor()}else why.textContent='바뀐 정보는 초대장 다시 만들기를 누르면 반영돼요.'},350);thumbsSoon()});
-form.addEventListener('submit',async e=>{e.preventDefault();document.body.classList.remove('fresh');persist();const v=read();const base=ruleCfg(v);go.disabled=true;why.textContent='';st.textContent='AI 연결하는 중…';
+form.addEventListener('submit',async e=>{e.preventDefault();{const f=form.elements,miss=!f.name.value.trim()?f.name:!f.from.value.trim()?f.from:null;if(miss){st.textContent=miss===f.name?'부를 이름을 적어줘.':'보내는 사람(내 이름)을 적어줘.';miss.focus();miss.scrollIntoView({behavior:'smooth',block:'center'});return}}document.body.classList.remove('fresh');persist();const v=read();const base=ruleCfg(v);go.disabled=true;why.textContent='';st.textContent='AI 연결하는 중…';
  const sample=await sampleP;
  if(!sample){cfg=base;show();drawEditor();st.textContent='AI 서버가 연결 안 돼서 기본 대본으로 만들었어요.';why.textContent=base.reason;go.disabled=false;return}
  try{st.textContent='대본 쓰는 중… (보통 10~40초)';const ai=await sample.json(prompt(v,base),{cache:false,onText:({text})=>{st.textContent=`대본 쓰는 중… ${text.length}자`}});cfg=merge(ai,base);show();drawEditor();st.textContent='완성! 마음에 안 드는 줄은 아래 "대본 직접 고치기"에서 바꾸면 돼요.';why.textContent=cfg.reason;go.textContent='초대장 다시 만들기';if(matchMedia('(max-width:900px)').matches)$('#pv').scrollIntoView({behavior:'smooth'})}
