@@ -126,6 +126,8 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .fx-rep{margin:0;max-height:160px;overflow:auto;padding:10px 12px;border-radius:12px;background:#ffffffe6;color:#222;font:12px/1.5 Pretendard,sans-serif;white-space:pre-wrap;user-select:all;-webkit-user-select:all}
 .fx-lk{display:flex;gap:8px}
 .fx-lnk{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;background:#ffffffe6;color:#1d1b24;font-size:14px;font-weight:600;text-decoration:none;box-shadow:inset 0 0 0 1px #00000014}
+.fx-kk{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:50px;margin-top:12px;border:0;border-radius:14px;background:#FEE500;color:#191919;font:700 15px/1.2 Pretendard,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;box-shadow:none}.kk-i{display:inline-flex}
+.fx-mk2{display:block;margin:14px auto 0;padding:6px;border:0;background:none;color:inherit;opacity:.72;font:inherit;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .fx-make{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;min-height:64px;padding:12px 18px;border:0;border-radius:18px;background:#16141c;color:#fff;font:inherit;text-align:left;text-decoration:none;cursor:pointer;box-shadow:0 14px 24px -14px #000}
 .fx-make b{font-size:15.5px}.fx-make small{grid-column:1;font-size:12px;opacity:.7}.fx-make span{grid-row:1/3;grid-column:2;font-size:22px}
 .fx-lnk:focus-visible,.fx-make:focus-visible{outline:3px solid #ff4f8b;outline-offset:2px}
@@ -583,7 +585,7 @@ body.guest>*:not(#guest){display:none!important}
 .rs{position:absolute;inset:0;overflow:auto;background:radial-gradient(120% 90% at 70% 10%,#ffd6df 0,#ff9fb4 50%,#f2738f 100%);font-family:Pretendard,sans-serif;color:#3a1e28}
 .rs-in{max-width:420px;margin:0 auto;padding:56px 22px 40px}
 .rs-sc{margin:0;font:400 40px/1 "Pinyon Script",cursive;color:#fff8f0;text-align:center;text-shadow:0 2px 0 #d65a78}
-.rs-card{position:relative;margin-top:22px;padding:28px 22px 22px;border-radius:22px;background:#fffaf5;box-shadow:0 30px 50px -28px #8a2a4a;animation:fxinv .8s cubic-bezier(.2,.9,.3,1.15) both}
+.rs-card{position:relative;margin-top:48px;padding:28px 22px 22px;border-radius:22px;background:#fffaf5;box-shadow:0 30px 50px -28px #8a2a4a;animation:fxinv .8s cubic-bezier(.2,.9,.3,1.15) both}
 .rs-card h1{margin:0;font:700 24px/1.35 Pretendard,sans-serif;letter-spacing:-.03em;text-align:center}
 .rs-card .ev{margin:6px 0 18px;text-align:center;color:#a0606f;font-size:14px}
 .rs-card dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;margin:0;padding:16px 0;border-top:1.5px dashed #f0cbd5;border-bottom:1.5px dashed #f0cbd5}
@@ -591,6 +593,9 @@ body.guest>*:not(#guest){display:none!important}
 .rs-msg{margin:16px 0 0;padding:14px;border-radius:14px;background:#ffeef2;font-size:15px}
 .rs-msg small{display:block;margin-bottom:4px;color:#b07a88;font-size:12px}
 .rs-seal{position:absolute;left:50%;top:-22px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff7fa3,#c8305f);display:grid;place-items:center;color:#ffe3ec;font-size:20px;box-shadow:0 6px 12px -4px #8a2a4a}
+.rs-ph{display:block;width:84px;height:84px;margin:-62px auto 12px;border-radius:50%;object-fit:cover;border:4px solid #fffaf5;box-shadow:0 8px 16px -8px #8a2a4a}
+.rs-kk{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-top:18px;border:0;border-radius:16px;background:#FEE500;color:#191919;font:700 15px Pretendard,sans-serif;cursor:pointer}
+.rs-mk2{display:block;width:max-content;margin:16px auto 0;color:#5a2a38;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;opacity:.8}
 .rs-make{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding:16px 18px;border-radius:18px;background:#1d1620;color:#fff;text-decoration:none}
 .rs-make b{display:block;font-size:15.5px}.rs-make small{opacity:.7;font-size:12px}
 .pvnote{text-align:center;color:var(--mute);font-size:13.5px;margin:10px auto 0;max-width:40ch}
@@ -923,6 +928,7 @@ function asciiOf(src,cols,pre){const im=new Image();im.onload=()=>{try{const row
 
 const BGM={jazzbells:{k:'징글벨 재즈',n:'Jingle Bells Holiday Jazz',by:'331music'},musicbox:{k:'오르골 생일 축하곡',n:'Greeting Musicbox Birthday',by:'REDproductions'},bachair:{k:'G선상의 아리아',n:'Air on the G String (BWV 1068)',by:'GregorQuendel'},elegance:{k:'현악 사중주',n:'String Quartet Elegance',by:'Alex Morgan'},canon:{k:'캐논 (피아노)',n:"Pachelbel's Canon",by:'Clavier-Music'},jazzylove:{k:'재즈 피아노 로파이',n:'Sentimental Jazzy Love',by:'Sonican'},catdreams:{k:'귀여운 퓨처하우스',n:'Cat Dreams',by:'abdipr'},chillyume:{k:'포근한 칠 비트',n:'Chill Yume',by:'Zeno XXV'},bossa:{k:'보사노바',n:'Bossa Nova Cafe Morning Breeze',by:'alex-morgan'},epicrock:{k:'에픽 록',n:'Motivation Epic Rock',by:'AlexGrohl'},goodnight:{k:'로파이 칠',n:'Good Night',by:'FASSounds'}};
 const BGMD={date:'jazzylove',vn:'catdreams',island:'chillyume',maltang:'musicbox',ascii:'goodnight',xmas:'jazzbells',lux:'bachair',resort:'bossa',stadium:'epicrock'};
+const KKSVG='<svg viewBox="0 0 24 22" width="20" height="18"><path d="M12 1C5.9 1 1 4.9 1 9.6c0 3 2 5.7 5.1 7.2l-1.1 4.1c-.1.4.3.6.6.4l4.9-3.2c.5.1 1 .1 1.5.1 6.1 0 11-3.9 11-8.6S18.1 1 12 1z" fill="#191919"/></svg>';
 const B32='0123456789abcdefghjkmnpqrstvwxyz';
 const b32e=u=>{let o='',v=0,n=0;for(const x of u){v=(v<<8)|x;n+=8;while(n>=5){o+=B32[(v>>>(n-5))&31];n-=5}}if(n>0)o+=B32[(v<<(5-n))&31];return o};
 const b32d=s=>{const out=[];let v=0,n=0;for(const ch of s.toLowerCase()){const k=B32.indexOf(ch);if(k<0)throw new Error('b32');v=(v<<5)|k;n+=5;if(n>=8){out.push((v>>>(n-8))&255);n-=8}}return new Uint8Array(out)};
@@ -1027,19 +1033,22 @@ const d=h('input',{type:'date',class:'fx-inp','aria-label':'날짜'}),tm=h('inpu
    const note=h('input',{class:'fx-inp fx-note',placeholder:c.msgPh||'한마디 남기기 (선택)',maxlength:'60'});
    const map=()=>{const l=A.trip?'':[C.area,A.place].filter(Boolean).join(' ');return l?'https://map.naver.com/p/search/'+encodeURIComponent(l):''};
    let sent=0;const pay=()=>{const p={k:sk,t:c.title||'',n:C.to||'',f:C.from||'',d:A.date||'',tm:A.time||'',p:A.place||'',pe:A.placeEm||'',a:C.area||'',tr:A.trip||'',te:A.tripEm||'',g:A.gift||'',ge:A.giftEm||'',m:note.value.trim()};Object.keys(p).forEach(k=>{if(!p[k])delete p[k]});return p};
-   const rlink=()=>M.replyBase?M.replyBase+'#r-'+b32e(new TextEncoder().encode(JSON.stringify(pay()))):'';
-   const rshare=()=>({title:`${C.to||'친구'}님이 초대를 수락했어요`,desc:[A.date?fmt(A.date,A.time):'',A.trip||A.place||'',A.gift||''].filter(Boolean).join(' · '),url:rlink()||M.makerUrl||'',btn:'수락 카드 보기'});
+   const rlink=()=>M.inviteUrl?M.inviteUrl:M.replyBase?M.replyBase+'#r-'+b32e(new TextEncoder().encode(JSON.stringify(pay()))):'';
+   const rshare=()=>({title:`${C.to||'친구'}님이 초대를 수락했어요`,desc:[A.date?fmt(A.date,A.time):'',A.trip||A.place||'',A.gift||''].filter(Boolean).join(' · '),url:rlink()||M.makerUrl||'',btn:'확정된 초대장 보기'});
    const txt=()=>{const r=REP[sk]||REP.date,to=C.to||'나',m=note.value.trim(),rl=rlink(),vals=[A.date?fmt(A.date,A.time):'',A.trip?A.trip+(A.tripCode?' ('+A.tripCode+')':''):A.place?A.place+(C.area?' · '+C.area:''):'',A.gift||''],ic=r.mono?r.i:[r.i[0],A.tripEm||A.placeEm||r.i[1],A.giftEm||r.i[2]],o=[];const tl=c.title||'우리 약속';
     if(r.mono){o.push(`> ${to} accepted the invitation ✓`,`> ${tl}`);vals.forEach((x,j)=>{if(x)o.push(`> ${r.i[j]} : ${x}`)});if(m)o.push(`> msg   : ${m}`);if(rl)o.push('',rl)}
-    else{o.push(`💌 ${to}님이 초대를 수락했어요`,tl,'');vals.forEach((x,j)=>{if(x)o.push(`${ic[j]} ${x}`)});if(m)o.push('','❄ 함께 온 메시지',m);if(rl)o.push('','수락 카드 보기',rl)}return o.join('\n')};
-   const done=h('div',{class:'fx-done',hidden:true});const showDone=ok=>{const mp=map(),ks=!!M.share;done.replaceChildren(...[h('p',{class:'fx-ok'},'초대를 수락했어요 ✓'),h('p',{class:'fx-tiny2'},ks?'카톡에서 보낸 사람한테 답장을 보내줘':ok?'답장이 복사됐어요. 카톡에 붙여넣어서 보내줘':'아래 답장을 길게 눌러 복사해서 보내줘'),ok||ks?null:h('pre',{class:'fx-rep'},txt()),ks?h('div',{class:'fx-lk'},h('button',{class:'fx-lnk kk',type:'button',onclick:()=>M.share(rshare())},'카톡으로 답장 보내기'),h('button',{class:'fx-lnk',type:'button',onclick:async ev=>{const t=ev.currentTarget;try{await navigator.clipboard.writeText(txt());t.textContent='복사됨'}catch(x){t.textContent='복사 안 됨'}}},'답장 복사')):null,mp?h('div',{class:'fx-lk'},h('a',{class:'fx-lnk',href:mp,target:'_blank',rel:'noopener'},'📍 지도에서 보기')):null,h(M.makerUrl?'a':'button',M.makerUrl?{class:'fx-make',href:M.makerUrl,target:'_blank',rel:'noopener'}:{class:'fx-make',type:'button',onclick:()=>root.dispatchEvent(new CustomEvent('fs-make',{bubbles:true}))},h('b',{},'나도 초대장 만들기'),h('small',{},'친구 사진 넣고 1분이면 끝'),h('span',{'aria-hidden':'true'},'→'))].filter(Boolean));done.hidden=false;burst();setTimeout(()=>done.scrollIntoView({behavior:'smooth',block:'nearest'}),60)};
+    else{o.push(`💌 ${to}님이 초대를 수락했어요`,tl,'');vals.forEach((x,j)=>{if(x)o.push(`${ic[j]} ${x}`)});if(m)o.push('','❄ 함께 온 메시지',m);if(rl)o.push('','확정된 초대장 보기',rl)}return o.join('\n')};
+   const done=h('div',{class:'fx-done',hidden:true});const showDone=ok=>{const ks=!!M.share;const pre=h('pre',{class:'fx-rep',hidden:ok||ks},txt());const ic=h('span',{class:'kk-i','aria-hidden':'true'});ic.innerHTML=KKSVG;
+    const kb=h('button',{class:'fx-kk',type:'button',onclick:async ev=>{const t=ev.currentTarget;if(M.share){M.share(rshare());return}try{await navigator.clipboard.writeText(txt());t.lastChild.textContent='복사됐어요. 카톡에 붙여넣어줘'}catch(x){pre.hidden=false;t.lastChild.textContent='아래 답장을 길게 눌러 복사해줘'}}},ic,h('span',{},'카카오톡으로 공유하기'));
+    const mk=h(M.makerUrl?'a':'button',M.makerUrl?{class:'fx-mk2',href:M.makerUrl,target:'_blank',rel:'noopener'}:{class:'fx-mk2',type:'button',onclick:()=>root.dispatchEvent(new CustomEvent('fs-make',{bubbles:true}))},'나도 초대장 만들기 →');
+    done.replaceChildren(h('p',{class:'fx-ok'},'초대를 수락했어요 ✓'),h('p',{class:'fx-tiny2'},ks?'보낸 사람한테 카톡으로 알려줘':ok?'답장이 복사됐어요. 카톡에 붙여넣어서 보내줘':'아래 답장을 길게 눌러 복사해서 보내줘'),pre,kb,mk);done.hidden=false;burst();setTimeout(()=>done.scrollIntoView({behavior:'smooth',block:'nearest'}),60)};
    const top=[];if(sk==='resort')top.push(h('div',{class:'bp-h'},h('b',{},'Boarding Pass'),h('span',{},`✈ Gate B · Flight ${fno()}`)),h('div',{class:'bp-r'},'ICN',h('span',{},'✈'),A.tripCode||'???'),h('div',{class:'bp-n'},h('span',{},'서울 인천'),h('span',{},A.trip||'어디든')));
    if(sk==='maltang')top.push(peek());
    if(sk==='stadium')top.push(h('div',{class:'tk-top'},h('span',{},'HOME'),h('span',{},'VS'),h('span',{},'BIRTHDAY')));
    const ex=sk==='resort'?[h('dt',{},'좌석'),h('dd',{},'1A · 퍼스트')]:sk==='stadium'?[h('dt',{},'좌석'),h('dd',{},'VIP 1루석 1열')]:[];
    if(sk==='xmas'){const po=h('div',{class:'xm-inv-post'});po.innerHTML=POST(A.date||C.fixedDate);top.push(po,h('span',{class:'xm-sc'},'Merry Christmas'))}
    const card=h('div',{class:'fx-inv'},top,sk==='resort'?null:heads(3,'fx-heads inv-heads'),h('h4',{},c.title||'우리 약속'),h('dl',{class:'fx-kv'},rows.map(([a,b])=>[h('dt',{},a),h('dd',{},b)]),ex),sk==='vn'?null:h('p',{class:'fx-close'},close),(sk==='resort'||sk==='stadium')?h('div',{class:'fx-bar'}):null);
-   return{t:T(sk==='vn'?close:''),s:Sb(''),b:[card,note,done],a:[B(c.btn||'답장 보내기','go',async e=>{const b=e.currentTarget;if(M.onAccept&&!sent){sent=1;try{M.onAccept(pay())}catch(x){}}if(M.share){showDone(true);M.share(rshare());if(b)b.hidden=true;return}let ok=true;try{await navigator.clipboard.writeText(txt())}catch(x){ok=false}showDone(ok);if(b)b.textContent='다시 복사'}),msg,h('button',{class:'fx-link',type:'button',onclick:()=>{A={...A0};i=0;draw()}},c.re||'처음부터 다시')],who:sk==='vn'?(C.from||'나'):c.who,friend:true,inv:true,stk:true}}
+   return{t:T(sk==='vn'?close:''),s:Sb(''),b:[card,note,done],a:[B(c.btn||'답장 보내기','go',async e=>{const b=e.currentTarget;if(M.onAccept&&!sent){sent=1;try{M.onAccept(pay())}catch(x){}}if(M.share){showDone(true);M.share(rshare());if(b)b.hidden=true;return}let ok=true;try{await navigator.clipboard.writeText(txt())}catch(x){ok=false}showDone(ok);if(b)b.hidden=true}),msg,h('button',{class:'fx-link',type:'button',onclick:()=>{A={...A0};i=0;draw()}},c.re||'처음부터 다시')],who:sk==='vn'?(C.from||'나'):c.who,friend:true,inv:true,stk:true}}
  };
  function typeIn(t){if(RM())return;const full=t.textContent;if(!full)return;t.textContent='';let k=0;const iv=setInterval(()=>{if(t.textContent!==full.slice(0,k)){clearInterval(iv);return}t.textContent=full.slice(0,++k);if(k>=full.length)clearInterval(iv)},40)}
  function actor(){let head;if(ST[0])head=h('img',{src:ST[0],alt:''});else{head=h('div',{class:'fc'});head.innerHTML=STAFF}const body=h('div');body.innerHTML=SUIT;return h('div',{class:'vn-actor'},head,body)}
@@ -1067,7 +1076,7 @@ const d=h('input',{type:'date',class:'fx-inp','aria-label':'날짜'}),tm=h('inpu
  draw();sync();
  const inst={restart(){A={...A0};i=0;draw();sync()},step:()=>steps[i],music(on){if(!mus)return false;if(on===undefined)on=!mus.on;if(on){muted=false;mus.start()}else{mus.stop();muted=true}sync();return mus.on},track:bid,destroy(){root.removeEventListener('pointerdown',kick);root.removeEventListener('click',tap,true);if(mus)mus.stop();if(root.__fs===inst)root.__fs=null}};root.__fs=inst;return inst;
 }
-return{mount,SK,BGM,BGMD,b32e,b32d};
+return{mount,SK,BGM,BGMD,b32e,b32d,KKSVG};
 })();
 </script>
 
@@ -1360,14 +1369,21 @@ $('#sharecopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#sh
  if(hs[0]==='r'){let p=null;try{p=JSON.parse(new TextDecoder().decode(FS.b32d(hs.slice(2))))}catch(e){}if(!p){say('답장 카드를 못 읽었어요.');return}rsvp(g,p);return}
  say('초대장 여는 중…');let id=hs.slice(2);if(hs[0]==='x'){try{id=new TextDecoder().decode(FS.b32d(id))}catch(e){say('초대장 주소가 올바르지 않아요.');return}}if(!API){say('초대장 서버가 아직 연결 안 됐어요.');return}
  const tm=setTimeout(()=>say('초대장을 못 불러왔어요. 링크를 다시 확인해줘.'),12000);
- fetch(API+'/fs-open?id='+encodeURIComponent(id)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>Array.isArray(d)?d[0]:d).then(d=>{clearTimeout(tm);if(!d||!d.c)throw 0;g.replaceChildren();const a=document.createElement('div');a.className='g-app';g.append(a);const m=d.m||{};FS.mount(a,d.c,{photos:Array.isArray(m.photos)?m.photos:[],stickers:[],chars:Array.isArray(m.chars)?m.chars:[],bgm:m.bgm||'none',makerUrl:MAKER,replyBase:MAKER,share,onAccept:p=>post('fs-reply',{id,picked_date:p.d||'',picked_time:p.tm||'',picked_place:p.tr||p.p||'',picked_gift:p.g||'',reply_message:p.m||''}).catch(()=>{})})}).catch(()=>{clearTimeout(tm);say('초대장을 못 불러왔어요. 링크를 다시 확인해줘.')})})();
-function rsvp(g,p){const T=x=>String(x==null?'':x).slice(0,80);const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
- const W=['일','월','화','수','목','금','토'];let when='';if(/^\d{4}-\d\d-\d\d$/.test(p.d||'')){const D=new Date(p.d+'T00:00');when=`${D.getMonth()+1}월 ${D.getDate()}일 (${W[D.getDay()]})`;if(/^\d\d:\d\d$/.test(p.tm||'')){const h=+p.tm.slice(0,2);when+=` ${h<12?'오전':'오후'} ${h%12||12}:${p.tm.slice(3)}`}}
- const wrap=el('div','rs'),inn=el('div','rs-in'),card=el('div','rs-card');inn.append(el('p','rs-sc','Thank you'));card.append(el('span','rs-seal','♥'),el('h1','',`${T(p.n)||'친구'}님이 초대를 수락했어요`),el('p','ev',T(p.t)||'우리 약속'));
+ fetch(API+'/fs-open?id='+encodeURIComponent(id)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>Array.isArray(d)?d[0]:d).then(d=>{clearTimeout(tm);if(!d||!d.c)throw 0;if(d.reply&&(d.reply.date||d.reply.place||d.reply.gift||d.reply.message)){confirmed(g,d,id);return}g.replaceChildren();const a=document.createElement('div');a.className='g-app';g.append(a);const m=d.m||{};FS.mount(a,d.c,{photos:Array.isArray(m.photos)?m.photos:[],stickers:[],chars:Array.isArray(m.chars)?m.chars:[],bgm:m.bgm||'none',makerUrl:MAKER,replyBase:MAKER,inviteUrl:MAKER+'#i-'+id,share,onAccept:p=>post('fs-reply',{id,picked_date:p.d||'',picked_time:p.tm||'',picked_place:p.tr||p.p||'',picked_gift:p.g||'',reply_message:p.m||''}).catch(()=>{})})}).catch(()=>{clearTimeout(tm);say('초대장을 못 불러왔어요. 링크를 다시 확인해줘.')})})();
+function confirmed(g,d,id){const c=d.c||{},r=d.reply||{},m=d.m||{};const opt=(o,n)=>((o&&o.options)||[]).find(x=>x.name===n)||{};const trip=!!c.trip;
+ const ph=Array.isArray(m.photos)&&m.photos[0]&&(m.photos[0].head||m.photos[0].full);
+ rsvp(g,{n:c.to||'',t:(c.invite&&c.invite.title)||'',d:r.date||c.fixedDate||'',tm:r.time||'',p:trip?'':r.place,pe:trip?'':opt(c.place,r.place).emoji,tr:trip?r.place:'',te:trip?opt(c.trip,r.place).emoji:'',a:c.area||'',g:r.gift,ge:opt(c.gift,r.gift).emoji,m:r.message},{photo:ph,url:MAKER+'#i-'+id})}
+function rsvp(g,p,o){o=o||{};const T=x=>String(x==null?'':x).slice(0,80);const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+ const W=['일','월','화','수','목','금','토'];let when='';const dm=String(p.d||'').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);if(dm){const D=new Date(+dm[1],+dm[2]-1,+dm[3]);when=`${D.getMonth()+1}월 ${D.getDate()}일 (${W[D.getDay()]})`;const tm=String(p.tm||'').match(/^(\d{1,2}):(\d\d)/);if(tm){const hh=+tm[1];when+=` ${hh<12?'오전':'오후'} ${hh%12||12}:${tm[2]}`}}
+ const wrap=el('div','rs'),inn=el('div','rs-in'),card=el('div','rs-card');inn.append(el('p','rs-sc','See you soon'));
+ if(o.photo){const im=el('img','rs-ph');im.src=o.photo;im.alt='';card.append(im)}else card.append(el('span','rs-seal','♥'));
+ card.append(el('h1','',`${T(p.n)||'친구'}님이 초대를 수락했어요`),el('p','ev',T(p.t)||'우리 약속'));
  const dl=el('dl');const row=(k,v)=>{if(v){dl.append(el('dt','',k),el('dd','',v))}};row('언제',when);row(p.tr?'어디로':'먹을 거',T(p.tr?((p.te?p.te+' ':'')+p.tr):((p.pe?p.pe+' ':'')+(p.p||''))).trim());row('동네',p.tr?'':T(p.a));row('받고 싶은 거',T((p.ge?p.ge+' ':'')+(p.g||'')).trim());card.append(dl);
  if(p.m){const mm=el('div','rs-msg');mm.append(el('small','','함께 온 메시지'),document.createTextNode(T(p.m)));card.append(mm)}
- const mk=el('a','rs-make');mk.href=MAKER;mk.target='_blank';mk.rel='noopener';const l=el('span');l.append(el('b','','나도 초대장 만들기'),el('small','','친구 사진 넣고 1분이면 끝'));mk.append(l,el('span','','→'));
- inn.append(card,mk);wrap.append(inn);g.replaceChildren(wrap)}
+ const url=o.url||(MAKER+location.hash);const kb=el('button','rs-kk');kb.type='button';const ic=el('span','kk-i');ic.innerHTML=FS.KKSVG;kb.append(ic,el('span','','카카오톡으로 공유하기'));
+ kb.onclick=async()=>{const desc=[when,p.tr||p.p||'',p.g||''].filter(Boolean).join(' · ');if(typeof share==='function'){await share({title:`${T(p.n)||'친구'}님이 초대를 수락했어요`,desc,url,btn:'확정된 초대장 보기'});return}try{await navigator.clipboard.writeText(`💌 ${T(p.n)||'친구'}님이 초대를 수락했어요\n${desc}\n\n${url}`);kb.lastChild.textContent='복사됐어요. 카톡에 붙여넣어줘'}catch(e){kb.lastChild.textContent='복사가 안 돼요'}};
+ const mk=el('a','rs-mk2','나도 초대장 만들기 →');mk.href=MAKER;mk.target='_blank';mk.rel='noopener';
+ inn.append(card,kb,mk);wrap.append(inn);g.replaceChildren(wrap)}
 window.addEventListener('hashchange',()=>{if(/^#[ixr]-/.test(location.hash))location.reload()});
 dlP.then(dl=>{if(!dl)return;saveBtn.hidden=false;saveBtn.onclick=async()=>{const c=curCfg();if(!c)return;const nm=(c.to||'friend').replace(/[^\p{L}\p{N}]/gu,'')||'friend';try{await dl.save({filename:`feel-special-${nm}.html`,data:new Blob([await standalone(c)],{type:'text/html'})});st.textContent='저장했어요.'}catch(e){if(e&&e.code!=='declined')st.textContent='저장이 안 됐어요. 잠시 후 다시 눌러주세요.'}}});
 

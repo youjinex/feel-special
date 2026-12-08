@@ -181,7 +181,9 @@
           "matchingColumns": [],
           "schema": []
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "b95d6a88-9111-4acd-9d10-70cda6a651c5",
       "name": "시트에 기록",
@@ -268,7 +270,7 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        720,
+        1200,
         260
       ]
     },
@@ -378,7 +380,9 @@
           ],
           "schema": []
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "53e4869b-6622-49d2-9dea-ed778cdcff90",
       "name": "시트에 수락 표시",
@@ -473,6 +477,53 @@
         560,
         780
       ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "1L0x5Q8ITZYY8cY9ME4MLzhV_fgGwc0xC_s-ZB2gOugI",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "시트1"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "id",
+              "lookupValue": "={{ $('초대장 열기').item.json.query.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "496cc787-4a82-4577-b1ed-00fea103f23e",
+      "name": "답장 있는지 확인",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        260
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const inv = $('JSON으로 바꾸기').first().json;\nconst row = ($input.first() || {}).json || {};\nconst out = { ...inv };\nif (row.status === '수락') {\n  out.reply = { date: String(row.picked_date || ''), time: String(row.picked_time || ''), place: String(row.picked_place || ''), gift: String(row.picked_gift || ''), message: String(row.reply_message || ''), at: String(row.accepted_at || '') };\n}\nreturn [{ json: out }];"
+      },
+      "id": "5a741249-0a3f-437d-9768-1ffa7693e3ab",
+      "name": "답장 합치기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        260
+      ]
     }
   ],
   "connections": {
@@ -546,7 +597,7 @@
       "main": [
         [
           {
-            "node": "초대장 돌려주기",
+            "node": "답장 있는지 확인",
             "type": "main",
             "index": 0
           }
@@ -614,6 +665,28 @@
           {
             "node": "대본 작가",
             "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "답장 있는지 확인": {
+      "main": [
+        [
+          {
+            "node": "답장 합치기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "답장 합치기": {
+      "main": [
+        [
+          {
+            "node": "초대장 돌려주기",
+            "type": "main",
             "index": 0
           }
         ]
