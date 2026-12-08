@@ -573,7 +573,8 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .share-b{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .share{max-width:380px;margin:14px auto 0;padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--edge2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .share-h{margin:0 0 10px;font-weight:700;font-size:14px}
-.share-t{margin:0;padding:14px;border-radius:14px;background:#fff;color:#1f1a1d;font:14px/1.6 Pretendard,sans-serif;white-space:pre-wrap;word-break:break-all;max-height:220px;overflow:auto}
+.share{position:relative}.share.pop{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:79;width:min(400px,calc(100% - 32px));max-width:none;margin:0;max-height:calc(100dvh - 40px);overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.35)}.share-bg{position:fixed;inset:0;z-index:78;background:rgba(15,10,14,.55)}.share-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:18px;line-height:34px;cursor:pointer;opacity:.7}.share-x:hover{opacity:1}
+.share-t{margin:0;padding:14px;border-radius:14px;background:#fff;color:#1f1a1d;font:14px/1.6 Pretendard,sans-serif;white-space:pre-wrap;word-break:break-all;max-height:220px;overflow:auto;overflow-wrap:anywhere;word-break:break-all}
 .share-a{display:flex;gap:8px;margin-top:10px}.share-a .ghost{flex:1;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
 .kk-b{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin-top:10px;min-height:50px;border:0;border-radius:14px;background:#FEE500;color:#191919;font:700 15px Pretendard,sans-serif;cursor:pointer}
 button.fx-lnk{font:inherit;font-size:14px;font-weight:600;border:0;cursor:pointer}
@@ -606,7 +607,7 @@ body.guest>*:not(#guest){display:none!important}
 <div class="phone"><div class="screen" id="screen"></div></div>
 <div class="pvbar"><button class="ghost" id="restart" type="button">처음부터 보기</button><button class="ghost" id="save" type="button" hidden>웹 파일로 저장</button><button class="ghost share-b" id="link" type="button" hidden>링크로 보내기</button></div>
 <div class="share" id="share" hidden>
-<p class="share-h">카톡에 이렇게 보내져요</p>
+<button class="share-x" id="sharex" type="button" aria-label="닫기">✕</button><p class="share-h">카톡에 이렇게 보내져요</p>
 <pre class="share-t" id="sharetxt"></pre>
 <button class="kk-b" id="sharekk" type="button" hidden><svg viewBox="0 0 24 22" width="20" height="18" aria-hidden="true"><path d="M12 1C5.9 1 1 4.9 1 9.6c0 3 2 5.7 5.1 7.2l-1.1 4.1c-.1.4.3.6.6.4l4.9-3.2c.5.1 1 .1 1.5.1 6.1 0 11-3.9 11-8.6S18.1 1 12 1z" fill="#191919"/></svg>카카오톡으로 보내기</button>
 <div class="share-a"><button class="ghost" id="sharecopy" type="button">메시지 복사</button><a class="ghost" id="shareopen" target="_blank" rel="noopener">친구 화면 열어보기</a></div>
@@ -1364,9 +1365,12 @@ asP.then(()=>{if(document.body.classList.contains('guest'))return;const lb=$('#l
  let copied;try{copied=(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write)?navigator.clipboard.write([new ClipboardItem({'text/plain':made.then(x=>new Blob([x.text],{type:'text/plain'}))})]).then(()=>true,()=>false):null}catch(e){copied=null}
  made.then(async x=>{let ok=copied?await copied:false;if(!ok){try{await navigator.clipboard.writeText(x.text);ok=true}catch(e){}}
   $('#sharetxt').textContent=x.text;$('#shareopen').href=x.url;const kb=$('#sharekk');kb.hidden=false;kb.onclick=async()=>{const how=await share({title:`${from}님의 초대장이 도착했어요`,desc:msg||'초대장을 열어서 확인해보세요',url:x.url,btn:'초대장 열어보기'});if(how==='copy')toast('카톡 공유가 안 돼서 링크를 복사했어요')};
-  $('#share').hidden=false;lb.textContent=ok?'복사됐어요 ✓':'링크로 보내기';toast(ok?'링크가 복사됐어요. 카톡에 붙여넣으면 돼요':'링크를 만들었어요. 아래에서 복사해줘');st.textContent=ok?'링크가 복사됐어요. 카톡에 붙여넣거나 아래 카카오톡 버튼으로 보내면 돼요.':'링크를 만들었어요.';$('#share').scrollIntoView({behavior:'smooth',block:'nearest'});setTimeout(()=>{lb.textContent='링크로 보내기'},2600)})
+  openShare();lb.textContent=ok?'복사됐어요 ✓':'링크로 보내기';toast(ok?'링크가 복사됐어요. 카톡에 붙여넣으면 돼요':'링크를 만들었어요. 메시지 복사를 눌러줘');st.textContent=ok?'링크가 복사됐어요. 카톡에 붙여넣거나 카카오톡 버튼으로 보내면 돼요.':'링크를 만들었어요.';setTimeout(()=>{lb.textContent='링크로 보내기'},2600)})
  .catch(()=>{lb.textContent='링크로 보내기';toast('링크를 못 만들었어요. 잠시 후 다시 눌러주세요');st.textContent='링크를 못 만들었어요. n8n 워크플로를 확인해주세요.'})
  .finally(()=>{busy=false;lb.disabled=false})}});
+function openShare(){const sh=$('#share');let bg=document.querySelector('.share-bg');if(!bg){bg=document.createElement('div');bg.className='share-bg';bg.onclick=closeShare;document.body.append(bg)}bg.hidden=false;document.body.append(sh);sh.classList.add('pop');sh.hidden=false;$('#sharex').focus({preventScroll:true})}
+function closeShare(){const sh=$('#share'),bg=document.querySelector('.share-bg');sh.hidden=true;if(bg)bg.hidden=true}
+$('#sharex').onclick=closeShare;addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#share').hidden)closeShare()});
 $('#sharecopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#sharetxt').textContent);toast('복사됐어요');$('#sharecopy').textContent='복사됨!';setTimeout(()=>$('#sharecopy').textContent='메시지 복사',1600)}catch(e){const r=document.createRange();r.selectNodeContents($('#sharetxt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}};
 (function guest(){const hs=location.hash.slice(1);if(!/^[ixr]-/.test(hs))return;document.body.classList.add('guest');const g=document.createElement('div');g.id='guest';document.body.append(g);
  const say=t=>{g.replaceChildren();const d=document.createElement('div');d.className='g-msg';d.textContent=t;g.append(d)};
