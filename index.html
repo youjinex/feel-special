@@ -45,6 +45,7 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .pv{position:sticky;top:20px;grid-column:2;grid-row:1}
 .slip{grid-column:1;grid-row:1}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.pv{position:static;grid-column:1}.slip{grid-row:2}}
+.fresh .pv{display:none}.fresh .wrap{grid-template-columns:minmax(0,760px);justify-content:start}.fresh .slip{grid-row:auto}
 </style>
 <header class="top">
 <p class="brand">Feel Special</p>
@@ -1116,9 +1117,9 @@ async function share({title,desc,url,btn}){try{const K=await kakao();K.Share.sen
  try{await navigator.clipboard.writeText([title,desc,url].filter(Boolean).join('\n'));return'copy'}catch(e){return'fail'}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function load(){let d=SAMPLE;quiz=SAMPLEQ.map(q=>({...q}));try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){d={...SAMPLE,...s.v};if(s.skin&&(s.skin==='auto'||FS.SK[s.skin]))skin=s.skin;if(Array.isArray(s.quiz))quiz=s.quiz;if(Array.isArray(s.menu))menu=s.menu.slice(0,5);if(Array.isArray(s.custom))custom=s.custom.slice(0,8);if(s.bgm&&(s.bgm==='none'||FS.BGM[s.bgm]))bgm=s.bgm;if(Array.isArray(s.dests))dests=s.dests.slice(0,4);if(Array.isArray(s.dcustom))dcustom=s.dcustom.slice(0,8);if(['free','slots','fixed'].includes(s.dmode))dmode=s.dmode;else if(s.v&&s.v.date)dmode='fixed';if(s.dsl&&Array.isArray(s.dsl.dates))dsl={dates:s.dsl.dates.filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).slice(0,31),times:Array.isArray(s.dsl.times)?s.dsl.times.slice(0,12):[]};if(s.gmode==='own'||s.gmode==='pick')gmode=s.gmode;if(Array.isArray(s.gifts))gifts=s.gifts.slice(0,4);if(Array.isArray(s.gcust))gcust=s.gcust.slice(0,8);if(Array.isArray(s.gown)&&s.gown.length)gown=s.gown.slice(0,4).map(r=>({name:String(r.name||''),img:''}));if(s.v&&s.v.gifts&&!s.gifts&&!s.gmode){gmode='own';gown=s.v.gifts.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4).map(n=>({name:n,img:''}))}}}catch(e){}for(const[k,v]of Object.entries(d)){if(k==='occ'){const r=form.querySelector(`input[name=occ][value="${v}"]`);if(r)r.checked=true}else if(form.elements[k])form.elements[k].value=v}}
+function load(){let d=SAMPLE;quiz=SAMPLEQ.map(q=>({...q}));try{const s=JSON.parse(sessionStorage.getItem(KEY)||'null');if(s){d={...SAMPLE,...s.v};if(s.skin&&(s.skin==='auto'||FS.SK[s.skin]))skin=s.skin;if(Array.isArray(s.quiz))quiz=s.quiz;if(Array.isArray(s.menu))menu=s.menu.slice(0,5);if(Array.isArray(s.custom))custom=s.custom.slice(0,8);if(s.bgm&&(s.bgm==='none'||FS.BGM[s.bgm]))bgm=s.bgm;if(Array.isArray(s.dests))dests=s.dests.slice(0,4);if(Array.isArray(s.dcustom))dcustom=s.dcustom.slice(0,8);if(['free','slots','fixed'].includes(s.dmode))dmode=s.dmode;else if(s.v&&s.v.date)dmode='fixed';if(s.dsl&&Array.isArray(s.dsl.dates))dsl={dates:s.dsl.dates.filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).slice(0,31),times:Array.isArray(s.dsl.times)?s.dsl.times.slice(0,12):[]};if(s.gmode==='own'||s.gmode==='pick')gmode=s.gmode;if(Array.isArray(s.gifts))gifts=s.gifts.slice(0,4);if(Array.isArray(s.gcust))gcust=s.gcust.slice(0,8);if(Array.isArray(s.gown)&&s.gown.length)gown=s.gown.slice(0,4).map(r=>({name:String(r.name||''),img:''}));if(s.v&&s.v.gifts&&!s.gifts&&!s.gmode){gmode='own';gown=s.v.gifts.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4).map(n=>({name:n,img:''}))}}}catch(e){}for(const[k,v]of Object.entries(d)){if(k==='occ'){const r=form.querySelector(`input[name=occ][value="${v}"]`);if(r)r.checked=true}else if(form.elements[k])form.elements[k].value=v}}
 function read(){const f=form.elements;const v={occ:(form.querySelector('input[name=occ]:checked')||{}).value||'생일'};for(const k of['name','rel','age','ho','hoc','taste','from','date','area','budget','note'])v[k]=(f[k].value||'').trim();v.places='';v.gifts='';if(dmode!=='fixed')v.date='';if(dmode==='slots'&&dsl.dates.length)v.slotMonth=dsl.dates[0].slice(5,7);return v}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify({v:read(),skin,quiz,menu,custom,bgm,dests,dcustom,dmode,dsl,gmode,gifts,gcust,gown:gown.map(r=>({name:r.name,img:''}))}))}catch(e){}}
+function persist(){try{sessionStorage.setItem(KEY,JSON.stringify({v:read(),skin,quiz,menu,custom,bgm,dests,dcustom,dmode,dsl,gmode,gifts,gcust,gown:gown.map(r=>({name:r.name,img:''}))}))}catch(e){}}
 
 const jb=s=>{const c=(s||'').trim().slice(-1).charCodeAt(0);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28!==0};
 const ya=s=>jb(s)?'아':'야',eun=s=>jb(s)?'은':'는';
@@ -1341,7 +1342,7 @@ let et;
 function hoSync(){const f=form.elements,v=read(),nm=v.name||'지수',o=f.ho.options;o[0].textContent=`자동 (${callOf({...v,ho:'auto'}).call})`;o[1].textContent=TITLE.test(nm)?nm:nm+ya(nm);o[2].textContent=nm;$('#hocf').hidden=f.ho.value!=='custom'}
 form.addEventListener('input',e=>{if(['name','rel','ho'].includes(e.target.name))hoSync()});
 let timer;form.addEventListener('input',e=>{if(e.target.closest('#quiz,#edbox,#menu,.madd,.bgm,#giftcard,#dslots')||e.target.name==='dmode'||e.target.type==='file')return;persist();clearTimeout(timer);timer=setTimeout(()=>{if(!cfg||cfg.source==='rule'&&!cfg.edited){cfg=ruleCfg(read());show(inst&&inst.step());drawEditor()}else why.textContent='바뀐 정보는 초대장 다시 만들기를 누르면 반영돼요.'},350);thumbsSoon()});
-form.addEventListener('submit',async e=>{e.preventDefault();const v=read();const base=ruleCfg(v);go.disabled=true;why.textContent='';st.textContent='AI 연결하는 중…';
+form.addEventListener('submit',async e=>{e.preventDefault();document.body.classList.remove('fresh');persist();const v=read();const base=ruleCfg(v);go.disabled=true;why.textContent='';st.textContent='AI 연결하는 중…';
  const sample=await sampleP;
  if(!sample){cfg=base;show();drawEditor();st.textContent='AI 서버가 연결 안 돼서 기본 대본으로 만들었어요.';why.textContent=base.reason;go.disabled=false;return}
  try{st.textContent='대본 쓰는 중… (보통 10~40초)';const ai=await sample.json(prompt(v,base),{cache:false,onText:({text})=>{st.textContent=`대본 쓰는 중… ${text.length}자`}});cfg=merge(ai,base);show();drawEditor();st.textContent='완성! 마음에 안 드는 줄은 아래 "대본 직접 고치기"에서 바꾸면 돼요.';why.textContent=cfg.reason;go.textContent='초대장 다시 만들기';if(matchMedia('(max-width:900px)').matches)$('#pv').scrollIntoView({behavior:'smooth'})}
@@ -1395,7 +1396,7 @@ function rsvp(g,p,o){o=o||{};const T=x=>String(x==null?'':x).slice(0,80);const e
 window.addEventListener('hashchange',()=>{if(/^#[ixr]-/.test(location.hash))location.reload()});
 dlP.then(dl=>{if(!dl)return;saveBtn.hidden=false;saveBtn.onclick=async()=>{const c=curCfg();if(!c)return;const nm=(c.to||'friend').replace(/[^\p{L}\p{N}]/gu,'')||'friend';try{await dl.save({filename:`feel-special-${nm}.html`,data:new Blob([await standalone(c)],{type:'text/html'})});st.textContent='저장했어요.'}catch(e){if(e&&e.code!=='declined')st.textContent='저장이 안 됐어요. 잠시 후 다시 눌러주세요.'}}});
 
-load();hoSync();drawSlots();drawChars();drawGifts();drawDates();drawQuiz();drawMenu();drawSkins();cfg=ruleCfg(read());show();drawEditor();
+try{if(!document.body.classList.contains('guest')&&!sessionStorage.getItem(KEY))document.body.classList.add('fresh')}catch(e){}load();hoSync();drawSlots();drawChars();drawGifts();drawDates();drawQuiz();drawMenu();drawSkins();cfg=ruleCfg(read());show();drawEditor();
 }
 </script>
 </body>
