@@ -1,0 +1,627 @@
+{
+  "name": "Feel Special 초대장",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fs-create",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "f02addfd-5800-4063-a131-3990d2be6008",
+      "name": "초대장 만들기",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "b5a8caf2-206c-44d6-bf0a-aed8d03ab1e4"
+    },
+    {
+      "parameters": {
+        "operation": "createFromText",
+        "content": "={{ JSON.stringify($json.body.invite) }}",
+        "name": "={{ 'invite-' + $now.toFormat('yyyyMMdd-HHmmss') + '-' + ($json.body.log.to || 'friend') + '.json' }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "18Fn12NnJklZsoEBNtZw6UspDH5UwehKx",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "id": "d6eb87c4-f119-4f4f-a4f1-53900fb9e1fc",
+      "name": "초대장 파일 저장",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c11cffe8-a89b-4a5f-b2b6-769ee061aa15",
+              "name": "id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "7d75ac0e-95f8-46d4-a396-9a87ca18cf6b",
+              "name": "created_at",
+              "value": "={{ $now.setZone('Asia/Seoul').toFormat('yyyy-MM-dd HH:mm') }}",
+              "type": "string"
+            },
+            {
+              "id": "01263dd5-9858-481d-90e7-1340c92848b5",
+              "name": "status",
+              "value": "보냄",
+              "type": "string"
+            },
+            {
+              "id": "d91f0485-69e0-4004-bcbb-d8faec24ca53",
+              "name": "from",
+              "value": "={{ $('초대장 만들기').item.json.body.log.from || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "c48ce813-4788-4d99-908e-4220ccb92423",
+              "name": "to",
+              "value": "={{ $('초대장 만들기').item.json.body.log.to || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "844e7797-e197-432c-b36d-a35b384cca5e",
+              "name": "relation",
+              "value": "={{ $('초대장 만들기').item.json.body.log.relation || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "48b3d68c-a5fb-40e1-af6f-8e483bc7656a",
+              "name": "age",
+              "value": "={{ $('초대장 만들기').item.json.body.log.age || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "90b34d26-c1c0-4989-872b-2b2757203562",
+              "name": "call",
+              "value": "={{ $('초대장 만들기').item.json.body.log.call || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "5d7d8a52-4617-4175-aa5a-9a6b498a4f04",
+              "name": "occasion",
+              "value": "={{ $('초대장 만들기').item.json.body.log.occasion || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "c11d97f3-3167-4621-9f79-9ca1a4877e4b",
+              "name": "template",
+              "value": "={{ $('초대장 만들기').item.json.body.log.template || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "99791dbf-603a-4add-8d7d-4f1ca3be7644",
+              "name": "date_mode",
+              "value": "={{ $('초대장 만들기').item.json.body.log.date_mode || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "b1e552eb-ae42-4f28-9d21-cebb79d1a84c",
+              "name": "date_options",
+              "value": "={{ $('초대장 만들기').item.json.body.log.date_options || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "f65c8d3e-80ae-4319-8cb0-5ffa60c63854",
+              "name": "menu_options",
+              "value": "={{ $('초대장 만들기').item.json.body.log.menu_options || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "309766ef-bbef-481c-99c5-71c7285c17c4",
+              "name": "gift_options",
+              "value": "={{ $('초대장 만들기').item.json.body.log.gift_options || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "1db6ca42-ced3-45d3-ae66-4ce996f254b9",
+              "name": "closing",
+              "value": "={{ $('초대장 만들기').item.json.body.log.closing || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "15b9bf2e-07b8-4e83-a0bc-c88891053f43",
+              "name": "link",
+              "value": "={{ ($('초대장 만들기').item.json.body.site || '') + '#i-' + $json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d6d1b85b-1124-452a-8081-5244fdeee25f",
+      "name": "로그 한 줄",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1L0x5Q8ITZYY8cY9ME4MLzhV_fgGwc0xC_s-ZB2gOugI",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "시트1"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "b95d6a88-9111-4acd-9d10-70cda6a651c5",
+      "name": "시트에 기록",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { id: $('로그 한 줄').item.json.id, link: $('로그 한 줄').item.json.link } }}",
+        "options": {}
+      },
+      "id": "dfe6be1b-b335-4125-b217-2a9a68fff96e",
+      "name": "링크 돌려주기",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "fs-open",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "c92b5e58-a0b0-4867-b4f9-306db1be3964",
+      "name": "초대장 열기",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        260
+      ],
+      "webhookId": "2712ea62-fc24-4676-8f2b-5a68c8276ed9"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.query.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "id": "7c1541d1-6976-44d8-b63d-1dfc7b0566fd",
+      "name": "초대장 파일 받기",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        240,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const bin = $input.first().binary.data;\nif (!bin || !String(bin.fileName || '').startsWith('invite-')) throw new Error('초대장 파일이 아니에요');\nconst buf = await this.helpers.getBinaryDataBuffer(0, 'data');\nreturn [{ json: JSON.parse(buf.toString('utf8')) }];"
+      },
+      "id": "2567cc2e-c4bd-42c2-bccd-19dd6512f24d",
+      "name": "JSON으로 바꾸기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {}
+      },
+      "id": "0edb131b-1d33-4090-b493-d752b6ab9c4a",
+      "name": "초대장 돌려주기",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fs-reply",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "09280daa-b120-4b6b-9065-bc55f84d6799",
+      "name": "수락 답장",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        520
+      ],
+      "webhookId": "a2654332-bbd0-4d00-9823-8016cebd1381"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d795f071-55ab-4983-9d43-82c18d0212a7",
+              "name": "id",
+              "value": "={{ $json.body.id }}",
+              "type": "string"
+            },
+            {
+              "id": "8daaef8f-8686-48b1-afd8-4c5b82d28bf0",
+              "name": "status",
+              "value": "수락",
+              "type": "string"
+            },
+            {
+              "id": "8fdb18dc-80e6-4e40-8caa-54ffaf9c47e2",
+              "name": "accepted_at",
+              "value": "={{ $now.setZone('Asia/Seoul').toFormat('yyyy-MM-dd HH:mm') }}",
+              "type": "string"
+            },
+            {
+              "id": "616bdae6-b901-4943-ae92-29af14ac0783",
+              "name": "picked_date",
+              "value": "={{ $json.body.picked_date || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "c0e7e5dd-7847-4f42-bcdd-8e97b2dfef18",
+              "name": "picked_time",
+              "value": "={{ $json.body.picked_time || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "fb9266a1-fa60-4ac2-8598-e20c9d1e40d4",
+              "name": "picked_place",
+              "value": "={{ $json.body.picked_place || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "34ca933e-ec9a-4c9a-98f3-4f1ea83d965f",
+              "name": "picked_gift",
+              "value": "={{ $json.body.picked_gift || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "c2201c2c-7959-4e34-a519-74a378de0d0f",
+              "name": "reply_message",
+              "value": "={{ $json.body.reply_message || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bcb3b8b3-5050-45f4-a822-de711e023b3d",
+      "name": "수락 기록",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1L0x5Q8ITZYY8cY9ME4MLzhV_fgGwc0xC_s-ZB2gOugI",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "시트1"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "53e4869b-6622-49d2-9dea-ed778cdcff90",
+      "name": "시트에 수락 표시",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true } }}",
+        "options": {}
+      },
+      "id": "1172dd89-a434-4107-8d72-a2c859e28934",
+      "name": "확인",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fs-ai",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "990bc735-b287-470b-ac78-5d9e14e6c228",
+      "name": "대본 요청",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        780
+      ],
+      "webhookId": "765e75de-b595-4d11-9aa5-a08bf7a56407"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.prompt }}"
+      },
+      "id": "cdeacb4f-d355-4737-8d0d-ba989c6129aa",
+      "name": "대본 작가",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        240,
+        780
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.9,
+          "responseFormat": "json_object"
+        }
+      },
+      "id": "8fc62b2c-a0ac-4654-8b36-ae6d9fbed87d",
+      "name": "OpenAI 모델",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        1000
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { text: $json.text } }}",
+        "options": {}
+      },
+      "id": "57501a37-cf6e-4d8c-a74b-a78d90480cd5",
+      "name": "대본 돌려주기",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        560,
+        780
+      ]
+    }
+  ],
+  "connections": {
+    "초대장 만들기": {
+      "main": [
+        [
+          {
+            "node": "초대장 파일 저장",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "초대장 파일 저장": {
+      "main": [
+        [
+          {
+            "node": "로그 한 줄",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "로그 한 줄": {
+      "main": [
+        [
+          {
+            "node": "시트에 기록",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "시트에 기록": {
+      "main": [
+        [
+          {
+            "node": "링크 돌려주기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "초대장 열기": {
+      "main": [
+        [
+          {
+            "node": "초대장 파일 받기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "초대장 파일 받기": {
+      "main": [
+        [
+          {
+            "node": "JSON으로 바꾸기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JSON으로 바꾸기": {
+      "main": [
+        [
+          {
+            "node": "초대장 돌려주기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "수락 답장": {
+      "main": [
+        [
+          {
+            "node": "수락 기록",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "수락 기록": {
+      "main": [
+        [
+          {
+            "node": "시트에 수락 표시",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "시트에 수락 표시": {
+      "main": [
+        [
+          {
+            "node": "확인",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "대본 요청": {
+      "main": [
+        [
+          {
+            "node": "대본 작가",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "대본 작가": {
+      "main": [
+        [
+          {
+            "node": "대본 돌려주기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI 모델": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "대본 작가",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
