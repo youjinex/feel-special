@@ -1360,7 +1360,7 @@ function giftOpts(){if(gmode==='own'){const o=gown.filter(r=>r.name.trim()||r.im
 function tripOpts(){return(dests.length?dests:read().occ==='여행'?['제주','부산','강릉','도쿄']:['도쿄','다낭','파리','제주']).slice(0,4).map(DONE)}
 function curSkin(){return cfg?cfg.skin:(skin==='auto'?pickSkin(read()):skin)}
 function menuOpts(v){return(menu.length?menu:defaultMenu(v)).slice(0,5).map(n=>({name:n,desc:'',emoji:EMO(n)}))}
-const CFG=window.FS_CONFIG||{};const API=String(CFG.n8n||'').replace(/\/+$/,'');const MAKER=CFG.site||(location.origin+location.pathname);
+const CFG=window.FS_CONFIG||{};const API=String(CFG.api||CFG.n8n||'').replace(/\/+$/,'');const MAKER=CFG.site||(location.origin+location.pathname);
 const post=(p,b)=>fetch(API+'/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()});
 const sampleP=Promise.resolve(API?{json:async prompt=>{const r=await post('fs-ai',{prompt});if(r&&r.steps)return r;let t=String((r&&(r.text||r.output))||'').replace(/```(json)?/g,'').trim();const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('no json');return JSON.parse(t.slice(a,b+1))}}:null);
 const dlP=Promise.resolve({save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}});

@@ -1,0 +1,23 @@
+# Feel Special 서버 설정
+name = "feel-special"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# 초대장·기록 저장
+[[d1_databases]]
+binding = "DB"
+database_name = "feel-special"
+database_id = "REPLACE_WITH_DATABASE_ID"   # npx wrangler d1 create feel-special 결과의 database_id
+
+# 매일 새벽 4시(한국 시간) = 19:00 UTC 에 30일 지난 사진·이름·메시지 삭제
+[triggers]
+crons = ["0 19 * * *"]
+
+[vars]
+SITE = "https://youjinex.github.io/feel-special/"
+ALLOWED_ORIGINS = "https://youjinex.github.io"
+OPENAI_MODEL = "gpt-4o-mini"
+AI_PER_HOUR = "40"
+
+[observability]
+enabled = true
