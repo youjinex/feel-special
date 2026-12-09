@@ -1,0 +1,234 @@
+{
+  "name": "Feel Special 30일 정리",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 4
+            }
+          ]
+        }
+      },
+      "id": "2e40f783-ee8e-499d-b4a8-9a4e48dfac85",
+      "name": "매일 새벽 4시",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://www.googleapis.com/drive/v3/files",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "={{ \"'18Fn12NnJklZsoEBNtZw6UspDH5UwehKx' in parents and name contains 'invite-' and trashed = false and createdTime < '\" + $now.minus({ days: 30 }).toUTC().toISO() + \"'\" }}"
+            },
+            {
+              "name": "fields",
+              "value": "files(id,name,createdTime)"
+            },
+            {
+              "name": "pageSize",
+              "value": "1000"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0b0cdec6-ad05-4345-981a-40138ee08a9b",
+      "name": "30일 지난 초대장 파일 찾기",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "files",
+        "options": {}
+      },
+      "id": "225abccd-c08b-4503-b1f5-5d88f271d555",
+      "name": "파일 하나씩",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        520,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "=https://www.googleapis.com/drive/v3/files/{{ $json.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api",
+        "options": {}
+      },
+      "id": "bb16730a-a35e-41d7-94fe-046efdcb1e94",
+      "name": "초대장 파일 삭제 (사진 포함)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        80
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "1L0x5Q8ITZYY8cY9ME4MLzhV_fgGwc0xC_s-ZB2gOugI",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "시트1"
+        },
+        "options": {}
+      },
+      "id": "f63f8717-5b8d-456f-b205-f319269dffa7",
+      "name": "기록 전체 읽기",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        260,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// 30일 지난 기록에서 이름·부르는 말·메시지를 지우고, 나이는 나이대로 바꿔요.\n// 관계·어떤 날·템플릿·메뉴/선물 후보·고른 결과·날짜는 통계용으로 남겨요.\nconst now = DateTime.now().setZone('Asia/Seoul');\nconst cut = now.minus({ days: 30 });\nconst band = v => {\n  const s = String(v ?? '').trim();\n  if (!s) return '';\n  if (/대/.test(s)) return s;               // 이미 나이대\n  const a = parseInt(s, 10);\n  if (isNaN(a)) return '';\n  if (a < 20) return '10대 이하';\n  if (a >= 60) return '60대 이상';\n  return Math.floor(a / 10) * 10 + '대';\n};\nconst out = [];\nfor (const it of $input.all()) {\n  const r = it.json;\n  if (!r.id || r.purged_at) continue;\n  const c = DateTime.fromFormat(String(r.created_at || ''), 'yyyy-MM-dd HH:mm', { zone: 'Asia/Seoul' });\n  if (!c.isValid || c > cut) continue;\n  out.push({ json: {\n    id: String(r.id),\n    from: '', to: '', call: '', closing: '', reply_message: '',\n    age: band(r.age),\n    purged_at: now.toFormat('yyyy-MM-dd HH:mm'),\n  } });\n}\nreturn out;"
+      },
+      "id": "c754a0d2-aeed-4b4a-a7ac-2575ea34315a",
+      "name": "30일 지난 행: 이름·메시지 지우기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1L0x5Q8ITZYY8cY9ME4MLzhV_fgGwc0xC_s-ZB2gOugI",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "시트1"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "insertInNewColumn"
+        }
+      },
+      "id": "ead93590-c4ac-4b38-96b2-16d48f15c6c0",
+      "name": "시트에 반영 (통계는 남김)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        780,
+        320
+      ]
+    }
+  ],
+  "connections": {
+    "매일 새벽 4시": {
+      "main": [
+        [
+          {
+            "node": "30일 지난 초대장 파일 찾기",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "기록 전체 읽기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "30일 지난 초대장 파일 찾기": {
+      "main": [
+        [
+          {
+            "node": "파일 하나씩",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "파일 하나씩": {
+      "main": [
+        [
+          {
+            "node": "초대장 파일 삭제 (사진 포함)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "기록 전체 읽기": {
+      "main": [
+        [
+          {
+            "node": "30일 지난 행: 이름·메시지 지우기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "30일 지난 행: 이름·메시지 지우기": {
+      "main": [
+        [
+          {
+            "node": "시트에 반영 (통계는 남김)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Seoul",
+    "saveDataSuccessExecution": "none"
+  },
+  "pinData": {}
+}
