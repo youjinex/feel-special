@@ -114,7 +114,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// 30일 지난 기록에서 이름·부르는 말·메시지를 지우고, 나이는 나이대로 바꿔요.\n// 관계·어떤 날·템플릿·메뉴/선물 후보·고른 결과·날짜는 통계용으로 남겨요.\nconst now = DateTime.now().setZone('Asia/Seoul');\nconst cut = now.minus({ days: 30 });\nconst band = v => {\n  const s = String(v ?? '').trim();\n  if (!s) return '';\n  if (/대/.test(s)) return s;               // 이미 나이대\n  const a = parseInt(s, 10);\n  if (isNaN(a)) return '';\n  if (a < 20) return '10대 이하';\n  if (a >= 60) return '60대 이상';\n  return Math.floor(a / 10) * 10 + '대';\n};\nconst out = [];\nfor (const it of $input.all()) {\n  const r = it.json;\n  if (!r.id || r.purged_at) continue;\n  const c = DateTime.fromFormat(String(r.created_at || ''), 'yyyy-MM-dd HH:mm', { zone: 'Asia/Seoul' });\n  if (!c.isValid || c > cut) continue;\n  out.push({ json: {\n    id: String(r.id),\n    from: '', to: '', call: '', closing: '', reply_message: '',\n    age: band(r.age),\n    purged_at: now.toFormat('yyyy-MM-dd HH:mm'),\n  } });\n}\nreturn out;"
+        "jsCode": "// 30일 지난 기록에서 이름·부르는 말·메시지만 지워요.\n// 나이·관계·어떤 날·템플릿·메뉴/선물 후보·고른 결과·날짜는 통계용으로 남겨요.\nconst now = DateTime.now().setZone('Asia/Seoul');\nconst cut = now.minus({ days: 30 });\nconst out = [];\nfor (const it of $input.all()) {\n  const r = it.json;\n  if (!r.id || r.purged_at) continue;\n  const c = DateTime.fromFormat(String(r.created_at || ''), 'yyyy-MM-dd HH:mm', { zone: 'Asia/Seoul' });\n  if (!c.isValid || c > cut) continue;\n  out.push({ json: {\n    id: String(r.id),\n    from: '', to: '', call: '', closing: '', reply_message: '',\n    purged_at: now.toFormat('yyyy-MM-dd HH:mm'),\n  } });\n}\nreturn out;"
       },
       "id": "c754a0d2-aeed-4b4a-a7ac-2575ea34315a",
       "name": "30일 지난 행: 이름·메시지 지우기",
