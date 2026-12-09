@@ -706,6 +706,15 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 button.fx-lnk{font:inherit;font-size:14px;font-weight:600;border:0;cursor:pointer}
 .fx-lnk.kk{background:#FEE500;color:#191919;box-shadow:none}
 .share-n{margin:10px 2px 0;font-size:12.5px;color:var(--mute)}
+.hm{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 12px;border:1px solid var(--edge2);border-radius:21px;background:var(--card);color:#f3dca6;font:600 13px/1 Pretendard,system-ui,sans-serif;letter-spacing:-.02em;cursor:pointer;box-shadow:0 6px 18px var(--sh);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s,transform .2s}
+.hm:hover{transform:translateY(-1px)}.hm svg{width:16px;height:16px;flex:none}
+.hm .eq{display:flex;align-items:flex-end;gap:2px;height:12px}.hm .eq i{width:2px;height:4px;border-radius:1px;background:currentColor;opacity:.5}
+.hm.on .eq i{opacity:1;animation:hmeq .9s ease-in-out infinite}.hm.on .eq i:nth-child(2){animation-delay:-.3s}.hm.on .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes hmeq{0%,100%{height:3px}50%{height:12px}}
+.hm .t-on{display:none}.hm.on .t-on{display:inline}.hm.on .t-off{display:none}
+body.guest .hm{display:none!important}
+@media(max-width:600px){.hm{width:42px;padding:0;justify-content:center;gap:3px}.hm .t-on,.hm .t-off,.hm.on .t-on{display:none}}
+@media(prefers-reduced-motion:reduce){.hm.on .eq i{animation:none;height:8px}}
 body.guest>*:not(#guest){display:none!important}
 #guest{position:fixed;inset:0;z-index:50;background:#120f16}
 #guest .g-app{position:absolute;inset:0;max-width:480px;margin:0 auto;overflow:hidden}
@@ -1263,7 +1272,7 @@ function burst(){sfx('yay');if(RM()||!el)return;if(sk==='lux'||sk==='xmas'){gold
  draw();sync();
  const inst={restart(){A={...A0};i=0;draw();sync()},step:()=>steps[i],music(on){if(!mus)return false;if(on===undefined)on=!mus.on;if(on){muted=false;mus.start()}else{mus.stop();muted=true}sync();return mus.on},track:bid,destroy(){root.removeEventListener('pointerdown',kick);root.removeEventListener('click',tap,true);if(mus)mus.stop();if(root.__fs===inst)root.__fs=null}};root.__fs=inst;return inst;
 }
-return{mount,SK,BGM,BGMD,b32e,b32d,KKSVG,BAND,BK,unlock:ax};
+return{mount,SK,BGM,BGMD,b32e,b32d,KKSVG,BAND,BK,unlock:ax,player,busy:()=>!!(NOW&&NOW.on)};
 })();
 </script>
 
@@ -1595,6 +1604,17 @@ window.addEventListener('hashchange',()=>{if(/^#[ixr]-/.test(location.hash))loca
 dlP.then(dl=>{if(!dl)return;saveBtn.hidden=false;saveBtn.onclick=async()=>{const c=curCfg();if(!c)return;const nm=(c.to||'friend').replace(/[^\p{L}\p{N}]/gu,'')||'friend';try{await dl.save({filename:`feel-special-${nm}.html`,data:new Blob([await standalone(c)],{type:'text/html'})});st.textContent='저장했어요.'}catch(e){if(e&&e.code!=='declined')st.textContent='저장이 안 됐어요. 잠시 후 다시 눌러주세요.'}}});
 
 try{if(!document.body.classList.contains('guest')&&!sessionStorage.getItem(KEY))document.body.classList.add('fresh')}catch(e){}load();giftVis();hoSync();drawSlots();drawChars();drawGifts();drawDates();drawQuiz();drawMenu();drawSkins();cfg=ruleCfg(read());show();drawEditor();
+(function home(){if(document.body.classList.contains('guest')||!FS.player)return;let off=false;try{off=sessionStorage.getItem('fs-home-mute')==='1'}catch(e){}
+const b=document.createElement('button');b.type='button';b.className='hm';b.innerHTML='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 2.6 13.5 1v9.6a2.1 2.1 0 1 1-1.4-2V3.4L7.4 4.5v7.6a2.1 2.1 0 1 1-1.4-2z"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-off">음악 켜기</span><span class="t-on">음악 끄기</span>';document.body.append(b);
+const p=FS.player('music/jazzbells.mp3',()=>sync());
+function sync(){b.classList.toggle('on',p.on);b.setAttribute('aria-pressed',String(p.on));b.setAttribute('aria-label',p.on?'배경음악 끄기':'배경음악 켜기')}
+function save(){try{sessionStorage.setItem('fs-home-mute',off?'1':'0')}catch(e){}}
+b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();if(p.on){p.stop();off=true}else{off=false;p.start()}save();sync();drop()};
+const EV=['pointerdown','pointerup','keydown','touchend','click'];const first=e=>{const t=e&&e.target;if(t&&t.closest&&t.closest('.pv,.bgm,.hm,#mkload,.share'))return;if(off||p.on||(FS.busy&&FS.busy())){if(off||p.on||FS.busy())drop();return}p.start();setTimeout(()=>{sync();if(p.on)drop()},200)};
+function drop(){EV.forEach(k=>document.removeEventListener(k,first,true))}
+if(!off){EV.forEach(k=>document.addEventListener(k,first,{capture:true,passive:true}));p.start();setTimeout(()=>{sync();if(p.on)drop()},400)}sync();
+setInterval(sync,1500)})();
+
 }
 </script>
 </body>
