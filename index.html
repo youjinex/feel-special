@@ -84,6 +84,9 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .fx-t{margin:0;text-wrap:balance;font-weight:400}.fx-t:empty{display:none}
 .fx-s{margin:0;white-space:pre-line}.fx-s:empty{display:none}
 .fx-a{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;width:100%}
+.fx-mo{position:absolute;top:-8%;z-index:6;font:normal 30px/1 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;pointer-events:none;transform:scale(var(--s));animation:fxmo 2.8s cubic-bezier(.3,.1,.6,1) both;filter:drop-shadow(0 4px 6px #0003)}
+@keyframes fxmo{0%{opacity:0;transform:translate(0,0) rotate(0) scale(var(--s))}10%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(var(--dx),118vh) rotate(var(--r)) scale(var(--s))}}
+.fx-ps{margin:4px 0 0;font-size:13px;line-height:1.5;opacity:.78}.fx-ps b{font-weight:700;margin-right:2px}
 .fx-btn{cursor:pointer;font:inherit;border:0;min-height:46px;padding:0 22px;transition:transform .15s;-webkit-user-select:none;user-select:none}
 .fx-btn:active{transform:scale(.96)}
 .fx-btn:disabled{opacity:.4;cursor:default}
@@ -806,6 +809,7 @@ body.guest>*:not(#guest){display:none!important}
 .fld ::placeholder{color:var(--mute);opacity:.7}
 .mt{margin-top:14px}
 .hint{font-size:13.5px;color:var(--mute);margin:10px 0 0 2px}
+.tfx{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:13.5px;line-height:1.45;color:var(--mute)}.tfx li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.tfx .tfx-e{width:18px;flex:none;text-align:center;font-size:13px}.tfx b{color:var(--ink);font-weight:600}.tfx .tfx-0{display:block}
 .drop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .slot{position:relative;aspect-ratio:4/5;border-radius:22px;background:var(--fill);border:1.5px dashed var(--edge2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);overflow:hidden;transition:border-color .2s,background .2s}
 .slot:has(img){border:0;box-shadow:0 14px 24px -16px #0009}
@@ -921,7 +925,7 @@ details.ed .sub{margin-bottom:0}
 <label class="fld" id="hocf" hidden><span>이렇게 불러줘</span><input name="hoc" maxlength="10" placeholder="예: 민준 오빠"></label>
 </div>
 <label class="fld mt"><span>요즘 빠져 있는 거 <small>선택</small></span><textarea name="taste" maxlength="200" rows="2" placeholder="예: 마라탕, 고양이, 헬스, 아이돌"></textarea></label>
-<p class="hint">적어준 단어가 '싫어' 버튼 문구랑 메뉴·선물 추천에 들어가요</p>
+<ul class="tfx" id="tfx" aria-live="polite"></ul>
 <label class="fld mt"><span>보내는 사람 (나)</span><input name="from" maxlength="12" placeholder="내 이름" autocomplete="off"></label>
 </section>
 
@@ -1212,7 +1216,8 @@ function mount(root,C,M,start){
  const T=t=>h('h3',{class:'fx-t'},t||''),Sb=s=>h('p',{class:'fx-s'},s||'');
  const heads=(n,c)=>!REAL?null:h('div',{class:c||'fx-heads'},P.slice(0,n||3).map(p=>h('img',{class:'fx-head',src:p.head,alt:''})));
  function gold(){const fo=['linear-gradient(135deg,#fff6d6,#e9c77f 38%,#b3862f 68%,#f6dc9c)','linear-gradient(160deg,#f7e2a6,#c9a15a 55%,#8a6420)','linear-gradient(135deg,#fffaf0,#efd9a8)'];const g=h('i',{class:'gd-glow'});el.append(g);setTimeout(()=>g.remove(),1600);for(let k=0;k<78;k++){const t=k%5,pop=k<46,z=t<2?rnd(5,8):t<4?rnd(9,16):rnd(3,5.5),x=rnd(-170,170)|0;const st=`width:${(t<2?z:z).toFixed(1)}px;height:${(t<2?z*2:z).toFixed(1)}px;--x:${x}px;--y:${-(rnd(60,240)|0)}px;--x2:${(x*1.5+rnd(-50,50))|0}px;--dx:${rnd(-70,70)|0}px;--r:${rnd(300,1080)|0}deg;--f:${rnd(540,1440)|0}deg;animation-duration:${rnd(pop?2.3:2.8,pop?3.2:4.2).toFixed(2)}s;animation-delay:${(pop?rnd(0,.15):rnd(.35,1.1)).toFixed(2)}s;`+(t<2?`background:${fo[k%3]}`:'')+(pop?'':`;left:${rnd(2,98).toFixed(1)}%`);const s=h('i',{class:'gd '+(t<2?'gd-f':t<4?'gd-s':'gd-d')+(pop?' gd-pop':' gd-rain'),style:st});el.append(s);setTimeout(()=>s.remove(),5600)}}
-function burst(){sfx('yay');if(RM()||!el)return;if(sk==='lux'||sk==='xmas'){gold();return}const cs=['#ff4d6d','#ffd60a','#ffffff','#7ad3ff','#2ec4b6'];for(let k=0;k<38;k++){const s=h('i',{class:'fx-cf',style:`left:${rnd(0,100).toFixed(1)}%;background:${cs[k%5]};--dx:${rnd(-60,60)|0}px;--r:${rnd(0,720)|0}deg;animation-delay:${rnd(0,.25).toFixed(2)}s`});el.append(s);setTimeout(()=>s.remove(),2300)}}
+function motif(n){const em=(C.motif||[]).filter(Boolean);if(!em.length||!el)return;for(let k=0;k<n;k++){const s=h('i',{class:'fx-mo',style:`left:${rnd(4,92).toFixed(1)}%;--dx:${rnd(-50,50)|0}px;--r:${rnd(-40,40)|0}deg;--s:${rnd(.8,1.35).toFixed(2)};animation-delay:${rnd(0,.6).toFixed(2)}s`},em[k%em.length]);el.append(s);setTimeout(()=>s.remove(),3200)}}
+function burst(){sfx('yay');if(RM()||!el)return;motif(sk==='lux'||sk==='ascii'?0:14);if(sk==='lux'||sk==='xmas'){gold();return}const cs=['#ff4d6d','#ffd60a','#ffffff','#7ad3ff','#2ec4b6'];for(let k=0;k<38;k++){const s=h('i',{class:'fx-cf',style:`left:${rnd(0,100).toFixed(1)}%;background:${cs[k%5]};--dx:${rnd(-60,60)|0}px;--r:${rnd(0,720)|0}deg;animation-delay:${rnd(0,.25).toFixed(2)}s`});el.append(s);setTimeout(()=>s.remove(),2300)}}
  function stickers(){if(!ST.length)return null;const pos=[[3,9,-12],[72,7,10],[2,74,8],[74,78,-8]];return h('div',{class:'fx-stks'},ST.slice(0,4).map((s,k)=>h('img',{class:'fx-stk',src:s,alt:'',style:`left:${pos[k][0]}%;top:${pos[k][1]}%;transform:rotate(${pos[k][2]}deg)`})))}
  const fno=()=>{const d=A.date||C.fixedDate||'';return'FS'+(d?d.slice(5,7)+d.slice(8,10):'1004')};
  const flight=()=>{const n=steps.length-1,pr=Math.max(0,Math.min(1,i/n)),st=pr<.34?'탑승 수속 중':pr<.75?'비행 중':'착륙 준비 중';return h('div',{class:'tr-fl'},h('div',{class:'tm'},h('span',{},'출발 '+(C.time||'18:00')),h('span',{},A.trip||'목적지 미정')),h('div',{class:'r'},'ICN',h('div',{class:'tk',style:`--p:${Math.max(8,Math.round(pr*100))}%`},h('i'),h('em',{},'✈')),A.tripCode||'???'),h('div',{class:'m'},h('b',{},fno()),h('span',{},st)))};
@@ -1297,7 +1302,7 @@ function burst(){sfx('yay');if(RM()||!el)return;if(sk==='lux'||sk==='xmas'){gold
    const ex=sk==='resort'?[h('dt',{},'좌석'),h('dd',{},'1A · 퍼스트')]:sk==='stadium'?[h('dt',{},'좌석'),h('dd',{},'VIP 1루석 1열')]:[];
    if(sk==='xmas'){top.push(h('span',{class:'xm-sc'},'Merry Christmas'))}
    if(sk==='lux'){const LX={'생일':'Birthday Evening','기념일':'Our Anniversary','어버이날':'Thank You Dinner','여행':'A Little Getaway'};top.push(h('p',{class:'lx-to'},"You're invited to"),h('p',{class:'lx-big'},LX[C.occ]||'A Special Evening'),h('p',{class:'lx-host'},'Hosted by '+(C.from||'나')))}
-   const card=h('div',{class:'fx-inv'},top,sk==='resort'?null:heads(3,'fx-heads inv-heads'),h('h4',{},c.title||'우리 약속'),h('dl',{class:'fx-kv'},rows.map(([a,b])=>[h('dt',{},a),h('dd',{},b)]),ex),sk==='vn'?null:h('p',{class:'fx-close'},close),(sk==='resort'||sk==='stadium')?h('div',{class:'fx-bar'}):null);
+   const card=h('div',{class:'fx-inv'},top,sk==='resort'?null:heads(3,'fx-heads inv-heads'),h('h4',{},c.title||'우리 약속'),h('dl',{class:'fx-kv'},rows.map(([a,b])=>[h('dt',{},a),h('dd',{},b)]),ex),sk==='vn'?null:h('p',{class:'fx-close'},close),c.ps?h('p',{class:'fx-ps'},h('b',{},sk==='lux'?'추신':'P.S.'),' '+c.ps):null,(sk==='resort'||sk==='stadium')?h('div',{class:'fx-bar'}):null);
    return{t:T(sk==='vn'?close:''),s:Sb(''),b:[card,note,done],a:[B(c.btn||'답장 보내기','go',async e=>{const b=e.currentTarget;if(M.onAccept&&!sent){sent=1;try{M.onAccept(pay())}catch(x){}}if(M.share){showDone(true);M.share(rshare());if(b)b.hidden=true;return}if(PV){showDone(true);if(b)b.hidden=true;return}let ok=true;try{await navigator.clipboard.writeText(txt())}catch(x){ok=false}showDone(ok);if(b)b.hidden=true}),msg,h('button',{class:'fx-link fx-save-btn',type:'button',onclick:e=>saveShot(e.currentTarget.closest('.fx'),`초대장-${(C.to||'friend').replace(/[^\p{L}\p{N}]/gu,'')}.png`,e.currentTarget)},'이미지로 저장'),h('button',{class:'fx-link',type:'button',onclick:()=>{A={...A0};i=0;draw()}},c.re||'처음부터 다시')],who:sk==='vn'?(C.from||'나'):c.who,friend:true,inv:true,stk:true}}
  };
  function typeIn(t){if(RM())return;const full=t.textContent;if(!full)return;t.textContent='';let k=0;const iv=setInterval(()=>{if(t.textContent!==full.slice(0,k)){clearInterval(iv);return}t.textContent=full.slice(0,++k);if(k>=full.length)clearInterval(iv)},40)}
@@ -1352,9 +1357,78 @@ const GIFT=[['액세서리',[['목걸이','📿','매일 하고 다니게'],['�
 const GONE=n=>{for(const[,it]of GIFT)for(const g of it)if(g[0]===n)return{name:g[0],emoji:g[1],desc:g[2]};return{name:n,emoji:'🎁',desc:''}};
 const DONE=n=>{for(const[,it]of DEST)for(const d of it)if(d[0]===n)return{name:d[0],code:d[1],tz:d[2],fly:d[3],emoji:d[4]};return{name:n,code:'',tz:'Asia/Seoul',fly:'',emoji:'📍'}};
 const EMO=n=>{for(const[,it]of MENU)for(const[a,e]of it)if(a===n)return e;return'🍽️'};
-function tasteKws(v){return String(v.taste||'').split(/[,，、·\/\n]+|\s{2,}|(?:이랑|하고)\s+|\s(?:그리고|랑)\s/).map(x=>x.trim().replace(/(좋아함|좋아해|좋아하는|덕질|중독)$/,'').trim()).filter(x=>x&&x.length<=8&&x.split(' ').length<=2)}
+function tasteKws(v){return String(v.taste||'').split(/[,，、·\/\n+&]+|\s{2,}|(?:이랑|랑|하고|에다가?)\s+|\s(?:그리고|랑|and)\s/).map(x=>x.trim().replace(/(좋아함|좋아해|좋아하는|덕질|중독)$/,'').trim()).filter(x=>x&&x.length<=8&&x.split(' ').length<=2)}
 function tasteKw(v){return tasteKws(v)[0]||''}
-function defaultMenu(v){const spicy=/매운\s*거\s*(하나도\s*)?못|맵찔|매운거\s*못|안\s*매운/.test(v.taste);const rel=v.rel;let m=rel==='부모님'||v.occ==='어버이날'?['한정식','한우','갈비','회·오마카세','초밥']:rel==='연인'||rel==='썸'||v.occ==='기념일'?['파스타','스테이크','회·오마카세','와인바','디저트 카페']:rel==='직장 동료'?['한우','초밥','파스타','이자카야','브런치']:['삼겹살','곱창·막창','파스타','초밥','이자카야'];if(spicy)m=m.filter(x=>!['마라탕·훠궈','떡볶이','쭈꾸미'].includes(x));const ks=tasteKws(v),all=MENU.flatMap(([,a])=>a.map(([n])=>n));const hit=all.filter(n=>n.split('·').some(pt=>ks.some(k=>k.length>=2&&(k.includes(pt)||pt.includes(k)))));if(hit.length)m=[...hit,...m.filter(x=>!hit.includes(x))].slice(0,5);return m}
+/* 요즘 빠져 있는 거 → 초대장에 보이게 (AI 없어도 그대로 들어감) */
+const JS=(w,a,b)=>{const c=String(w||'').trim().slice(-1),k=c.charCodeAt(0)-0xAC00;return k>=0&&k<=11171&&k%28?a:b};
+const TASTE=[
+ {re:/고양이|냥이|냥냥|집사|츄르|캣|\bcat\b/i,e:'🐱',g:[['고양이 굿즈','🐱','보는 순간 귀여움'],['츄르 한 박스','🐟','집에 있는 냥이 몫']],tz:k=>`${k} 사진 보여줄게`,ps:k=>`${k} 사진은 꼭 가져와`,psj:k=>`${k} 사진도 보여주세요`},
+ {re:/강아지|댕댕|멍멍|퍼피|푸들|말티|포메|시바견|리트리버|비숑|웰시/,e:'🐶',g:[['강아지 간식 세트','🦴','집에 있는 댕댕이 몫'],['강아지 굿즈','🐶','보는 순간 귀여움']],tz:k=>`${k} 사진 보여줄게`,ps:k=>`${k} 사진은 꼭 가져와`,psj:k=>`${k} 사진도 보여주세요`},
+ {re:/마라|훠궈/,e:'🌶️',m:['마라탕·훠궈'],g:[['마라탕 쿠폰','🌶️','한 그릇은 내가 쏨']],tz:k=>`${k} 사줄게 다시 생각해봐`,ps:k=>`${k}${JS(k,'은','는')} 내가 쏨`},
+ {re:/떡볶이|엽떡|분식/,e:'🌶️',m:['떡볶이','김밥·분식'],tz:k=>`${k} 사줄게 다시 생각해봐`,ps:k=>`${k}${JS(k,'은','는')} 내가 쏨`},
+ {re:/헬스|운동|러닝|달리기|마라톤|필라테스|요가|크로스핏|클라이밍|오운완|벌크업|\bPT\b/i,e:'💪',m:['샐러드','한우'],g:[['프로틴 세트','🥤','오운완 보상'],['러닝 양말','🧦','많이 뛰니까']],tz:k=>`${k} 하루 쉬어도 됨`,ps:k=>`그날은 ${k} 쉬는 날`,psj:k=>`그날은 ${k} 쉬셔도 돼요`},
+ {re:/아이돌|덕질|최애|콘서트|팬미팅|포카|방탄|BTS|세븐틴|뉴진스|아이브|에스파|르세라핌|NCT|엔시티|엑소|EXO|투바투|TXT|라이즈|RIIZE|트와이스|블랙핑크|데이식스|DAY6|보넥도|보이넥스트도어|제베원|제로베이스원|키키|하츠투하츠|올데이프로젝트|스트레이키즈|스키즈|엔하이픈|아일릿|베이비몬스터|빅뱅|샤이니|레드벨벳|소녀시대|임영웅|아이유|\bIU\b/i,e:'💜',g:[['최애 앨범','💿','하나 더 있어도 되잖아'],['포카 바인더','📒','소중하게 모셔']],tz:k=>`${k}보다 내가 별로야?`,ps:k=>`${k} 얘기 다 들어줌`,psj:k=>`${k} 얘기도 들려주세요`},
+ {re:/고기|소고기|돼지고기|육식/,e:'🥩',m:['삼겹살','한우','갈비'],g:[['한우 세트','🥩','집에서 구워 먹게']],tz:()=>'고기 구워줄게 다시 생각해봐',ps:()=>'고기는 내가 구움',psj:()=>'고기는 제가 구울게요'},
+ {re:/커피|카페|라떼|원두|아아/,e:'☕',m:['디저트 카페'],g:[['원두 선물세트','☕','아침마다 생각나게']],tz:k=>`${k}${JS(k,'은','는')} 내가 살게`,ps:k=>`${k}${JS(k,'은','는')} 내가 삼`,psj:k=>`${k}${JS(k,'은','는')} 제가 살게요`},
+ {re:/빵|베이커리|베이글|디저트|케이크|마카롱|휘낭시에|크로플|탕후루|두쫀쿠|쿠키|도넛/,e:'🥐',m:['베이커리','디저트 카페'],g:[['디저트 세트','🍰','당 충전용']],tz:k=>`${k} 사줄게 다시 생각해봐`,ps:k=>`${k} 맛집 찾아둠`,psj:k=>`${k} 맛집도 알아둘게요`},
+ {re:/와인|맥주|위스키|하이볼|소주|막걸리|칵테일|사케|술자리|혼술/,e:'🥂',m:k=>/와인/.test(k)?['와인바']:/맥주/.test(k)?['호프·치맥']:/칵테일/.test(k)?['칵테일바']:/소주|막걸리/.test(k)?['포차']:['이자카야'],g:[['예쁜 술잔 세트','🥂','집에서 한 잔']],tz:k=>`${k} 한 잔 살게`,ps:k=>`${k} 한 잔은 내가 쏨`,psj:k=>`${k} 한 잔 대접할게요`},
+ {re:/게임|닌텐도|스위치|롤|\bLOL\b|발로란트|플스|PS5|배그|메이플|오버워치|피파|FC온라인|스팀/i,e:'🎮',g:[['닌텐도 게임 칩','🎮','같이 하자'],['게이밍 마우스','🖱️','이제 실력 탓 금지']],tz:k=>`${k} 한 판 져줄게`,ps:k=>`끝나고 ${k} 한 판 ㄱ`},
+ {re:/책|독서|소설|에세이|웹툰|만화/,e:'📚',g:[['책','📚','요즘 읽고 싶던 거'],['북라이트','💡','밤에 읽을 때']],tz:()=>'책보다 재밌게 해줄게',ps:()=>'요즘 읽는 거 얘기해줘',psj:()=>'요즘 읽으시는 책 얘기도 해주세요'},
+ {re:/사진|카메라|필름|인생네컷|포토부스|폴라로이드/,e:'📷',g:[['필름카메라','📷','같이 찍으러 가자'],['포토 앨범','🖼️','찍은 거 모아두게']],tz:()=>'사진 백 장 찍어줄게',ps:()=>'인생네컷 찍고 가자',psj:()=>'사진도 같이 찍어요'},
+ {re:/음악|노래|\bLP\b|플리|기타|피아노|밴드|힙합|재즈|인디|페스티벌|페스티발/i,e:'🎧',g:[['LP','💿','방에서 틀어두게'],['블루투스 스피커','🔊','노래 크게 틀게']],tz:()=>'노래 한 곡 불러줄게',ps:()=>'그날 플리는 네가 정해',psj:()=>'좋아하시는 노래도 알려주세요'},
+ {re:/여행|비행기|해외|일본|도쿄|오사카|후쿠오카|유럽|파리|제주|호캉스/,e:'✈️',g:[['여권 케이스','🛂','다음 여행 갈 때'],['캐리어 네임택','🧳','짐 안 잃어버리게']],tz:()=>'여행 계획 같이 짜줄게',ps:()=>'다음 여행 얘기도 하자',psj:()=>'여행 얘기도 들려주세요'},
+ {re:/캠핑|등산|차박|글램핑|백패킹|트레킹/,e:'⛺',g:[['캠핑 랜턴','🏕️','밤에 분위기 내게']],tz:k=>`${k} 같이 가줄게`,ps:()=>'다음엔 캠핑 가자'},
+ {re:/꽃|식물|화분|가드닝/,e:'🌷',g:[['꽃다발','💐','받는 순간 기분 좋게'],['작은 화분','🪴','같이 키우자']],tz:()=>'꽃 한 송이 줄게',ps:()=>'꽃 한 송이 들고 감',psj:()=>'꽃 한 송이 들고 갈게요'},
+ {re:/향수|화장품|메이크업|뷰티|립|네일|올리브영|스킨케어/,e:'💄',g:[['향수','🌸','향으로 기억되게'],['립 제품','💄','요즘 꽂힌 색으로']],tz:()=>'올리브영 들러줄게',ps:()=>'올리브영도 들르자'},
+ {re:/패션|옷|쇼핑|신발|스니커즈|가방|빈티지/,e:'🛍️',g:[['스니커즈','👟','같이 골라'],['백화점 상품권','🏬','사고 싶은 거 직접 골라']],tz:()=>'쇼핑 같이 가줄게',ps:()=>'끝나고 쇼핑 ㄱ'},
+ {re:/야구|축구|농구|배구|골프|테니스|볼링|직관|두산|엘지|\bLG\b|기아|KIA|롯데|삼성|한화|SSG|NC다이노스|키움|\bKT\b|토트넘|손흥민|맨유|맨시티|리버풀|바르사|레알/i,e:k=>/축구|토트넘|손흥민|맨|리버풀|바르사|레알/.test(k)?'⚽':/농구/.test(k)?'🏀':/배구/.test(k)?'🏐':/골프/.test(k)?'⛳':/테니스/.test(k)?'🎾':/볼링/.test(k)?'🎳':'⚾',g:[['유니폼','👕','직관 갈 때 입게'],['직관 티켓','🎟️','다음 경기 같이']],tz:k=>`${k}보다 내가 별로야?`,ps:()=>'다음엔 직관 가자',psj:()=>'다음엔 경기도 같이 봐요'},
+ {re:/산리오|캐릭터|인형|키링|짱구|포켓몬|치이카와|먼작귀|잔망루피|빤쮸토끼|쿠로미|시나모롤|마이멜로디|헬로키티|미피|스누피|디즈니|무민|라부부/,e:'🧸',g:[['인형 키링','🧸','가방에 달게'],['캐릭터 굿즈','🎀','책상 위에 하나']],tz:k=>`${k} 키링 사줄게`,ps:k=>`${k} 굿즈샵도 들르자`},
+ {re:/영화|넷플|드라마|애니|티빙|디플|웨이브|쿠팡플레이/,e:'🎬',g:[['영화 예매권','🎟️','같이 보러 가자'],['OTT 이용권','📺','주말 정주행']],tz:k=>`${k}보다 재밌게 해줄게`,ps:()=>'끝나고 영화 한 편 ㄱ',psj:()=>'다음엔 영화도 같이 봐요'},
+ {re:/코딩|개발|프로그래밍/,e:'💻',g:[['키보드','⌨️','타자 칠 맛 나게']],tz:()=>'그날은 배포 금지',ps:()=>'그날은 노트북 두고 와',psj:()=>'그날은 일 생각 마세요'},
+ {re:/공부|시험|자격증|취준|토익|과제|논문/,e:'📖',g:[['좋은 펜','🖊️','손에 착 붙는 걸로'],['텀블러','🥤','도서관 필수']],tz:k=>`${k} 하루 쉬어도 됨`,ps:()=>'그날은 공부 잊어',psj:()=>'그날은 푹 쉬세요'},
+ {re:/잠|낮잠|침대|집순이|집돌이|이불|누워/,e:'😴',g:[['잠옷','🌙','제일 편한 걸로'],['수면 안대','😴','푹 자게']],tz:()=>'집에서 나오는 거 딱 하루만',ps:()=>'집에서 나와줘서 고마워',psj:()=>'시간 내주셔서 고마워요'},
+ {re:/레고|프라모델|건담|퍼즐/,e:'🧱',g:[['레고','🧱','같이 조립하기']],tz:k=>`${k} 같이 해줄게`,ps:()=>'끝나고 같이 조립하자'},
+ {re:/그림|드로잉|아이패드|일러스트|캘리/,e:'🎨',g:[['드로잉 노트','🎨','낙서해도 예쁘게']],tz:()=>'내 얼굴 그려도 됨',ps:()=>'그날 내 얼굴 그려줘'},
+ {re:/요리|베이킹|홈쿡|집밥/,e:'🍳',g:[['앞치마','🍳','요리할 때 입게']],tz:()=>'다음엔 내가 요리함',ps:()=>'다음엔 네가 해줘'},
+ {re:/뜨개|코바늘|자수|공예/,e:'🧶',g:[['뜨개 키트','🧶','같이 떠보자']],tz:()=>'목도리 떠줘도 됨',ps:()=>'나도 하나 떠줘'},
+ {re:/크리스마스|연말|눈사람|겨울|스키|스노보드/,e:'⛄',g:[['머플러','🧣','겨울 내내 따뜻하게']],tz:()=>'눈사람 만들어줄게',ps:()=>'눈 오면 눈사람 만들자'}
+];
+const MENU_EM=n=>{for(const[,a]of MENU)for(const[m,e]of a)if(m===n)return e;return''};
+const menuHit=k=>{if(!k||k.length<2)return'';for(const[,a]of MENU)for(const[n]of a)if(n.split('·').some(pt=>k.includes(pt)||pt.includes(k)))return n;return''};
+function tasteFx(v){
+ const ks=tasteKws(v),raw=String(v.taste||''),hits=[],seen=new Set();
+ for(const k of ks){for(const T of TASTE){if(!seen.has(T)&&T.re.test(k)){seen.add(T);hits.push({T,k})}}}
+ for(const T of TASTE){if(!seen.has(T)&&T.re.test(raw)){const m=raw.match(T.re);seen.add(T);hits.push({T,k:m?m[0]:''})}}
+ const foods=ks.map(k=>({k,n:menuHit(k)})).filter(x=>x.n&&!hits.some(h=>h.k===x.k));
+ const un=ks.filter(k=>!hits.some(h=>h.k===k||h.T.re.test(k))&&!foods.some(f=>f.k===k));
+ const top=hits.slice(0,3);
+ const motif=[...new Set([...top.map(({T,k})=>typeof T.e==='function'?T.e(k):T.e),...foods.map(f=>MENU_EM(f.n))].filter(Boolean))].slice(0,3);
+ const gifts=[];for(const{T}of top)for(const g of(T.g||[]))if(gifts.length<2&&!gifts.some(x=>x.name===g[0]))gifts.push({name:g[0],emoji:g[1],desc:g[2]});
+ if(!gifts.length&&foods[0]){const n=foods[0].n.split('·')[0];gifts.push({name:`${n} 쿠폰`,emoji:MENU_EM(foods[0].n)||'🎟️',desc:'한 번은 내가 쏨'})}
+ if(!gifts.length&&un[0])gifts.push({name:`${un[0]} 관련 선물`,emoji:'🎁',desc:'요즘 빠져 있는 거'});
+ const menus=[...new Set([...foods.map(f=>f.n),...top.flatMap(({T,k})=>typeof T.m==='function'?T.m(k):(T.m||[]))])];
+ const first=top[0]||null,fk=first?first.k:(foods[0]?foods[0].k:un[0]||'');
+ const ps=j=>first?(j?(first.T.psj?first.T.psj(first.k):first.T.m?`${first.k}${JS(first.k,'은','는')} 제가 살게요`:`${first.k} 얘기도 들려주세요`):first.T.ps(first.k)):foods[0]?(j?`${fk}${JS(fk,'은','는')} 제가 살게요`:`${fk}${JS(fk,'은','는')} 내가 쏨`):un[0]?(j?`${fk} 얘기도 들려주세요`:`${fk} 얘기 들으러 감`):'';
+ const tz=sk=>{if(!fk)return'';if(sk==='vn')return`${fk} 얘기도 준비해 두었습니다만`;if(sk==='ascii')return`${fk} 걸고 다시 물어봄`;if(first&&first.T.tz)return first.T.tz(first.k);if(foods[0])return`${fk} 사줄게 다시 생각해봐`;return`${fk}보다 내가 별로야?`};
+ return{on:!!fk,kw:fk,motif,gifts,menus,ps,tz}
+}
+function applyTaste(c,v){
+ const fx=tasteFx(v);if(!fx.on)return c;const sk=c.skin,pol=v.rel==='부모님'||v.rel==='직장 동료';
+ if(c.gift&&!c.gift.user&&fx.gifts.length){const os=c.gift.options||[];const has=os.some(o=>fx.gifts.some(g=>g.name===o.name)||(fx.kw&&String(o.name).includes(fx.kw)));if(!has)c.gift={...c.gift,options:[...fx.gifts,...os.filter(o=>!fx.gifts.some(g=>g.name===o.name))].slice(0,4)}}
+ if(c.ask&&!pol&&sk!=='lux'){const t=fx.tz(sk),cur=c.ask.taunts||[];if(t&&!cur.some(x=>fx.kw&&String(x).includes(fx.kw)))c.ask={...c.ask,taunts:[t,...cur].slice(0,5)}}
+ c.motif=sk==='ascii'||sk==='lux'?[]:fx.motif;
+ if(c.invite&&!c.invite.ps)c.invite={...c.invite,ps:fx.ps(pol||sk==='lux')};
+ return c;
+}
+function drawTaste(){const ul=document.getElementById('tfx');if(!ul)return;const v=read(),fx=tasteFx(v),sk=curSkin(),pol=v.rel==='부모님'||v.rel==='직장 동료';const L=[];
+ if(!fx.on){ul.replaceChildren(Object.assign(document.createElement('li'),{className:'tfx-0',textContent:'쉼표로 나눠 적으면 선물·메뉴 후보, 버튼 문구, 초대장 추신에 들어가요'}));return}
+ if(gmode!=='none'){if(giftOpts())L.push(['🎁','선물은 직접 올린 후보 그대로']);else if(fx.gifts.length)L.push(['🎁','선물 후보 맨 앞에',fx.gifts.map(g=>g.name).join(', ')])}
+ if(!menu.length&&fx.menus.length&&!(v.occ==='여행'||sk==='resort'))L.push(['🍽️','메뉴 후보 맨 앞에',fx.menus.slice(0,2).join(', ')]);
+ if(!pol&&sk!=='lux')L.push(['🙅',"'싫어' 누르면",`“${fx.tz(sk)}”`]);
+ if(fx.motif.length&&sk!=='ascii'&&sk!=='lux')L.push(['🎉',"'좋아' 누르면",`${fx.motif.join(' ')} 쏟아짐`]);
+ L.push(['✉️','초대장 맨 끝',`${sk==='lux'?'추신':'P.S.'} ${fx.ps(pol||sk==='lux')}`]);
+ ul.replaceChildren(...L.map(([e,a,b])=>{const li=document.createElement('li');const i=document.createElement('span');i.className='tfx-e';i.textContent=e;const t=document.createElement('span');t.textContent=a;li.append(i,t);if(b){const q=document.createElement('b');q.textContent=b;li.append(q)}return li}))}
+function defaultMenu(v){const spicy=/매운\s*거\s*(하나도\s*)?못|맵찔|매운거\s*못|안\s*매운/.test(v.taste);const rel=v.rel;let m=rel==='부모님'||v.occ==='어버이날'?['한정식','한우','갈비','회·오마카세','초밥']:rel==='연인'||rel==='썸'||v.occ==='기념일'?['파스타','스테이크','회·오마카세','와인바','디저트 카페']:rel==='직장 동료'?['한우','초밥','파스타','이자카야','브런치']:['삼겹살','곱창·막창','파스타','초밥','이자카야'];if(spicy)m=m.filter(x=>!['마라탕·훠궈','떡볶이','쭈꾸미'].includes(x));const ks=tasteKws(v),all=MENU.flatMap(([,a])=>a.map(([n])=>n));const hit=all.filter(n=>n.split('·').some(pt=>ks.some(k=>k.length>=2&&(k.includes(pt)||pt.includes(k)))));const pre=[...new Set([...hit,...tasteFx(v).menus])].filter(x=>!spicy||!['마라탕·훠궈','떡볶이','쭈꾸미'].includes(x));if(pre.length)m=[...pre,...m.filter(x=>!pre.includes(x))].slice(0,5);return m}
 function slotCfg(){return dmode==='slots'&&dsl.dates.length?{dates:[...dsl.dates].sort(),times:FS.BK.filter(k=>dsl.times.includes(k))}:null}
 function giftOpts(){if(gmode==='own'){const o=gown.filter(r=>r.name.trim()||r.img).slice(0,4).map((r,k)=>({name:r.name.trim().slice(0,20)||`후보 ${k+1}`,desc:'',emoji:r.img?'':'🎁',img:r.img||''}));return o.length?o:null}return gifts.length?gifts.slice(0,4).map(GONE):null}
 function tripOpts(){return(dests.length?dests:read().occ==='여행'?['제주','부산','강릉','도쿄']:['도쿄','다낭','파리','제주']).slice(0,4).map(DONE)}
@@ -1428,7 +1502,7 @@ function copy(sk,v){
  };
  const c=JSON.parse(JSON.stringify(V[sk]));
  if(pol&&!['lux','vn','resort'].includes(sk)){Object.assign(c.intro,{t:v.occ==='어버이날'?`${who} 사랑해요`:who,s:'작은 초대장 하나 만들어봤어요',btn:'열어보기'});Object.assign(c.ask,{t:'이번에 저랑 맛있는 거 드시러 가실래요?',yes:'좋아요',no:'다음에',after:'감사해요',afterSub:'잘 모실게요',afterBtn:'다음',taunts:['에이 그래도요','한 번만 더 생각해 주세요']});Object.assign(c.date,{t:'언제가 편하세요?',s:'',btn:'이 날'});Object.assign(c.place,{t:'뭐 드시고 싶으세요?',s:'',btn:'이걸로'});Object.assign(c.gift,{t:'요즘 갖고 싶으신 거 있으세요?',s:'',free:'다른 거 적기',btn:'이걸로'});Object.assign(c.candle,{t:'촛불 불어주세요',s:'소원도 빌고요',done:'건강하세요'});if(c.quiz&&sk!=='ascii')Object.assign(c.quiz,{lead:'잠깐 퀴즈 하나만 풀어주세요',ok:'정답이에요',ng:'다시 한 번 골라주세요'});c.invite.closing=note||'그날 뵐게요'}
- if(!note&&sk!=='ascii'&&!(sk==='lux'&&pol))c.invite.closing=closeOf(v,sk);{const kw=tasteKw(v);if(kw&&!pol&&c.ask&&!['vn','lux','ascii'].includes(sk))c.ask.taunts=[`${kw}보다 내가 별로야?`,...(c.ask.taunts||[])].slice(0,5)}
+ if(!note&&sk!=='ascii'&&!(sk==='lux'&&pol))c.invite.closing=closeOf(v,sk);
  if(v.occ==='여행'&&sk!=='resort'){c.trip=sk==='vn'?{who:'집사',t:'이번엔 여행 코스로 준비했습니다',s:'어디로 모실까요?',btn:'여기로'}:pol||sk==='lux'?{t:'어디로 모시고 갈까요?',s:'',btn:'여기로'}:{t:'어디로 떠날까?',s:'제일 끌리는 데로 골라줘',btn:'여기로'};if(c.ask&&!pol&&/먹|밥/.test(c.ask.t||''))c.ask={...c.ask,t:'나랑 여행 갈래?'};if(pol)c.ask={...c.ask,t:'저랑 같이 여행 가실래요?'}}
  c.place={...c.place,...opt.place};c.gift={...c.gift,...opt.gift};
  return c;
@@ -1437,7 +1511,7 @@ function ruleCfg(v,force){
  const sk=force||(skin==='auto'?pickSkin(v):skin);const uq=userQuiz();const c=copy(sk,v);const pol=v.rel==='부모님'||v.rel==='직장 동료';
  const items=uq.length?uq:sk==='vn'?[{type:'id',q:'1. 본인 확인 부탁드립니다. 이분 맞으십니까?',yes:'네 저예요',no:'아닌데요',ok:'확인되었습니다',ng:'아무리 봐도 맞으신데요'},{type:'age',q:'2. 고객님 나이는 어떻게 되십니까?',btn:'제출',ok:'정확합니다',ng:'다시 확인 부탁드립니다'},{type:'mc',q:'3. 오늘 컨디션은 어떠십니까?',options:['최상','보통','배고픔','집에 가고 싶음'],reply:'확인 감사합니다. 안내해 드리겠습니다'}]:sk==='stadium'?[{type:'mc',q:'오늘 컨디션 몇 %?',options:['100%','80%','배고픔','이미 퇴근'],reply:'출전 가능 판정!'},{type:'age',q:'등번호는 나이로 갑니다',btn:'확정',ok:'등번호 확정!',ng:'비디오 판독 결과 아닙니다'}]:[];
  c.quiz={...c.quiz,items};if(c.trip)c.trip={...c.trip,options:tripOpts()};
- return{source:'rule',skin:sk,occ:v.occ,to:v.name||'너',from:v.from||'나',age:v.age,area:v.area,fixedDate:v.date,fixedDate2:v.date2||'',slots:slotCfg(),time:'',runaway:!pol&&sk!=='lux',steps:stepsFor(sk,v,uq.length>0),...c,reason:'기본 대본이에요. 초대장 만들기를 누르면 취향을 넣어서 새로 써요.'};
+ return applyTaste({source:'rule',skin:sk,occ:v.occ,to:v.name||'너',from:v.from||'나',age:v.age,area:v.area,fixedDate:v.date,fixedDate2:v.date2||'',slots:slotCfg(),time:'',runaway:!pol&&sk!=='lux',steps:stepsFor(sk,v,uq.length>0),...c,reason:'기본 대본이에요. 초대장 만들기를 누르면 취향을 넣어서 새로 써요.'},v);
 }
 const TONE='진짜 친구한테 카톡 보내듯 짧고 담백하게 써. 한 줄 30자 안쪽. 웃음은 상황에서 나오게: 과하게 진지한 역할극, 반전, 그 사람만 아는 디테일(취향 콕 집기). 마지막 초대장 멘트만 진심 한 줄.\n이런 말투 절대 금지: ~지롱, ~했당, 뿅, 짜잔, 두근두근, 특별한 너에게, 소중한 너, 근사하게, 올해 연말은, 세상에 하나뿐인, 너만을 위한, 너만 볼 수 있는, 행복한 하루 보내, 잘 골라~, 기대해~, 물결(~) 남발, 감성 광고 카피, 시 같은 표현, 귀여운 척하는 말투.\n좋은 말투 예시: "잠시만.. 좋다고??", "솔직히 싫다고 할 줄 알았음", "그래서.. 언제가 편해?", "요즘 어떤 게 필요해? 제일 끌리는 걸 골라줘", "초 꺼야 됨. 소원 빌고 후-", "지수 님 맞으시죠? 사진으로 백 번은 봤습니다", "그 버튼은 현재 비활성화 상태입니다", "엄마가 양배추 사오래 누나". 부제(s)는 꼭 필요할 때만 쓰고 웬만하면 비워. "예약해둘게, 데리러 갈게, 그날 저녁만 비워줘, 준비할게, 잡아둘게, 포장해갈게, 계산할게" 같은 약속·설명 멘트는 절대 쓰지 마. "진지하게 대답해줘" 같은 뻔한 도입 멘트도 금지.';
 const VOICE={snow:'눈 오는 날 신난 눈사람 친구가 말하는 짧은 반말. 담백하게, 귀여운 척 금지. 이모지 금지.',date:'설레는데 담백한 연인·친구 말투. 이모지는 문장당 0~1개만.',vn:'고급 레스토랑 펭귄 집사 역할극. 집사 대사는 과하게 정중한 서비스 말투(~십니까), 마지막 초대장 멘트만 보내는 사람 본인 반말 진심.',island:'동물 친구가 말하는 짧고 다정한 반말. 이모지 금지.',maltang:'귀엽지만 오글거리지 않는 건조한 반말. 이모지 금지.',ascii:'무심하고 시크한 터미널 말투. 짧은 문장, 영어 소문자 섞어도 됨.',xmas:'분위기는 디자인이 다 하니까 말은 담백하게. 친구한테 저녁 약속 잡듯 짧고 자연스럽게. 근사하게·특별한·설레는·잊지 못할·따뜻한 연말 같은 수식어와 광고 카피 금지. 이모지 금지.',lux:'우아하고 정중한 초대장 문어체.',resort:'친구한테 여행 가자고 조르는 짧은 반말 (예: "지수야 여행 가자", "여행 ㄱㄱ?"). 안내방송·승무원 말투 금지. 목적지는 받는 사람이 고르게 둬. 부모님·직장 동료면 존댓말.',stadium:'야구장 장내 아나운서·캐스터 역할극. 과하게 흥분.',giftbox:'확실한 병맛·똘끼 말투. 거창하게 띄웠다가 허무하게 반전. 밈은 양념이라 대본 전체에서 두세 번만 쓰고 같은 밈은 절대 반복하지 마(줴줴이야·야르는 각각 최대 한 번). 날짜 확정 버튼은 캘빡. 어설프게 착하거나 설명하는 말 금지. 반전 문구는 그 사람 취향으로 비틀어.'};
@@ -1493,7 +1567,7 @@ function merge(ai,base){
  return c;
 }
 function curCfg(){if(!cfg)return null;return cfg}
-function show(at){const c=curCfg();if(!c)return;inst=FS.mount(screen,c,{photos,stickers:stks,bgm,chars},at);drawBgm(c.skin);if((c.skin==='resort'||c.steps.includes('trip')?'trip':'menu')!==mmode)drawMenu();flow.textContent=`${FS.SK[c.skin].n} · `+c.steps.map(s=>s==='ask'&&c.runaway?'질문(도망 버튼)':NAMES[s]).join(' → ')}
+function show(at){try{drawTaste()}catch(e){}const c=curCfg();if(!c)return;inst=FS.mount(screen,c,{photos,stickers:stks,bgm,chars},at);drawBgm(c.skin);if((c.skin==='resort'||c.steps.includes('trip')?'trip':'menu')!==mmode)drawMenu();flow.textContent=`${FS.SK[c.skin].n} · `+c.steps.map(s=>s==='ask'&&c.runaway?'질문(도망 버튼)':NAMES[s]).join(' → ')}
 
 /* 사진·스티커 */
 function toURL(img,w,ht,sx,sy,sw,sh,type){const c=document.createElement('canvas');c.width=w;c.height=ht;c.getContext('2d').drawImage(img,sx,sy,sw,sh,0,0,w,ht);return type==='png'?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.84)}
@@ -1593,7 +1667,7 @@ function paintThumbs(){const v=read();for(const[inn,k]of thumbs){try{FS.mount(in
 let tt;const thumbsSoon=()=>{clearTimeout(tt);tt=setTimeout(drawSkins,600)};
 
 /* 대본 편집 */
-const EDF={intro:[['t','제목'],['s','아래 문구'],['btn','버튼']],trip:[['t','질문'],['s','아래 문구'],['btn','버튼']],ask:[['t','질문'],['s','아래 문구'],['yes','예 버튼'],['no','아니오 버튼'],['after','예 누른 뒤'],['afterSub','그 아래'],['afterBtn','그다음 버튼'],['taunts','아니오 누를 때 멘트 (줄마다)']],quiz:[['lead','퀴즈 시작 멘트'],['ok','맞혔을 때'],['ng','틀렸을 때']],date:[['t','제목'],['s','아래 문구'],['btn','버튼']],place:[['t','제목'],['s','아래 문구'],['options','메뉴 (줄마다, "이름 | 설명")'],['btn','버튼']],gift:[['t','제목'],['s','아래 문구'],['options','선물 (줄마다, "이름 | 설명")'],['free','직접 쓰기 칸'],['btn','버튼']],candle:[['t','제목'],['s','아래 문구'],['btn','불기 버튼'],['done','다 끈 뒤']],box:[['s','열기 전 문구'],['reveal','반전 문구'],['revealSub','그 아래'],['btn','다음 버튼']],invite:[['title','초대장 제목'],['closing','마무리 멘트 ({time}은 시간으로 바뀜)'],['btn','답장 버튼']]};
+const EDF={intro:[['t','제목'],['s','아래 문구'],['btn','버튼']],trip:[['t','질문'],['s','아래 문구'],['btn','버튼']],ask:[['t','질문'],['s','아래 문구'],['yes','예 버튼'],['no','아니오 버튼'],['after','예 누른 뒤'],['afterSub','그 아래'],['afterBtn','그다음 버튼'],['taunts','아니오 누를 때 멘트 (줄마다)']],quiz:[['lead','퀴즈 시작 멘트'],['ok','맞혔을 때'],['ng','틀렸을 때']],date:[['t','제목'],['s','아래 문구'],['btn','버튼']],place:[['t','제목'],['s','아래 문구'],['options','메뉴 (줄마다, "이름 | 설명")'],['btn','버튼']],gift:[['t','제목'],['s','아래 문구'],['options','선물 (줄마다, "이름 | 설명")'],['free','직접 쓰기 칸'],['btn','버튼']],candle:[['t','제목'],['s','아래 문구'],['btn','불기 버튼'],['done','다 끈 뒤']],box:[['s','열기 전 문구'],['reveal','반전 문구'],['revealSub','그 아래'],['btn','다음 버튼']],invite:[['title','초대장 제목'],['closing','마무리 멘트 ({time}은 시간으로 바뀜)'],['ps','맨 끝 추신'],['btn','답장 버튼']]};
 function drawEditor(){const box=$('#edbox');box.replaceChildren();if(!cfg)return;for(const s of cfg.steps){const f=EDF[s];if(!f)continue;const w=document.createElement('div');w.className='edst';const h3=document.createElement('h3');h3.textContent=NAMES[s];w.append(h3);const g=document.createElement('div');g.className='grid2';
   for(const[k,lab]of f){const multi=k==='taunts'||k==='options';const l=document.createElement('label');l.className='fld';if(multi)l.style.gridColumn='1/-1';const sp=document.createElement('span');sp.textContent=lab;const inp=document.createElement(multi?'textarea':'input');const o=cfg[s]||(cfg[s]={});inp.value=k==='taunts'?(o.taunts||[]).join('\n'):k==='options'?(o.options||[]).map(x=>x.desc?`${x.name} | ${x.desc}`:x.name).join('\n'):(o[k]||'');inp.maxLength=multi?400:80;
    inp.addEventListener('input',()=>{if(k==='taunts')o.taunts=inp.value.split('\n').map(x=>x.trim()).filter(Boolean);else if(k==='options'){const old=o.options||[];o.options=inp.value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6).map((x,j)=>{const[n,d]=x.split('|').map(y=>y.trim());const prev=old.find(p=>p.name===n);return{name:n.slice(0,30),desc:(d||'').slice(0,40),emoji:prev?prev.emoji:''}})}else o[k]=inp.value;cfg.edited=true;clearTimeout(et);et=setTimeout(()=>show(s),350)});l.append(sp,inp);g.append(l)}
@@ -1602,7 +1676,7 @@ let et;
 
 function hoSync(){const f=form.elements,v=read(),nm=v.name||'지수',o=f.ho.options;o[0].textContent=v.name?`자동 (${callOf({...v,ho:'auto'}).call})`:'자동';o[1].textContent=v.name?(TITLE.test(nm)?nm:nm+ya(nm)):'이름+야';o[2].textContent=v.name?nm:'이름만';$('#hocf').hidden=f.ho.value!=='custom'}
 form.addEventListener('input',e=>{if(['name','rel','ho'].includes(e.target.name))hoSync()});
-let timer;form.addEventListener('input',e=>{if(e.target.closest('#quiz,#edbox,#menu,.madd,.bgm,#giftcard,#dslots')||e.target.name==='dmode'||e.target.type==='file')return;persist();clearTimeout(timer);timer=setTimeout(()=>{if(!cfg||cfg.source==='rule'&&!cfg.edited){cfg=ruleCfg(read());show(inst&&inst.step());drawEditor()}else why.textContent='바뀐 정보는 초대장 다시 만들기를 누르면 반영돼요.'},350);thumbsSoon()});
+let timer;form.addEventListener('input',e=>{if(e.target.closest('#quiz,#edbox,#menu,.madd,.bgm,#giftcard,#dslots')||e.target.name==='dmode'||e.target.type==='file')return;persist();if(e.target.name==='taste'||e.target.name==='rel')drawTaste();clearTimeout(timer);timer=setTimeout(()=>{if(!cfg||cfg.source==='rule'&&!cfg.edited){cfg=ruleCfg(read());show(inst&&inst.step());drawEditor()}else why.textContent='바뀐 정보는 초대장 다시 만들기를 누르면 반영돼요.'},350);thumbsSoon()});
 function loader(){let ov=document.getElementById('mkload');if(!ov){ov=document.createElement('div');ov.id='mkload';ov.setAttribute('role','status');ov.innerHTML='<div class="ml-in"><div class="ml-env" aria-hidden="true">💌</div><p class="ml-t">Feel Special</p><div class="ml-bar"><i></i></div><p class="ml-p">0%</p><p class="ml-s"></p></div>';document.body.append(ov)}
  const bar=ov.querySelector('.ml-bar i'),pc=ov.querySelector('.ml-p'),msg=ov.querySelector('.ml-s');const M=[[0,'취향 읽는 중…'],[22,'대본 쓰는 중…'],[50,'말투 다듬는 중…'],[72,'초대장 꾸미는 중…'],[88,'거의 다 됐어요…']];
  let p=0,live=true;const t0=performance.now();ov.hidden=false;requestAnimationFrame(()=>ov.classList.add('on'));
@@ -1612,7 +1686,7 @@ function loader(){let ov=document.getElementById('mkload');if(!ov){ov=document.c
 form.addEventListener('submit',async e=>{e.preventDefault();{const f=form.elements,miss=!f.name.value.trim()?f.name:!f.from.value.trim()?f.from:null;if(miss){st.textContent=miss===f.name?'부를 이름을 적어줘.':'보내는 사람(내 이름)을 적어줘.';miss.focus();miss.scrollIntoView({behavior:'smooth',block:'center'});return}}document.body.classList.remove('fresh');persist();const v=read();const base=ruleCfg(v);go.disabled=true;why.textContent='';st.textContent='AI 연결하는 중…';const ld=loader();
  const sample=await sampleP;
  if(!sample){cfg=base;show();drawEditor();st.textContent='AI 서버가 연결 안 돼서 기본 대본으로 만들었어요.';why.textContent=base.reason;go.disabled=false;ld.done();return}
- try{st.textContent='대본 쓰는 중… (보통 10~40초)';const ai=await sample.json(prompt(v,base),{cache:false,onText:({text})=>{st.textContent=`대본 쓰는 중… ${text.length}자`}});cfg=merge(ai,base);show();drawEditor();st.textContent='완성! 마음에 안 드는 줄은 아래 "대본 직접 고치기"에서 바꾸면 돼요.';why.textContent=cfg.reason;go.textContent='초대장 다시 만들기';if(matchMedia('(max-width:900px)').matches)$('#pv').scrollIntoView({behavior:'smooth'})}
+ try{st.textContent='대본 쓰는 중… (보통 10~40초)';const ai=await sample.json(prompt(v,base),{cache:false,onText:({text})=>{st.textContent=`대본 쓰는 중… ${text.length}자`}});cfg=applyTaste(merge(ai,base),v);show();drawEditor();st.textContent='완성! 마음에 안 드는 줄은 아래 "대본 직접 고치기"에서 바꾸면 돼요.';why.textContent=cfg.reason;go.textContent='초대장 다시 만들기';if(matchMedia('(max-width:900px)').matches)$('#pv').scrollIntoView({behavior:'smooth'})}
  catch(err){const m={not_granted:'AI 사용이 허용되지 않아서 기본 대본으로 만들었어요.',sampling_disabled:'이 계정에선 AI를 못 써서 기본 대본으로 만들었어요.',rate_limited:'잠깐 쉬었다가 다시 눌러주세요.',invalid_json:'AI 답을 못 읽었어요. 한 번 더 눌러주세요.',refused:'이 내용으로는 AI가 못 써요. 정보를 바꿔서 다시 해주세요.'};st.textContent=m[err&&err.code]||'연결이 불안정해요. 기본 대본으로 보여드릴게요.';if(!cfg||cfg.source==='rule'){cfg=base;show();drawEditor();why.textContent=base.reason}}
  finally{go.disabled=false;ld.done()}});
 
