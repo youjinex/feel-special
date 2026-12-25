@@ -102,6 +102,24 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .fx-opt:disabled{cursor:default}
 .fx-grid>.fx-opt:last-child:nth-child(odd){grid-column:1/-1}
 [data-s=date] .fx-grid>.fx-opt:last-child{grid-column:auto}
+[data-s=date] .fx-sig{color:#c2416f}[data-s=island] .fx-sig{color:#6b4a2b;font:700 14px Galmuri11,monospace}[data-s=maltang] .fx-sig{color:#c46a8a}[data-s=ascii] .fx-sig{color:#8a8a8a;font:13px "IBM Plex Mono",monospace;letter-spacing:.1em}[data-s=xmas] .fx-sig{color:#e9d5a2}[data-s=lux] .fx-sig{color:#e8c98a}[data-s=stadium] .fx-sig{color:#ffcc00}[data-s=snow] .fx-sig{color:#2f6f9e}
+[data-s=date]{background:#fde8ef;color:#4b3340;font-family:Pretendard,sans-serif}
+[data-s=date] .fx-card{background:#ffffffd9;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:28px;padding:30px 20px 22px;box-shadow:0 22px 44px -20px #d9567f80,inset 0 0 0 1px #fff;max-width:330px}
+[data-s=date] .fx-t{font-size:19px;font-weight:700;line-height:1.45}
+[data-s=date] .fx-s{font-size:13.5px;color:#8f707d}
+[data-s=date] .fx-btn{border-radius:999px;background:linear-gradient(#ff6a9b,#ec3f7a);color:#fff;font-weight:700;box-shadow:0 8px 16px -8px #ec3f7a}
+[data-s=date] .fx-btn.no{background:#ebe5e8;color:#6c5862;box-shadow:none}
+[data-s=date] .fx-grid{grid-template-columns:repeat(3,1fr)}
+[data-s=date] .fx-opt{align-items:center;text-align:center;background:#fff5f9;border:1.5px solid #f9d2e0;border-radius:16px;min-height:78px;padding:8px 4px}
+[data-s=date] .fx-opt small{display:none}[data-s=date] .fx-opt b{font-size:13px;font-weight:600}
+[data-s=date] .fx-opt[aria-pressed=true]{border-color:#ec3f7a;background:#ffe2ee}
+[data-s=date] .fx-inp{border:1.5px solid #f2c6d6;border-radius:14px;background:#fff}
+[data-s=date] .fx-inv{background:#fff5f9;border-radius:18px;padding:16px 16px 14px}
+[data-s=date] .fx-inv h4{color:#ec3f7a;font-size:16px;font-weight:700}
+[data-s=date] .fx-link{color:#8f707d}
+[data-s=date] .fx-id{background:#fff5f9;border-radius:16px}[data-s=date] .fx-id img{border-radius:50%}
+.dt-bg{position:absolute;inset:-25%;background:radial-gradient(circle at 22% 24%,#ffbfd6 0,transparent 36%),radial-gradient(circle at 80% 30%,#ffdcc6 0,transparent 34%),radial-gradient(circle at 50% 82%,#e7d4ff 0,transparent 40%);filter:blur(34px);animation:dtbg 12s ease-in-out infinite alternate}
+@keyframes dtbg{to{transform:translate(5%,-4%) scale(1.1)}}
 [data-s=vn] .fx-opt:has(.em),[data-s=ascii] .fx-opt:has(.em),[data-s=lux] .fx-opt:has(.em){display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
 [data-s=vn] .fx-opt .em,[data-s=ascii] .fx-opt .em,[data-s=lux] .fx-opt .em{grid-row:span 2;font-size:20px}
 [data-s=island] .fx-opt .em{font-size:20px}
@@ -129,7 +147,6 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .fx-sig{display:none}
 .fx-shot .fx-snd,.fx-shot .fx-prog,.fx-shot .fx-note,.fx-shot .fx-btn,.fx-shot .fx-link,.fx-shot .fx-done,.fx-shot .fx-tiny,.fx-shot .fx-no{display:none!important}
 .fx-shot .fx-sig{display:block;position:absolute;left:0;right:0;bottom:16px;z-index:30;margin:0;text-align:center;font:400 28px/1 "Pinyon Script",cursive;letter-spacing:0;opacity:.9;pointer-events:none}
-[data-s=date] .fx-sig{color:#c2416f}[data-s=island] .fx-sig{color:#6b4a2b;font:700 14px Galmuri11,monospace}[data-s=maltang] .fx-sig{color:#c46a8a}[data-s=ascii] .fx-sig{color:#8a8a8a;font:13px "IBM Plex Mono",monospace;letter-spacing:.1em}[data-s=xmas] .fx-sig{color:#e9d5a2}[data-s=lux] .fx-sig{color:#e8c98a}[data-s=stadium] .fx-sig{color:#ffcc00}[data-s=snow] .fx-sig{color:#2f6f9e}
 .fx-shot .vn-scr .fx-inv::after{content:"예약 완료";position:absolute;right:12px;top:14px;padding:4px 10px;border:3px solid #e0475f;border-radius:6px;color:#e0475f;font:700 15px Galmuri11,monospace;transform:rotate(-12deg);background:#ffffffb0}
 .is-mid .fx-inv .is-spr.inv{position:absolute;right:8px;top:-68px;width:58px;z-index:3;animation:isbob 1.2s steps(2) infinite}.is-mid:has(.is-spr.inv){padding-top:76px}
 [data-s=snow] .fx-inv{padding:22px 20px 22px;border-radius:26px;background:radial-gradient(circle at 12% 30%,#fff 0 2px,transparent 3px) 0 0/34px 30px,radial-gradient(circle at 70% 70%,#fff 0 1.5px,transparent 2.5px) 0 0/26px 24px,linear-gradient(#dff0fb 0 96px,#fff 96px);box-shadow:0 0 0 5px #ffffffc0,0 0 0 6.5px #cfe6f5,0 22px 34px -18px #2a5a7a}
@@ -200,7 +217,6 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 [data-s=xmas] .fx-btn.go:disabled{opacity:1;background:transparent;color:#8b1a1f73;box-shadow:inset 0 0 0 1px #8b1a1f40}
 [data-s=lux] .fx-btn.go:disabled{opacity:1;background:transparent;color:#6b152073;border-color:#6b152040;box-shadow:none}
 [data-s=maltang] .fx-btn.go:disabled{opacity:1;background:#f6e6ec;color:#c98aa1;text-shadow:none;box-shadow:inset 0 0 0 2px #f0d3de}
-[data-s=date] .fx-btn.go:disabled{opacity:.45;background:#fffdf8}
 [data-s=xmas] .fx-opt{background:#fffaf0;border:1px solid #e0d3b8;border-radius:10px;color:#1f3b2b;font-family:"Noto Serif KR",serif}
 [data-s=xmas] .fx-opt[aria-pressed=true]{background:#1f4a34;color:#f7efe2;border-color:#1f4a34}
 [data-s=xmas] .fx-inp{background:#fffaf0;border:0;border-bottom:1px solid #c9a15a;border-radius:0;font-family:"Noto Serif KR",serif;color:#1f3b2b}
@@ -256,7 +272,7 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .ck-smk{transform-box:fill-box;transform-origin:50% 100%;animation:cksmk 1.3s ease-out forwards}@keyframes cksmk{from{opacity:.9}to{opacity:0;transform:translateY(-24px) scaleX(1.4)}}
 .ck-px{display:block;width:220px;image-rendering:pixelated;image-rendering:crisp-edges}
 .ck-as{margin:0;font:15px/1.25 GalmuriMono11,"IBM Plex Mono",monospace;white-space:pre;color:#ececec;min-height:10em}
-.dt-hs i{position:absolute;bottom:-24px;color:#f07aa0;opacity:.45;font-style:normal;animation:dths 10s linear infinite}@keyframes dths{to{transform:translateY(-900px) rotate(24deg);opacity:0}}
+.dt-hs i{position:absolute;bottom:-24px;color:#ff8fb1;opacity:.55;font-style:normal;animation:dths 10s linear infinite}@keyframes dths{to{transform:translateY(-900px) rotate(24deg);opacity:0}}
 .fx-cakew svg{width:210px;display:block}
 .fx-fl{transform-box:fill-box;transform-origin:50% 100%;animation:fxflk .45s ease-in-out infinite alternate}
 .fx-fl.out{animation:none;opacity:0;transform:scale(.2);transition:.35s}
@@ -282,50 +298,14 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .dt-shot img,.dt-dev img{display:block;width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(1.12) brightness(1.04)}
 .dt-shot::after,.dt-dev::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#ffd1e133,#fff0 50%,#ffb3c833);mix-blend-mode:soft-light;pointer-events:none}
 @keyframes dtflash{0%{opacity:0;filter:brightness(3)}40%{opacity:1;filter:brightness(2)}to{filter:brightness(1)}}
-.dt-cap{padding:6px 2px 9px;text-align:center;font:400 21px/1 "Nanum Pen Script",cursive;color:#27335e}
+.dt-cap{padding:6px 2px 9px;text-align:center;font:700 15px/1.1 Gaegu,"Gowun Dodum",sans-serif;color:#d94f80}
 .dt-cap small{display:block;margin-top:2px;font:600 10px Pretendard,sans-serif;letter-spacing:.04em;color:#c9a0b2}
 .dt-tape{position:absolute;left:50%;top:-10px;z-index:2;width:64px;height:20px;margin-left:-32px;background:#ffc2d6b3;transform:rotate(3deg);box-shadow:0 1px 2px #0001}
 .dt-pol{position:relative;width:176px;padding:10px 10px 0;background:#fff;border-radius:3px;transform:rotate(-4deg);box-shadow:0 18px 30px -16px #b0577a99,0 0 0 1px #f6d6e2;animation:fxup .6s both}
 .dt-dev{position:relative;aspect-ratio:1;overflow:hidden;background:#2a2028}
 .dt-dev img{animation:dtdev 2.2s .3s ease-out both}@keyframes dtdev{from{filter:brightness(.15) blur(6px) sepia(1);opacity:.4}60%{filter:brightness(1.4) blur(2px) sepia(.4)}}
 /* 데이트 신청 카드 */
-[data-s=date]{--ink:#27335e;--pen:#e2405a;--hl:#ffb8cc;background:#f1dfe3;color:var(--ink);font-family:Pretendard,sans-serif}
-.dt-bg{position:absolute;inset:0;background-color:#f1dfe3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .2 0 0 0 0 .28 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(110% 70% at 50% 38%,#fbf2f3 0,#f6e7ea 45%,#ecd4da 100%)}
 
-[data-s=date] .fx-prog{height:3px;background:#27335e1a}[data-s=date] .fx-prog i{background:var(--ink);opacity:.7}
-[data-s=date] .fx-card{max-width:334px;padding:30px 18px 22px 36px;border-radius:2px;background-color:#fffdf8;background-image:linear-gradient(90deg,transparent 24px,#f4a2b6 24px,#f4a2b6 25.5px,transparent 25.5px),repeating-linear-gradient(180deg,transparent 0,transparent 31px,#cddbf1 31px,#cddbf1 32px);background-position:0 0,0 14px;box-shadow:0 1px 0 #ead9de,0 18px 34px -18px #b4466e99,0 2px 6px -2px #b4466e33;transform:rotate(-1deg)}
-[data-s=date] .fx-card::before{content:"";position:absolute;left:50%;top:-11px;width:84px;height:24px;margin-left:-42px;background:#ffc6d6c4;transform:rotate(-3deg);box-shadow:0 1px 2px #0000000d;clip-path:polygon(0 8%,4% 0,8% 10%,12% 0,16% 8%,20% 0,80% 0,84% 9%,88% 0,92% 8%,96% 0,100% 9%,100% 92%,96% 100%,92% 90%,88% 100%,84% 92%,80% 100%,20% 100%,16% 91%,12% 100%,8% 90%,4% 100%,0 92%)}
-[data-s=date] .fx-t{font:400 34px/1.12 "Nanum Pen Script",cursive;letter-spacing:0;color:var(--ink)}
-[data-s=date] .fx-s{font:400 21px/1.25 "Nanum Pen Script",cursive;color:#8b6e7c}
-[data-s=date] .fx-btn{min-height:50px;padding:0 22px;background:transparent;color:var(--ink);font:400 27px/1 "Nanum Pen Script",cursive;border:2px solid var(--ink);border-radius:255px 16px 225px 16px/16px 225px 16px 255px;box-shadow:none}
-[data-s=date] .fx-btn.go{background:linear-gradient(176deg,transparent 46%,var(--hl) 46%,var(--hl) 84%,transparent 84%);background-color:#fffdf8}
-[data-s=date] .fx-btn.no{color:#8b7b84;border-color:#b6a6ae;border-style:dashed;background:#fffdf8}
-[data-s=date] .fx-grid{grid-template-columns:repeat(3,1fr);gap:6px 4px}
-[data-s=date] .fx-opt{position:relative;align-items:center;text-align:center;background:none;border:0;border-radius:0;min-height:74px;padding:6px 2px}
-[data-s=date] .fx-opt small{display:none}[data-s=date] .fx-opt b{font:400 22px/1.05 "Nanum Pen Script",cursive}
-[data-s=date] .fx-opt .em{font-size:24px}
-[data-s=date] .fx-opt::after{content:"";position:absolute;inset:2px -2px;pointer-events:none;opacity:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80' preserveAspectRatio='none'%3E%3Cpath d='M66 6C36 2 8 14 6 38c-2 22 26 36 58 35 30-1 52-14 50-36C112 14 86 4 52 9' fill='none' stroke='%23e2405a' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-[data-s=date] .fx-opt[aria-pressed=true]::after{opacity:1;animation:dtcirc .5s cubic-bezier(.3,.7,.2,1) both}
-@keyframes dtcirc{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-[data-s=date] .fx-tm{font:400 22px/1.05 "Nanum Pen Script",cursive}[data-s=date] .fx-tm small,[data-s=date] .fx-tm span+span{font:500 11px/1.2 Pretendard,sans-serif;opacity:.6}
-[data-s=date] .fx-day .dd{font:400 28px/1 "Nanum Pen Script",cursive}
-[data-s=date] .fx-inp{background:transparent;border:0;border-bottom:2px solid #27335e66;border-radius:0;font:400 22px/1.2 "Nanum Pen Script",cursive;color:var(--ink);padding:8px 4px}
-[data-s=date] .fx-inp::placeholder{color:#27335e70}
-[data-s=date] .fx-dp .fx-dpt{font:400 22px/1.2 "Nanum Pen Script",cursive}
-[data-s=date] .fx-inv{background:none;padding:2px 0 0}
-[data-s=date] .fx-inv h4{font:400 32px/1.1 "Nanum Pen Script",cursive;color:var(--pen);margin-bottom:10px}
-[data-s=date] .fx-inv::after{content:"승인";position:absolute;right:-6px;top:-14px;display:grid;place-items:center;width:62px;height:62px;border:2.5px solid var(--pen);border-radius:50%;color:var(--pen);font:800 17px/1 Pretendard,sans-serif;letter-spacing:0;transform:rotate(14deg);opacity:.82;box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4.5px #e2405aaa;-webkit-mask:radial-gradient(circle at 30% 40%,#000 60%,#0008 61%,#000 75%);mask:radial-gradient(circle at 30% 40%,#000 60%,#0008 61%,#000 75%)}
-[data-s=date] .fx-kv{gap:2px 12px;align-items:baseline}
-[data-s=date] .fx-kv dt{font-size:12px;opacity:.55;color:#5c4a55}
-[data-s=date] .fx-kv dd{font:400 24px/1.25 "Nanum Pen Script",cursive;color:var(--ink)}
-[data-s=date] .fx-close{font:400 23px/1.25 "Nanum Pen Script",cursive;color:var(--ink)}
-[data-s=date] .fx-ps{font:400 20px/1.25 "Nanum Pen Script",cursive;color:var(--pen);opacity:.95;text-align:center}
-[data-s=date] .fx-ps b{font-weight:400}
-[data-s=date] .fx-link{color:#8b6e7c}
-[data-s=date] .fx-tiny,[data-s=date] .fx-tiny2{font-family:Pretendard,sans-serif}
-[data-s=date] .fx-id{background:none;border-radius:0}[data-s=date] .fx-id img{border-radius:50%}
-[data-s=date] .fx-snd{background:#27335e33;color:#27335e}
-[data-s=date] .fx-head{border-color:#fffdf8}
 
 /* 핑크 게임기 */
 [data-s=vn]{background:#e9b3c4;color:#2b2430;padding:12px;font-family:Galmuri11,Pretendard,monospace}
@@ -1232,7 +1212,7 @@ function syl(ch,p0){const c=AX;if(!c||c.state!=='running')return;const code=ch.c
  if(cons)blip(c,c.__o,{noise:1,d:.022,v:.05,hp:2600})}
 function player(src,onchg){let a=null,on=false,fi=0;const me={start(){if(on)return;try{if(NOW&&NOW!==me)NOW.stop();if(!a){a=new Audio(src);a.loop=true;a.preload='auto'}a.volume=0;on=true;NOW=me;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{on=false;if(NOW===me)NOW=null;onchg&&onchg()});clearInterval(fi);fi=setInterval(()=>{if(!a)return;a.volume=Math.min(.6,a.volume+.06);if(a.volume>=.6)clearInterval(fi)},60)}catch(e){on=false}},stop(){on=false;clearInterval(fi);if(a)a.pause();if(NOW===me)NOW=null},get on(){return on}};return me}
 
-const GF='https://fonts.googleapis.com/css2?',FONTS={date:['Nanum+Pen+Script'],maltang:['Jua','Gowun+Dodum'],ascii:['IBM+Plex+Mono:wght@400;500'],xmas:['Noto+Serif+KR:wght@400;600;700'],lux:['Noto+Serif+KR:wght@400;500;600','Cormorant+Garamond:ital,wght@0,500;0,600;1,500'],resort:['Urbanist:wght@300;500;600;700','IBM+Plex+Mono:wght@400;500'],stadium:['Do+Hyeon','Black+Han+Sans'],snow:['Single+Day'],giftbox:['Gasoek+One','Black+Han+Sans']},GAL={vn:1,island:1,ascii:1,stadium:1};
+const GF='https://fonts.googleapis.com/css2?',FONTS={date:['Gaegu:wght@700'],maltang:['Jua','Gowun+Dodum'],ascii:['IBM+Plex+Mono:wght@400;500'],xmas:['Noto+Serif+KR:wght@400;600;700'],lux:['Noto+Serif+KR:wght@400;500;600','Cormorant+Garamond:ital,wght@0,500;0,600;1,500'],resort:['Urbanist:wght@300;500;600;700','IBM+Plex+Mono:wght@400;500'],stadium:['Do+Hyeon','Black+Han+Sans'],snow:['Single+Day'],giftbox:['Gasoek+One','Black+Han+Sans']},GAL={vn:1,island:1,ascii:1,stadium:1};
 function fontsFor(sk){const add=(id,href)=>{if(document.getElementById(id))return;const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href=href;document.head.append(l)};const f=FONTS[sk];if(f)add('fsf-'+sk,GF+f.map(x=>'family='+x).join('&')+'&display=swap');if(GAL[sk])add('fsf-gal','https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css')}
 function mount(root,C,M,start){
  if(root.__fs)root.__fs.destroy();try{fontsFor(SK[C.skin]?C.skin:'date')}catch(e){}
