@@ -23,7 +23,7 @@ npx wrangler d1 create feel-special
 npx wrangler d1 execute feel-special --remote --file=schema.sql
 
 # 5) 비밀값 넣기 (입력창에 붙여넣고 엔터, 화면엔 안 보여요)
-npx wrangler secret put OPENAI_API_KEY   # OpenAI API 키
+npx wrangler secret put GEMINI_API_KEY   # Google AI Studio 무료 키 (또는 OPENAI_API_KEY)
 npx wrangler secret put ADMIN_KEY        # 통계 페이지 비밀번호로 쓸 긴 문자열
 
 # 6) 배포

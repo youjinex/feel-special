@@ -96,7 +96,7 @@ async function readJson(req) {
 /* ---------- fs-ai: AI 초대장 문구 ---------- */
 
 async function ai(req, env, cors) {
-  if (!env.OPENAI_API_KEY) throw new HttpError(503, 'ai_not_configured');
+  if (!env.GEMINI_API_KEY && !env.OPENAI_API_KEY) throw new HttpError(503, 'ai_not_configured');
   const body = await readJson(req);
   const prompt = str(body && body.prompt, 16000).trim();
   if (!prompt) throw new HttpError(400, 'no_prompt');
@@ -109,6 +109,8 @@ async function ai(req, env, cors) {
     'INSERT INTO rate (k, n, exp) VALUES (?1, 1, ?2) ON CONFLICT(k) DO UPDATE SET n = n + 1 RETURNING n'
   ).bind(`ai|${ip}|${hour}`, (hour + 2) * 3600000).first();
   if (row && row.n > limit) throw new HttpError(429, 'too_many_requests');
+
+  if (env.GEMINI_API_KEY) return json({ text: await gemini(prompt, env) }, 200, cors);
 
   const base = String(env.OPENAI_BASE || 'https://api.openai.com/v1').replace(/\/+$/, '');
   const r = await fetch(base + '/chat/completions', {
@@ -134,6 +136,34 @@ async function ai(req, env, cors) {
   const text = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
   if (!text) throw new HttpError(502, 'ai_empty');
   return json({ text }, 200, cors);
+}
+
+// Google Gemini (무료 등급으로도 돌아가요). 모델 이름이 바뀌어도 되게 몇 개를 차례로 시도해요.
+async function gemini(prompt, env) {
+  const base = String(env.GEMINI_BASE || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/, '');
+  const models = String(env.GEMINI_MODEL || 'gemini-flash-latest,gemini-3.5-flash,gemini-2.5-flash').split(',').map(s => s.trim()).filter(Boolean);
+  let last = '';
+  for (const m of models) {
+    const r = await fetch(`${base}/models/${encodeURIComponent(m)}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: '너는 초대장 문구를 쓰는 작가야. 요청에 맞춰 JSON 객체 하나로만 답해.' }] },
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.9, maxOutputTokens: 4096, responseMimeType: 'application/json' },
+      }),
+      signal: AbortSignal.timeout(30000),
+    });
+    if (r.status === 404 || r.status === 400) { last = m + ' ' + r.status + ' ' + (await r.text()).slice(0, 200); continue; }
+    if (!r.ok) { console.error('gemini', m, r.status, (await r.text()).slice(0, 300)); throw new HttpError(r.status === 429 ? 429 : 502, 'ai_failed'); }
+    const data = await r.json();
+    const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+    const text = parts.filter(p => !p.thought).map(p => p.text || '').join('').trim();
+    if (!text) throw new HttpError(502, 'ai_empty');
+    return text;
+  }
+  console.error('gemini models failed', last);
+  throw new HttpError(502, 'ai_failed');
 }
 
 /* ---------- fs-create: 초대장 저장 + 링크 ---------- */
