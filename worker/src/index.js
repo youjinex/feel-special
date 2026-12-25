@@ -141,7 +141,7 @@ async function ai(req, env, cors) {
 // Google Gemini (무료 등급으로도 돌아가요). 모델 이름이 바뀌어도 되게 몇 개를 차례로 시도해요.
 async function gemini(prompt, env) {
   const base = String(env.GEMINI_BASE || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/, '');
-  const models = String(env.GEMINI_MODEL || 'gemini-flash-latest,gemini-3.5-flash,gemini-2.5-flash').split(',').map(s => s.trim()).filter(Boolean);
+  const models = String(env.GEMINI_MODEL || 'gemini-flash-latest,gemini-flash-lite-latest,gemini-4-hydrogen,gemini-3.5-flash,gemini-2.5-flash').split(',').map(s => s.trim()).filter(Boolean);
   let last = '';
   for (const m of models) {
     const r = await fetch(`${base}/models/${encodeURIComponent(m)}:generateContent`, {
@@ -150,12 +150,11 @@ async function gemini(prompt, env) {
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: '너는 초대장 문구를 쓰는 작가야. 요청에 맞춰 JSON 객체 하나로만 답해.' }] },
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.9, maxOutputTokens: 4096, responseMimeType: 'application/json' },
+        generationConfig: { temperature: 0.9, maxOutputTokens: 8192, responseMimeType: 'application/json' },
       }),
       signal: AbortSignal.timeout(30000),
     });
-    if (r.status === 404 || r.status === 400) { last = m + ' ' + r.status + ' ' + (await r.text()).slice(0, 200); continue; }
-    if (!r.ok) { console.error('gemini', m, r.status, (await r.text()).slice(0, 300)); throw new HttpError(r.status === 429 ? 429 : 502, 'ai_failed'); }
+    if (!r.ok) { last = m + ' ' + r.status + ' ' + (await r.text()).slice(0, 200); console.error('gemini', last); continue; }
     const data = await r.json();
     const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
     const text = parts.filter(p => !p.thought).map(p => p.text || '').join('').trim();
