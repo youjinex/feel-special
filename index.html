@@ -15,12 +15,11 @@
 <meta property="og:url" content="https://youjinex.github.io/feel-special/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8C%3C/text%3E%3C/svg%3E">
-<script>document.documentElement.dataset.th=["red","green","black"][Math.floor(Math.random()*3)]</script>
+<script>(function(){var r=document.documentElement,x=new Date().getMonth()===11;r.dataset.season=x?"xmas":"";r.dataset.th=x?["red","green","black"][Math.floor(Math.random()*3)]:"black"})()</script>
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Black+Han+Sans&family=Diphylleia&family=Do+Hyeon&family=Gaegu:wght@700&family=Gasoek+One&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Urbanist:wght@300;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Hahmlet:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600;700&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@1,400&family=Instrument+Serif:ital@1&family=Jua&family=Kirang+Haerang&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <style>
 /* VOICE: 감성적이고 조용한 만드는 화면, 결과물만 튀게
    IDEA: 파스텔 빛이 번진 종이 위에 질문 카드가 하나씩 쌓인 주문서
@@ -36,6 +35,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,sys
 body{background:var(--bg)}
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:var(--bgi)}
 body::after{content:"";position:fixed;inset:-200px 0 0;z-index:-1;pointer-events:none;opacity:.45;background-image:radial-gradient(circle at 20px 30px,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle at 120px 90px,#ffffffcc 0 1.2px,transparent 2px),radial-gradient(circle at 70px 160px,#ffffffb0 0 2px,transparent 2.8px),radial-gradient(circle at 170px 40px,#ffffffaa 0 1px,transparent 1.8px),radial-gradient(circle at 60px 10px,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle at 30px 120px,#ffffffcc 0 1.2px,transparent 2px),radial-gradient(circle at 150px 140px,#ffffffb0 0 2px,transparent 2.8px),radial-gradient(circle at 100px 60px,#ffffffaa 0 1px,transparent 1.8px);background-size:200px 200px,200px 200px,200px 200px,200px 200px,260px 260px,260px 260px,260px 260px,260px 260px;animation:fssnow 26s linear infinite}
+:root:not([data-season=xmas]) body::after,:root:not([data-season=xmas]) .orn{display:none}
 @keyframes fssnow{to{background-position:0 200px,0 200px,0 200px,0 200px,0 260px,0 260px,0 260px,0 260px}}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}}
 .spk{position:fixed;inset:0;z-index:-1;pointer-events:none}
@@ -132,7 +132,7 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .fx-shot .vn-scr .fx-inv::after{content:"예약 완료";position:absolute;right:12px;top:14px;padding:4px 10px;border:3px solid #e0475f;border-radius:6px;color:#e0475f;font:700 15px Galmuri11,monospace;transform:rotate(-12deg);background:#ffffffb0}
 .is-mid .fx-inv .is-spr.inv{position:absolute;right:8px;top:-68px;width:58px;z-index:3;animation:isbob 1.2s steps(2) infinite}.is-mid:has(.is-spr.inv){padding-top:76px}
 [data-s=snow] .fx-inv{padding:22px 20px 22px;border-radius:26px;background:radial-gradient(circle at 12% 30%,#fff 0 2px,transparent 3px) 0 0/34px 30px,radial-gradient(circle at 70% 70%,#fff 0 1.5px,transparent 2.5px) 0 0/26px 24px,linear-gradient(#dff0fb 0 96px,#fff 96px);box-shadow:0 0 0 5px #ffffffc0,0 0 0 6.5px #cfe6f5,0 22px 34px -18px #2a5a7a}
-[data-s=snow] .fx-inv h4{font:900 24px/1.25 Pretendard,sans-serif;letter-spacing:-.05em;color:#1f4f7a}
+[data-s=snow] .fx-inv h4{font:400 27px/1.25 "Single Day",Pretendard,sans-serif;letter-spacing:0;color:#1f4f7a}
 [data-s=snow] .fx-inv h4::before,[data-s=snow] .fx-inv h4::after{content:"❄";display:inline-block;margin:0 8px;font-size:15px;color:#8fc3e6;vertical-align:4px}
 .sn-peek{position:absolute;right:18px;top:-74px;width:92px;height:74px;overflow:hidden;pointer-events:none}.sn-peek img{display:block;width:92px}
 .sn-mid.inv{padding-top:84px}
@@ -196,6 +196,10 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 [data-s=xmas] .fx-s{font-size:14px;color:#6b5a45}
 [data-s=xmas] .fx-btn{background:#8b1a1f;color:#f7efe2;border:0;border-radius:40px;font:600 15px "Noto Serif KR",serif;box-shadow:inset 0 0 0 1px #d8b26a99,0 8px 16px -8px #3a0608}
 [data-s=xmas] .fx-btn.no{background:transparent;color:#8b1a1f;box-shadow:inset 0 0 0 1px #8b1a1f66}
+[data-s=xmas] .fx-btn.go:disabled{opacity:1;background:transparent;color:#8b1a1f73;box-shadow:inset 0 0 0 1px #8b1a1f40}
+[data-s=lux] .fx-btn.go:disabled{opacity:1;background:transparent;color:#6b152073;border-color:#6b152040;box-shadow:none}
+[data-s=maltang] .fx-btn.go:disabled{opacity:1;background:#f6e6ec;color:#c98aa1;text-shadow:none;box-shadow:inset 0 0 0 2px #f0d3de}
+[data-s=date] .fx-btn.go:disabled{opacity:.45;background:#fffdf8}
 [data-s=xmas] .fx-opt{background:#fffaf0;border:1px solid #e0d3b8;border-radius:10px;color:#1f3b2b;font-family:"Noto Serif KR",serif}
 [data-s=xmas] .fx-opt[aria-pressed=true]{background:#1f4a34;color:#f7efe2;border-color:#1f4a34}
 [data-s=xmas] .fx-inp{background:#fffaf0;border:0;border-bottom:1px solid #c9a15a;border-radius:0;font-family:"Noto Serif KR",serif;color:#1f3b2b}
@@ -251,7 +255,7 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .ck-smk{transform-box:fill-box;transform-origin:50% 100%;animation:cksmk 1.3s ease-out forwards}@keyframes cksmk{from{opacity:.9}to{opacity:0;transform:translateY(-24px) scaleX(1.4)}}
 .ck-px{display:block;width:220px;image-rendering:pixelated;image-rendering:crisp-edges}
 .ck-as{margin:0;font:15px/1.25 GalmuriMono11,"IBM Plex Mono",monospace;white-space:pre;color:#ececec;min-height:10em}
-.dt-hs i{position:absolute;bottom:-24px;color:#ff8fb1;opacity:.55;font-style:normal;animation:dths 10s linear infinite}@keyframes dths{to{transform:translateY(-900px) rotate(24deg);opacity:0}}
+.dt-hs i{position:absolute;bottom:-24px;color:#f07aa0;opacity:.45;font-style:normal;animation:dths 10s linear infinite}@keyframes dths{to{transform:translateY(-900px) rotate(24deg);opacity:0}}
 .fx-cakew svg{width:210px;display:block}
 .fx-fl{transform-box:fill-box;transform-origin:50% 100%;animation:fxflk .45s ease-in-out infinite alternate}
 .fx-fl.out{animation:none;opacity:0;transform:scale(.2);transition:.35s}
@@ -277,30 +281,50 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .dt-shot img,.dt-dev img{display:block;width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(1.12) brightness(1.04)}
 .dt-shot::after,.dt-dev::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#ffd1e133,#fff0 50%,#ffb3c833);mix-blend-mode:soft-light;pointer-events:none}
 @keyframes dtflash{0%{opacity:0;filter:brightness(3)}40%{opacity:1;filter:brightness(2)}to{filter:brightness(1)}}
-.dt-cap{padding:6px 2px 9px;text-align:center;font:700 15px/1.1 Gaegu,"Gowun Dodum",sans-serif;color:#d94f80}
+.dt-cap{padding:6px 2px 9px;text-align:center;font:400 21px/1 "Nanum Pen Script",cursive;color:#27335e}
 .dt-cap small{display:block;margin-top:2px;font:600 10px Pretendard,sans-serif;letter-spacing:.04em;color:#c9a0b2}
 .dt-tape{position:absolute;left:50%;top:-10px;z-index:2;width:64px;height:20px;margin-left:-32px;background:#ffc2d6b3;transform:rotate(3deg);box-shadow:0 1px 2px #0001}
 .dt-pol{position:relative;width:176px;padding:10px 10px 0;background:#fff;border-radius:3px;transform:rotate(-4deg);box-shadow:0 18px 30px -16px #b0577a99,0 0 0 1px #f6d6e2;animation:fxup .6s both}
 .dt-dev{position:relative;aspect-ratio:1;overflow:hidden;background:#2a2028}
 .dt-dev img{animation:dtdev 2.2s .3s ease-out both}@keyframes dtdev{from{filter:brightness(.15) blur(6px) sepia(1);opacity:.4}60%{filter:brightness(1.4) blur(2px) sepia(.4)}}
 /* 데이트 신청 카드 */
-[data-s=date]{background:#fde8ef;color:#4b3340;font-family:Pretendard,sans-serif}
-.dt-bg{position:absolute;inset:-25%;background:radial-gradient(circle at 22% 24%,#ffbfd6 0,transparent 36%),radial-gradient(circle at 80% 30%,#ffdcc6 0,transparent 34%),radial-gradient(circle at 50% 82%,#e7d4ff 0,transparent 40%);filter:blur(34px);animation:dtbg 12s ease-in-out infinite alternate}
-@keyframes dtbg{to{transform:translate(5%,-4%) scale(1.1)}}
-[data-s=date] .fx-card{background:#ffffffd9;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:28px;padding:30px 20px 22px;box-shadow:0 22px 44px -20px #d9567f80,inset 0 0 0 1px #fff;max-width:330px}
-[data-s=date] .fx-t{font-size:19px;font-weight:700;line-height:1.45}
-[data-s=date] .fx-s{font-size:13.5px;color:#8f707d}
-[data-s=date] .fx-btn{border-radius:999px;background:linear-gradient(#ff6a9b,#ec3f7a);color:#fff;font-weight:700;box-shadow:0 8px 16px -8px #ec3f7a}
-[data-s=date] .fx-btn.no{background:#ebe5e8;color:#6c5862;box-shadow:none}
-[data-s=date] .fx-grid{grid-template-columns:repeat(3,1fr)}
-[data-s=date] .fx-opt{align-items:center;text-align:center;background:#fff5f9;border:1.5px solid #f9d2e0;border-radius:16px;min-height:78px;padding:8px 4px}
-[data-s=date] .fx-opt small{display:none}[data-s=date] .fx-opt b{font-size:13px;font-weight:600}
-[data-s=date] .fx-opt[aria-pressed=true]{border-color:#ec3f7a;background:#ffe2ee}
-[data-s=date] .fx-inp{border:1.5px solid #f2c6d6;border-radius:14px;background:#fff}
-[data-s=date] .fx-inv{background:#fff5f9;border-radius:18px;padding:16px 16px 14px}
-[data-s=date] .fx-inv h4{color:#ec3f7a;font-size:16px;font-weight:700}
-[data-s=date] .fx-link{color:#8f707d}
-[data-s=date] .fx-id{background:#fff5f9;border-radius:16px}[data-s=date] .fx-id img{border-radius:50%}
+[data-s=date]{--ink:#27335e;--pen:#e2405a;--hl:#ffb8cc;background:#fde9ef;color:var(--ink);font-family:Pretendard,sans-serif}
+.dt-bg{position:absolute;inset:0;background-color:#fdeaf0;background-image:linear-gradient(90deg,#ff9bbb26 50%,transparent 50%),linear-gradient(#ff9bbb26 50%,transparent 50%);background-size:34px 34px}
+.dt-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 45%,#fff9fbcc 0,#fff9fb55 45%,transparent 75%)}
+[data-s=date] .fx-prog{height:3px;background:#27335e1a}[data-s=date] .fx-prog i{background:var(--ink);opacity:.7}
+[data-s=date] .fx-card{max-width:334px;padding:30px 18px 22px 36px;border-radius:2px;background-color:#fffdf8;background-image:linear-gradient(90deg,transparent 24px,#f4a2b6 24px,#f4a2b6 25.5px,transparent 25.5px),repeating-linear-gradient(180deg,transparent 0,transparent 31px,#cddbf1 31px,#cddbf1 32px);background-position:0 0,0 14px;box-shadow:0 1px 0 #ead9de,0 18px 34px -18px #b4466e99,0 2px 6px -2px #b4466e33;transform:rotate(-1deg)}
+[data-s=date] .fx-card::before{content:"";position:absolute;left:50%;top:-11px;width:84px;height:24px;margin-left:-42px;background:#ffc6d6c4;transform:rotate(-3deg);box-shadow:0 1px 2px #0000000d;clip-path:polygon(0 8%,4% 0,8% 10%,12% 0,16% 8%,20% 0,80% 0,84% 9%,88% 0,92% 8%,96% 0,100% 9%,100% 92%,96% 100%,92% 90%,88% 100%,84% 92%,80% 100%,20% 100%,16% 91%,12% 100%,8% 90%,4% 100%,0 92%)}
+[data-s=date] .fx-t{font:400 34px/1.12 "Nanum Pen Script",cursive;letter-spacing:0;color:var(--ink)}
+[data-s=date] .fx-s{font:400 21px/1.25 "Nanum Pen Script",cursive;color:#8b6e7c}
+[data-s=date] .fx-btn{min-height:50px;padding:0 22px;background:transparent;color:var(--ink);font:400 27px/1 "Nanum Pen Script",cursive;border:2px solid var(--ink);border-radius:255px 16px 225px 16px/16px 225px 16px 255px;box-shadow:none}
+[data-s=date] .fx-btn.go{background:linear-gradient(176deg,transparent 46%,var(--hl) 46%,var(--hl) 84%,transparent 84%);background-color:#fffdf8}
+[data-s=date] .fx-btn.no{color:#8b7b84;border-color:#b6a6ae;border-style:dashed;background:#fffdf8}
+[data-s=date] .fx-grid{grid-template-columns:repeat(3,1fr);gap:6px 4px}
+[data-s=date] .fx-opt{position:relative;align-items:center;text-align:center;background:none;border:0;border-radius:0;min-height:74px;padding:6px 2px}
+[data-s=date] .fx-opt small{display:none}[data-s=date] .fx-opt b{font:400 22px/1.05 "Nanum Pen Script",cursive}
+[data-s=date] .fx-opt .em{font-size:24px}
+[data-s=date] .fx-opt::after{content:"";position:absolute;inset:2px -2px;pointer-events:none;opacity:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80' preserveAspectRatio='none'%3E%3Cpath d='M66 6C36 2 8 14 6 38c-2 22 26 36 58 35 30-1 52-14 50-36C112 14 86 4 52 9' fill='none' stroke='%23e2405a' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+[data-s=date] .fx-opt[aria-pressed=true]::after{opacity:1;animation:dtcirc .5s cubic-bezier(.3,.7,.2,1) both}
+@keyframes dtcirc{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+[data-s=date] .fx-tm{font:400 22px/1.05 "Nanum Pen Script",cursive}[data-s=date] .fx-tm small,[data-s=date] .fx-tm span+span{font:500 11px/1.2 Pretendard,sans-serif;opacity:.6}
+[data-s=date] .fx-day .dd{font:400 28px/1 "Nanum Pen Script",cursive}
+[data-s=date] .fx-inp{background:transparent;border:0;border-bottom:2px solid #27335e66;border-radius:0;font:400 22px/1.2 "Nanum Pen Script",cursive;color:var(--ink);padding:8px 4px}
+[data-s=date] .fx-inp::placeholder{color:#27335e70}
+[data-s=date] .fx-dp .fx-dpt{font:400 22px/1.2 "Nanum Pen Script",cursive}
+[data-s=date] .fx-inv{background:none;padding:2px 0 0}
+[data-s=date] .fx-inv h4{font:400 32px/1.1 "Nanum Pen Script",cursive;color:var(--pen);margin-bottom:10px}
+[data-s=date] .fx-inv::after{content:"승인";position:absolute;right:-6px;top:-14px;display:grid;place-items:center;width:62px;height:62px;border:2.5px solid var(--pen);border-radius:50%;color:var(--pen);font:800 17px/1 Pretendard,sans-serif;letter-spacing:0;transform:rotate(14deg);opacity:.82;box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4.5px #e2405aaa;-webkit-mask:radial-gradient(circle at 30% 40%,#000 60%,#0008 61%,#000 75%);mask:radial-gradient(circle at 30% 40%,#000 60%,#0008 61%,#000 75%)}
+[data-s=date] .fx-kv{gap:2px 12px;align-items:baseline}
+[data-s=date] .fx-kv dt{font-size:12px;opacity:.55;color:#5c4a55}
+[data-s=date] .fx-kv dd{font:400 24px/1.25 "Nanum Pen Script",cursive;color:var(--ink)}
+[data-s=date] .fx-close{font:400 23px/1.25 "Nanum Pen Script",cursive;color:var(--ink)}
+[data-s=date] .fx-ps{font:400 20px/1.25 "Nanum Pen Script",cursive;color:var(--pen);opacity:.95;text-align:center}
+[data-s=date] .fx-ps b{font-weight:400}
+[data-s=date] .fx-link{color:#8b6e7c}
+[data-s=date] .fx-tiny,[data-s=date] .fx-tiny2{font-family:Pretendard,sans-serif}
+[data-s=date] .fx-id{background:none;border-radius:0}[data-s=date] .fx-id img{border-radius:50%}
+[data-s=date] .fx-snd{background:#27335e33;color:#27335e}
+[data-s=date] .fx-head{border-color:#fffdf8}
 
 /* 핑크 게임기 */
 [data-s=vn]{background:#e9b3c4;color:#2b2430;padding:12px;font-family:Galmuri11,Pretendard,monospace}
@@ -597,21 +621,21 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .st-l{position:absolute;top:-6px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 30px 10px #fff8}
 .st-l.l1{left:14%}.st-l.l2{right:14%}
 .st-l::after{content:"";position:absolute;left:50%;top:8px;width:420px;height:560px;transform:translateX(-50%);background:conic-gradient(from 165deg at 50% 0,transparent 0,#ffffff1c 8deg 22deg,transparent 30deg)}
-.st-led{position:relative;width:100%;background:#080808;border:4px solid #2a2a2a;border-radius:8px;padding:14px 10px;box-shadow:0 0 0 3px #4a4a4a,0 12px 22px #0009}
-.st-led::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 1.1px,#080808 1.7px) 0 0/4px 4px;pointer-events:none;opacity:.55}
-[data-s=stadium] .fx-t{font:700 21px/1.35 Galmuri11,"Do Hyeon",sans-serif;color:#ffb000;text-shadow:0 0 8px #ff8c00}
-[data-s=stadium] .fx-card{background:#0b1022e8;border:2px solid #2b3a66;border-radius:10px;padding:16px 14px}
-[data-s=stadium] .fx-s{color:#cfd8ff;font-size:14px}
+.st-led{position:relative;width:100%;background:#050505;border:4px solid #2a2a2a;border-radius:8px;padding:14px 10px;box-shadow:0 0 0 3px #4a4a4a,0 12px 22px #0009}
+.st-led::after{content:"";position:absolute;inset:0;border-radius:4px;background:radial-gradient(circle,transparent .75px,#050505 1.05px) 0 0/2px 2px;pointer-events:none;opacity:.6}
+[data-s=stadium] .fx-t{font:700 22px/1.45 Galmuri11,"Do Hyeon",sans-serif;letter-spacing:.02em;color:#ffc21a;text-shadow:0 0 1px #ffe9a8,0 0 3px #ff9d00cc,0 0 14px #ff7a0055;-webkit-font-smoothing:none}
+[data-s=stadium] .fx-card{background:linear-gradient(#141414,#0a0a0a);border:3px solid #2a2a2a;border-radius:8px;padding:16px 14px;box-shadow:0 0 0 2px #444,inset 0 1px 0 #ffffff14,0 14px 24px -10px #000c}
+[data-s=stadium] .fx-s{color:#f2f4ff;font:400 18px/1.4 "Do Hyeon",Pretendard,sans-serif;letter-spacing:.01em}
 [data-s=stadium] .fx-btn{background:#ffcc00;color:#14213d;font:400 18px "Black Han Sans",sans-serif;border-radius:6px;box-shadow:0 4px 0 #b38f00}
 [data-s=stadium] .fx-btn.no{background:#fff;box-shadow:0 4px 0 #9aa3bd}
-[data-s=stadium] .fx-opt{background:#16224a;border:2px solid #3a4a7a;border-radius:8px}
-[data-s=stadium] .fx-opt[aria-pressed=true]{background:#ffcc00;color:#14213d;border-color:#ffcc00}
+[data-s=stadium] .fx-opt{background:#161616;border:2px solid #333;border-radius:6px;color:#f2f4ff}[data-s=stadium] .fx-opt b{font:400 17px/1.2 "Do Hyeon",Pretendard,sans-serif}
+[data-s=stadium] .fx-opt[aria-pressed=true]{background:#1d1606;color:#ffc21a;border-color:#ffc21a;box-shadow:0 0 0 1px #ffc21a,0 0 18px -4px #ff9d00}
 [data-s=stadium] .fx-inp{background:#fff;color:#14213d;border:0;border-radius:6px}
 [data-s=stadium] .fx-inv{background:#fff;color:#14213d;border-radius:10px;padding:0 16px 16px;overflow:hidden}
 [data-s=stadium] .fx-inv h4{font-family:"Black Han Sans",sans-serif}
 .tk-top{display:flex;justify-content:space-between;align-items:center;background:#14213d;color:#ffcc00;margin:0 -16px 12px;padding:10px 16px;font:400 15px "Black Han Sans",sans-serif}
 [data-s=stadium] .fx-close{border-top:2px dashed #14213d55;padding-top:12px}
-[data-s=stadium] .fx-id{background:#16224a;border:2px solid #3a4a7a;border-radius:8px}
+[data-s=stadium] .fx-id{background:#161616;border:2px solid #333;border-radius:6px}
 [data-s=stadium] .fx-range{accent-color:#ffcc00}
 .st-jumbo{position:relative;width:250px;background:#111;border:6px solid #2a2a2a;border-radius:6px;box-shadow:0 0 0 3px #555,0 12px 22px #0009}
 .st-jumbo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -672,7 +696,7 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .sn-wrap{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .sn-bub{position:relative;margin:26px 22px 0;padding:14px 18px;background:#fff;border-radius:22px;box-shadow:0 12px 26px -16px #2a5a7a;text-align:center;animation:fxup .45s both}
 .sn-bub::after{content:"";position:absolute;left:50%;bottom:-8px;width:18px;height:18px;margin-left:-9px;background:#fff;transform:rotate(45deg);border-radius:3px}
-[data-s=snow] .fx-t{position:relative;z-index:1;font:800 18px/1.45 Pretendard,sans-serif;letter-spacing:-.04em;color:#22304a}
+[data-s=snow] .fx-t{position:relative;z-index:1;font:400 23px/1.3 "Single Day",Pretendard,sans-serif;letter-spacing:0;color:#22304a}
 [data-s=snow] .fx-s{position:relative;z-index:1;font-size:13.5px;line-height:1.5;color:#5a7088;margin-top:4px}
 .sn-mid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:14px 18px 0;overflow:auto;scrollbar-width:none}.sn-mid::-webkit-scrollbar{display:none}.sn-mid.inv{justify-content:center}
 .sn-bud{width:min(46%,176px);flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%;animation:snhop 1.8s cubic-bezier(.3,0,.4,1) infinite}
@@ -682,13 +706,13 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 @keyframes sntalk{to{transform:translateY(-4px) scale(.98,1.03)}}@keyframes snjump{30%{transform:translateY(-46px) rotate(-8deg) scale(.96,1.05)}62%{transform:translateY(0) scale(1.07,.92)}}
 .sn-pf{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #b9d9ef,0 2px 6px #4a7fa255;pointer-events:none;z-index:6}
 .sn-a{position:relative;z-index:2;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px 18px 24px}.sn-a .fx-a{gap:10px}
-[data-s=snow] .fx-btn{background:#fff;color:#22304a;border-radius:16px;font:800 15px Pretendard,sans-serif;letter-spacing:-.03em;box-shadow:0 5px 0 #a9cbe0,0 12px 18px -10px #2a5a7a;min-height:46px;padding:0 24px}
+[data-s=snow] .fx-btn{background:#fff;color:#22304a;border-radius:16px;font:400 19px "Single Day",Pretendard,sans-serif;letter-spacing:0;box-shadow:0 5px 0 #a9cbe0,0 12px 18px -10px #2a5a7a;min-height:46px;padding:0 24px}
 [data-s=snow] .fx-btn.go{background:#2f7fc1;color:#fff;box-shadow:0 5px 0 #1d5a8f,0 12px 18px -10px #12375a}
 [data-s=snow] .fx-opt{background:#fff;border:2px solid #e2eef7;border-radius:18px;color:#22304a;box-shadow:0 4px 0 #d3e5f1}
 [data-s=snow] .fx-opt[aria-pressed=true]{border-color:#2f7fc1;background:#eef6fd;box-shadow:0 4px 0 #a9cbe0}
 [data-s=snow] .fx-inp{background:#fff;border:2px solid #e2eef7;border-radius:14px;color:#22304a}
 [data-s=snow] .fx-inv,[data-s=snow] .fx-id,[data-s=snow] .fx-big{background:#fff;border-radius:24px;box-shadow:0 16px 30px -18px #2a5a7a;color:#22304a}[data-s=snow] .fx-inv{padding:22px 20px}[data-s=snow] .fx-big{padding:6px 18px}
-[data-s=snow] .fx-inv h4{font-weight:800;letter-spacing:-.04em}[data-s=snow] .fx-link,[data-s=snow] .fx-tiny{color:#22304a}
+[data-s=snow] .fx-inv h4{font-weight:400;letter-spacing:0}[data-s=snow] .fx-link,[data-s=snow] .fx-tiny{color:#22304a}
 [data-s=snow] .fx-done .fx-ok,[data-s=snow] .fx-done .fx-tiny2{color:#22304a}
 .st-led{animation:stfl .7s steps(7) both}@keyframes stfl{0%,20%,45%{opacity:.15}30%,60%,100%{opacity:1}}
 </style>
@@ -821,6 +845,10 @@ label.slot:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .slot button{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:#1f1a1dcc;color:#fff;cursor:pointer;font-size:17px;line-height:1}
 .mcount{margin:-8px 0 14px 2px;font-size:14px;font-weight:700}
+.mtabs{display:flex;gap:20px;overflow-x:auto;margin:2px 0 14px;border-bottom:1px solid var(--edge2);scrollbar-width:none;-webkit-overflow-scrolling:touch}.mtabs::-webkit-scrollbar{display:none}
+.mtabs button{position:relative;flex:none;background:none;border:0;padding:6px 0 11px;color:var(--mute);font-size:14.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.mtabs button[aria-selected=true]{color:var(--ink)}.mtabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--ink)}
+.mtabs .mtn{margin-left:5px;font-size:12px;font-weight:700;color:var(--acc)}
 .mgrp{margin-top:18px}.mgrp:first-child{margin-top:0}
 .mgrp h3{margin:0 0 8px 2px;font-size:13.5px;font-weight:600;color:var(--mute)}
 .mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
@@ -922,7 +950,7 @@ details.ed .sub{margin-bottom:0}
 </div>
 <div class="grid3 two ho-row">
 <label class="fld"><span>부르는 말</span><select name="ho"><option value="auto">자동</option><option value="ya">이름+야</option><option value="name">이름만</option><option value="오빠">오빠</option><option value="언니">언니</option><option value="형">형</option><option value="누나">누나</option><option value="자기">자기</option><option value="custom">직접 쓰기</option></select></label>
-<label class="fld" id="hocf" hidden><span>이렇게 불러줘</span><input name="hoc" maxlength="10" placeholder="예: 민준 오빠"></label>
+<label class="fld" id="hocf" hidden><span>이렇게 불러줘</span><input name="hoc" maxlength="10" placeholder="예: 지수 언니"></label>
 </div>
 <label class="fld mt"><span>요즘 빠져 있는 거 <small>선택</small></span><textarea name="taste" maxlength="200" rows="2" placeholder="예: 마라탕, 고양이, 헬스, 아이돌"></textarea></label>
 <ul class="tfx" id="tfx" aria-live="polite"></ul>
@@ -1020,7 +1048,7 @@ details.ed .sub{margin-bottom:0}
 <footer class="lg-foot"><button type="button" data-lg="terms">이용약관</button><span class="sep">·</span><button type="button" data-lg="privacy">개인정보 처리방침</button><span class="sep">·</span>© 2026 Feel Special</footer>
 <dialog id="legal" aria-label="약관과 개인정보 처리방침"><div class="lg-top" role="tablist"><button class="lg-tab" role="tab" data-t="terms" aria-selected="true">이용약관</button><button class="lg-tab" role="tab" data-t="privacy" aria-selected="false">개인정보 처리방침</button><button class="lg-x" type="button" aria-label="닫기">×</button></div>
 <div class="lg-body" data-p="terms"><h3>이용약관</h3>
-<p class="lg-d">시행일 2026년 12월 9일</p>
+<p class="lg-d">시행일 2026년 12월 26일</p>
 <h4>1. 어떤 서비스인가요</h4>
 <p>Feel Special은 소중한 사람에게 보낼 웹 초대장을 만들고, 받는 사람이 날짜·메뉴·선물을 직접 골라 답할 수 있게 해 주는 개인 프로젝트 서비스예요. <b>초대장을 만들어 보내는 용도로만</b> 쓸 수 있어요.</p>
 <h4>2. 누가 쓸 수 있나요</h4>
@@ -1033,19 +1061,19 @@ details.ed .sub{margin-bottom:0}
 <h4>5. 서비스가 바뀌거나 멈출 수 있어요</h4>
 <p>개인 프로젝트라서 기능이 예고 없이 바뀌거나 서비스가 멈출 수 있어요. 그러면 이미 보낸 초대장 링크도 열리지 않을 수 있어요.</p>
 <h4>6. 책임의 한계</h4>
-<p>법이 허용하는 범위에서, 서비스 오류나 외부 서비스(카카오톡, Google, OpenAI, n8n) 장애로 생긴 문제, 초대한 약속이 이뤄지지 않은 일에 대해서는 책임지지 않아요.</p></div><div class="lg-body" data-p="privacy" hidden><h3>개인정보 처리방침</h3>
-<p class="lg-d">시행일 2026년 12월 9일</p>
+<p>법이 허용하는 범위에서, 서비스 오류나 외부 서비스(카카오톡, Cloudflare, Google) 장애로 생긴 문제, 초대한 약속이 이뤄지지 않은 일에 대해서는 책임지지 않아요.</p></div><div class="lg-body" data-p="privacy" hidden><h3>개인정보 처리방침</h3>
+<p class="lg-d">시행일 2026년 12월 26일</p>
 <h4>1. 받는 정보</h4>
 <ul><li><b>만드는 사람이 적는 내용:</b> 받는 사람 이름·관계·나이(선택), 요즘 빠져 있는 거, 보내는 사람 이름, 날짜·동네·예산·메뉴·선물 후보, 하고 싶은 말, 올린 사진</li><li><b>받는 사람이 고르는 내용:</b> 날짜·시간·메뉴(또는 여행지)·선물, 남긴 메시지</li></ul>
 <p>회원가입이 없어서 이메일, 전화번호, 로그인 정보는 받지 않아요.</p>
 <h4>2. 쓰는 곳</h4>
 <p>초대장 화면을 만들어 보여주고, 받는 사람의 답을 만든 사람에게 보여주고, AI로 초대장 문구를 쓰고, 오류를 확인하는 데 써요. 이름을 뺀 기록으로 어떤 날·템플릿·메뉴·선물이 많이 쓰이는지 같은 <b>서비스 통계</b>도 내요. 광고에 쓰지 않고, 누구에게도 팔지 않아요.</p>
 <h4>3. 저장하는 곳</h4>
-<ul><li>링크로 보낸 초대장의 내용과 사진은 받는 사람이 열어볼 수 있도록 <b>Google Drive</b>에 파일로 저장돼요.</li><li>보낸 기록(사진 제외)과 받는 사람의 답은 <b>Google Sheets</b>에 저장돼요.</li><li>작성하던 내용은 내 브라우저에만 잠깐 저장되고, 창을 닫으면 사라져요. 링크를 만들지 않으면 초대장 파일이나 보낸 기록은 남지 않아요.</li><li>요청을 처리하는 과정에서 <b>n8n</b>에 실행 기록이 남을 수 있어요.</li></ul>
+<ul><li>링크로 보낸 초대장의 내용과 사진은 받는 사람이 열어볼 수 있도록 <b>Cloudflare</b> 데이터베이스에 저장돼요.</li><li>보낸 기록(사진 제외)과 받는 사람의 답도 같은 곳에 저장돼요.</li><li>작성하던 내용은 내 브라우저에만 잠깐 저장되고, 창을 닫으면 사라져요. 링크를 만들지 않으면 초대장 파일이나 보낸 기록은 남지 않아요.</li><li>요청을 처리하는 과정에서 <b>Cloudflare</b>에 접속 기록이 며칠 남을 수 있어요. 초대장 내용은 여기에 남기지 않아요.</li></ul>
 <h4>4. 보관 기간</h4>
-<p>링크를 만든 날부터 <b>30일이 지나면</b> 초대장 파일(사진 포함)과 이름·부르는 말·메시지가 <b>자동으로 지워져요.</b> 지운 뒤에는 그 초대장 링크가 더 이상 열리지 않아요.</p><p>그 뒤에는 이름이 빠진 <b>통계용 기록</b>만 남아요. 관계, 나이, 어떤 날, 템플릿, 날짜 정하는 방식, 메뉴·선물 후보와 받는 사람이 고른 결과, 만든 날짜예요. 이 기록은 서비스를 운영하는 동안 보관해요.</p><p>n8n 실행 기록도 30일 안에 지워져요. 아래 연락처로 요청하면 30일이 지나기 전이라도 바로 지워 드려요.</p>
+<p>링크를 만든 날부터 <b>30일이 지나면</b> 초대장 파일(사진 포함)과 이름·부르는 말·메시지가 <b>자동으로 지워져요.</b> 지운 뒤에는 그 초대장 링크가 더 이상 열리지 않아요.</p><p>그 뒤에는 이름이 빠진 <b>통계용 기록</b>만 남아요. 관계, 나이, 어떤 날, 템플릿, 날짜 정하는 방식, 메뉴·선물 후보와 받는 사람이 고른 결과, 만든 날짜예요. 이 기록은 서비스를 운영하는 동안 보관해요.</p><p>아래 연락처로 요청하면 30일이 지나기 전이라도 바로 지워 드려요.</p>
 <h4>5. 정보를 처리하는 외부 서비스</h4>
-<ul><li><b>n8n</b>: 서버 역할(초대장 저장·불러오기 처리)</li><li><b>Google</b>: 초대장 파일(Drive)과 기록(Sheets) 저장</li><li><b>OpenAI</b>: 초대장 문구 작성. 이름·관계·취향 같은 글만 보내고, <b>사진은 보내지 않아요.</b> 보낸 내용은 OpenAI의 정책에 따라 처리돼요.</li><li><b>카카오</b>: 카카오톡 공유. 카카오 로그인은 카카오에서 처리하고, Feel Special은 카카오 계정 정보를 받지 않아요.</li></ul>
+<ul><li><b>Cloudflare</b>: 서버 역할과 저장(초대장, 보낸 기록, 받는 사람의 답)</li><li><b>Google Gemini</b>: 초대장 문구 작성. 받는 사람과 보내는 사람의 <b>이름은 가짜 이름으로 바꿔서</b> 보내고, 관계·나이·취향 같은 글만 보내요. <b>사진은 보내지 않아요.</b> 무료로 쓰는 AI라서 보낸 글이 Google의 서비스 개선에 쓰이거나 Google 검토자가 볼 수 있어요.</li><li><b>카카오</b>: 카카오톡 공유. 카카오 로그인은 카카오에서 처리하고, Feel Special은 카카오 계정 정보를 받지 않아요.</li></ul>
 <p>이 서비스들은 해외에 있는 서버를 쓸 수 있어요.</p>
 <h4>6. 사진</h4>
 <p>사진은 초대장 화면에 보여주는 데만 쓰고, AI 학습이나 다른 용도로 쓰지 않아요. 다른 사람이 나온 사진은 그 사람의 동의를 받고 올려 주세요.</p>
@@ -1205,8 +1233,10 @@ function syl(ch,p0){const c=AX;if(!c||c.state!=='running')return;const code=ch.c
  if(cons)blip(c,c.__o,{noise:1,d:.022,v:.05,hp:2600})}
 function player(src,onchg){let a=null,on=false,fi=0;const me={start(){if(on)return;try{if(NOW&&NOW!==me)NOW.stop();if(!a){a=new Audio(src);a.loop=true;a.preload='auto'}a.volume=0;on=true;NOW=me;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{on=false;if(NOW===me)NOW=null;onchg&&onchg()});clearInterval(fi);fi=setInterval(()=>{if(!a)return;a.volume=Math.min(.6,a.volume+.06);if(a.volume>=.6)clearInterval(fi)},60)}catch(e){on=false}},stop(){on=false;clearInterval(fi);if(a)a.pause();if(NOW===me)NOW=null},get on(){return on}};return me}
 
+const GF='https://fonts.googleapis.com/css2?',FONTS={date:['Nanum+Pen+Script'],maltang:['Jua','Gowun+Dodum'],ascii:['IBM+Plex+Mono:wght@400;500'],xmas:['Noto+Serif+KR:wght@400;600;700'],lux:['Noto+Serif+KR:wght@400;500;600','Cormorant+Garamond:ital,wght@0,500;0,600;1,500'],resort:['Urbanist:wght@300;500;600;700','IBM+Plex+Mono:wght@400;500'],stadium:['Do+Hyeon','Black+Han+Sans'],snow:['Single+Day'],giftbox:['Gasoek+One','Black+Han+Sans']},GAL={vn:1,island:1,ascii:1,stadium:1};
+function fontsFor(sk){const add=(id,href)=>{if(document.getElementById(id))return;const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href=href;document.head.append(l)};const f=FONTS[sk];if(f)add('fsf-'+sk,GF+f.map(x=>'family='+x).join('&')+'&display=swap');if(GAL[sk])add('fsf-gal','https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css')}
 function mount(root,C,M,start){
- if(root.__fs)root.__fs.destroy();
+ if(root.__fs)root.__fs.destroy();try{fontsFor(SK[C.skin]?C.skin:'date')}catch(e){}
  M=M||{};const REAL=!!(M.photos&&M.photos.length);const P=REAL?M.photos:[{full:PH[0],head:PH[0]}];const ST=M.stickers||[];
  const sk=SK[C.skin]?C.skin:'date';
  const A0={date:C.fixedDate||'',date2:C.fixedDate2||'',time:C.time||''};let A={...A0},i=0,el;
@@ -1515,6 +1545,11 @@ function ruleCfg(v,force){
 }
 const TONE='진짜 친구한테 카톡 보내듯 짧고 담백하게 써. 한 줄 30자 안쪽. 웃음은 상황에서 나오게: 과하게 진지한 역할극, 반전, 그 사람만 아는 디테일(취향 콕 집기). 마지막 초대장 멘트만 진심 한 줄.\n이런 말투 절대 금지: ~지롱, ~했당, 뿅, 짜잔, 두근두근, 특별한 너에게, 소중한 너, 근사하게, 올해 연말은, 세상에 하나뿐인, 너만을 위한, 너만 볼 수 있는, 행복한 하루 보내, 잘 골라~, 기대해~, 물결(~) 남발, 감성 광고 카피, 시 같은 표현, 귀여운 척하는 말투.\n좋은 말투 예시: "잠시만.. 좋다고??", "솔직히 싫다고 할 줄 알았음", "그래서.. 언제가 편해?", "요즘 어떤 게 필요해? 제일 끌리는 걸 골라줘", "초 꺼야 됨. 소원 빌고 후-", "지수 님 맞으시죠? 사진으로 백 번은 봤습니다", "그 버튼은 현재 비활성화 상태입니다", "엄마가 양배추 사오래 누나". 부제(s)는 꼭 필요할 때만 쓰고 웬만하면 비워. "예약해둘게, 데리러 갈게, 그날 저녁만 비워줘, 준비할게, 잡아둘게, 포장해갈게, 계산할게" 같은 약속·설명 멘트는 절대 쓰지 마. "진지하게 대답해줘" 같은 뻔한 도입 멘트도 금지.';
 const VOICE={snow:'눈 오는 날 신난 눈사람 친구가 말하는 짧은 반말. 담백하게, 귀여운 척 금지. 이모지 금지.',date:'설레는데 담백한 연인·친구 말투. 이모지는 문장당 0~1개만.',vn:'고급 레스토랑 펭귄 집사 역할극. 집사 대사는 과하게 정중한 서비스 말투(~십니까), 마지막 초대장 멘트만 보내는 사람 본인 반말 진심.',island:'동물 친구가 말하는 짧고 다정한 반말. 이모지 금지.',maltang:'귀엽지만 오글거리지 않는 건조한 반말. 이모지 금지.',ascii:'무심하고 시크한 터미널 말투. 짧은 문장, 영어 소문자 섞어도 됨.',xmas:'분위기는 디자인이 다 하니까 말은 담백하게. 친구한테 저녁 약속 잡듯 짧고 자연스럽게. 근사하게·특별한·설레는·잊지 못할·따뜻한 연말 같은 수식어와 광고 카피 금지. 이모지 금지.',lux:'우아하고 정중한 초대장 문어체.',resort:'친구한테 여행 가자고 조르는 짧은 반말 (예: "지수야 여행 가자", "여행 ㄱㄱ?"). 안내방송·승무원 말투 금지. 목적지는 받는 사람이 고르게 둬. 부모님·직장 동료면 존댓말.',stadium:'야구장 장내 아나운서·캐스터 역할극. 과하게 흥분.',giftbox:'확실한 병맛·똘끼 말투. 거창하게 띄웠다가 허무하게 반전. 밈은 양념이라 대본 전체에서 두세 번만 쓰고 같은 밈은 절대 반복하지 마(줴줴이야·야르는 각각 최대 한 번). 날짜 확정 버튼은 캘빡. 어설프게 착하거나 설명하는 말 금지. 반전 문구는 그 사람 취향으로 비틀어.'};
+// AI에는 실제 이름 대신 받침이 같은 가짜 이름을 보내고, 답이 오면 되돌려요
+function pseudo(v){const nm=(v.name||'').trim(),fr=(v.from||'').trim(),pick=(w,a,b)=>JS(w,a,b);let dn=nm?pick(nm,'가온','나래'):'',df=fr?pick(fr,'다솜','보라'):'';if(df&&df===dn)df=pick(fr,'하람','소이');
+ const pairs=[[nm,dn],[fr,df]].filter(([r,d])=>r&&d&&r!==d).sort((a,b)=>b[0].length-a[0].length);
+ const sw=(x,f)=>typeof x==='string'?f(x):Array.isArray(x)?x.map(y=>sw(y,f)):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,y])=>[k,sw(y,f)])):x;
+ return{out:t=>pairs.reduce((a,[r,d])=>a.split(r).join(d),t),back:o=>sw(o,t=>pairs.reduce((a,[r,d])=>a.split(d).join(r),t))}}
 function prompt(v,base){
  const keep=base.quiz.items.some(q=>q.type==='mc'&&userQuiz().length);
  const b={steps:base.steps,runaway:base.runaway};for(const k of['intro','ask','quiz','date','trip','place','gift','candle','box','invite'])if(base.steps.includes(k)&&base[k]){b[k]={...base[k]};if(k==='trip')b[k]={t:base.trip.t,s:base.trip.s,btn:base.trip.btn};if(k==='gift'){b[k]={...base.gift,options:base.gift.options.map(o=>({name:o.name,desc:o.desc||'',emoji:o.emoji||''}))};delete b[k].user}if(k==='quiz'){b[k]={lead:base.quiz.lead,ok:base.quiz.ok,ng:base.quiz.ng};if(!keep)b[k].items=base.quiz.items.filter(q=>q.type==='mc')}}
@@ -1589,11 +1624,17 @@ for(const[id,arr,max,fn]of[['#drop',photos,3,proc]]){const dz=$(id);dz.addEventL
 
 /* 메뉴 */
 let mmode='';
-function drawMenu(){const tr=curSkin()==='resort'||read().occ==='여행';mmode=tr?'trip':'menu';if(tr)return drawDest();$('#mtitle').textContent='메뉴 후보';$('#msub').textContent='친구한테 보여줄 메뉴, 최대 5개. 안 고르면 취향 보고 골라줘요.';$('#mcustom').placeholder='예: 엄마표 김치찌개';$('#mcustom').previousElementSibling.textContent='목록에 없는 메뉴';const box=$('#menu');box.replaceChildren();const groups=custom.length?[...MENU,['직접 추가',custom.map(n=>[n,'🍽️'])]]:MENU;const full=menu.length>=5;
- for(const[g,items]of groups){const w=document.createElement('div');w.className='mgrp';const h3=document.createElement('h3');h3.textContent=g;const t=document.createElement('div');t.className='mtiles';
+const TAB={m:'',g:''};
+function catTabs(box,groups,picked,key){const names=groups.map(([g])=>g);if(!names.includes(TAB[key]))TAB[key]=names[0];const bar=document.createElement('div');bar.className='mtabs';bar.setAttribute('role','tablist');
+ for(const[g,items]of groups){const n=items.filter(it=>picked.includes(it[0])).length;const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(g===TAB[key]));b.dataset.g=g;b.textContent=g;if(n){const c=document.createElement('span');c.className='mtn';c.textContent=n;b.append(c)}
+  b.onclick=()=>{TAB[key]=g;key==='m'?drawMenu():drawGifts();const nb=box.querySelector(`.mtabs button[data-g="${CSS.escape(g)}"]`);if(nb){nb.focus({preventScroll:true});nb.scrollIntoView({block:'nearest',inline:'nearest'})}};bar.append(b)}
+ box.append(bar);return groups.filter(([g])=>g===TAB[key])}
+function drawMenu(){const tr=curSkin()==='resort'||read().occ==='여행';mmode=tr?'trip':'menu';if(tr)return drawDest();$('#mtitle').textContent='메뉴 후보';$('#msub').textContent='친구한테 보여줄 메뉴, 최대 5개. 안 고르면 취향 보고 골라줘요.';$('#mcustom').placeholder='예: 엄마표 김치찌개';$('#mcustom').previousElementSibling.textContent='목록에 없는 메뉴';const box=$('#menu');box.replaceChildren();const tm=tasteFx(read()).menus.map(n=>[n,MENU_EM(n)||'🍽️']);const groups=[...(tm.length?[['추천',tm]]:[]),...MENU,...(custom.length?[['직접 추가',custom.map(n=>[n,'🍽️'])]]:[])];const full=menu.length>=5;
+ const tg=catTabs(box,groups,menu,'m');
+ for(const[g,items]of tg){const w=document.createElement('div');w.className='mgrp';const t=document.createElement('div');t.className='mtiles';
   for(const[n,e]of items){const on=menu.includes(n);const b=document.createElement('button');b.type='button';b.className='mtile';b.setAttribute('aria-pressed',String(on));b.disabled=full&&!on;const i=document.createElement('i');i.textContent=e;i.setAttribute('aria-hidden','true');const sp=document.createElement('span');sp.textContent=n;b.append(i,sp);
    b.onclick=()=>{if(menu.includes(n))menu=menu.filter(x=>x!==n);else if(menu.length<5)menu.push(n);menuChanged()};t.append(b)}
-  w.append(h3,t);box.append(w)}
+  w.append(t);box.append(w)}
  $('#mcount').textContent=menu.length?`${menu.length} / 5 골랐어요 · ${menu.join(', ')}`:'아직 안 골랐어요 (자동으로 5개 골라요)'}
 const TIMES=FS.BK;
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -1612,11 +1653,12 @@ form.querySelectorAll('input[name=dmode]').forEach(r=>r.addEventListener('change
 form.elements.date.addEventListener('change',()=>dateChanged());
 $('#calprev').onclick=()=>{calM--;if(calM<0){calM=11;calY--}drawDates()};$('#calnext').onclick=()=>{calM++;if(calM>11){calM=0;calY++}drawDates()};
 function drawGifts(){if(gmode!=='none')lastG=gmode;const r=form.querySelector(`input[name=gmode][value="${lastG}"]`);if(r)r.checked=true;const on=form.querySelector(`input[name=gon][value="${gmode==='none'?0:1}"]`);if(on)on.checked=true;$('#gsub').classList.toggle('closed',gmode==='none');$('#gpick').hidden=gmode==='none'?lastG!=='pick':gmode!=='pick';$('#gown').hidden=gmode==='none'?lastG!=='own':gmode!=='own';
- if(gmode==='pick'){const box=$('#glist');box.replaceChildren();const groups=gcust.length?[...GIFT,['직접 추가',gcust.map(n=>[n,'🎁',''])]]:GIFT;const full=gifts.length>=4;
-  for(const[g,items]of groups){const w=document.createElement('div');w.className='mgrp';const h3=document.createElement('h3');h3.textContent=g;const t=document.createElement('div');t.className='mtiles';
+ if(gmode==='pick'){const box=$('#glist');box.replaceChildren();const tgf=tasteFx(read()).gifts.map(g=>[g.name,g.emoji,g.desc]);const groups=[...(tgf.length?[['추천',tgf]]:[]),...GIFT,...(gcust.length?[['직접 추가',gcust.map(n=>[n,'🎁',''])]]:[])];const full=gifts.length>=4;
+  const tg=catTabs(box,groups,gifts,'g');
+  for(const[g,items]of tg){const w=document.createElement('div');w.className='mgrp';const t=document.createElement('div');t.className='mtiles';
    for(const d of items){const n=d[0],on=gifts.includes(n);const b=document.createElement('button');b.type='button';b.className='mtile';b.setAttribute('aria-pressed',String(on));b.disabled=full&&!on;const i=document.createElement('i');i.textContent=d[1];i.setAttribute('aria-hidden','true');const sp=document.createElement('span');sp.textContent=n;b.append(i,sp);
     b.onclick=()=>{if(gifts.includes(n))gifts=gifts.filter(x=>x!==n);else if(gifts.length<4)gifts.push(n);giftChanged()};t.append(b)}
-   w.append(h3,t);box.append(w)}
+   w.append(t);box.append(w)}
   $('#gcount').textContent=gifts.length?`${gifts.length} / 4 골랐어요 · ${gifts.join(', ')}`:'아직 안 골랐어요 (관계랑 취향 보고 알아서 넣어요)'}
  else{const box=$('#grows');box.replaceChildren();gown.forEach((r,k)=>{const row=document.createElement('div');row.className='grow';
    const ph=document.createElement('button');ph.type='button';ph.className='gph';ph.setAttribute('aria-label',`후보 ${k+1} 사진 ${r.img?'바꾸기':'붙이기'}`);if(r.img){const im=new Image();im.src=r.img;im.alt='';ph.append(im)}else ph.textContent='+ 사진';ph.onclick=()=>{gfor=k;$('#gfile').click()};
@@ -1676,7 +1718,7 @@ let et;
 
 function hoSync(){const f=form.elements,v=read(),nm=v.name||'지수',o=f.ho.options;o[0].textContent=v.name?`자동 (${callOf({...v,ho:'auto'}).call})`:'자동';o[1].textContent=v.name?(TITLE.test(nm)?nm:nm+ya(nm)):'이름+야';o[2].textContent=v.name?nm:'이름만';$('#hocf').hidden=f.ho.value!=='custom'}
 form.addEventListener('input',e=>{if(['name','rel','ho'].includes(e.target.name))hoSync()});
-let timer;form.addEventListener('input',e=>{if(e.target.closest('#quiz,#edbox,#menu,.madd,.bgm,#giftcard,#dslots')||e.target.name==='dmode'||e.target.type==='file')return;persist();if(e.target.name==='taste'||e.target.name==='rel')drawTaste();clearTimeout(timer);timer=setTimeout(()=>{if(!cfg||cfg.source==='rule'&&!cfg.edited){cfg=ruleCfg(read());show(inst&&inst.step());drawEditor()}else why.textContent='바뀐 정보는 초대장 다시 만들기를 누르면 반영돼요.'},350);thumbsSoon()});
+let timer;form.addEventListener('input',e=>{if(e.target.closest('#quiz,#edbox,#menu,.madd,.bgm,#giftcard,#dslots')||e.target.name==='dmode'||e.target.type==='file')return;persist();if(e.target.name==='taste'||e.target.name==='rel')drawTaste();if(e.target.name==='taste'){clearTimeout(window.__tm);window.__tm=setTimeout(()=>{drawMenu();if(gmode==='pick')drawGifts()},400)}clearTimeout(timer);timer=setTimeout(()=>{if(!cfg||cfg.source==='rule'&&!cfg.edited){cfg=ruleCfg(read());show(inst&&inst.step());drawEditor()}else why.textContent='바뀐 정보는 초대장 다시 만들기를 누르면 반영돼요.'},350);thumbsSoon()});
 function loader(){let ov=document.getElementById('mkload');if(!ov){ov=document.createElement('div');ov.id='mkload';ov.setAttribute('role','status');ov.innerHTML='<div class="ml-in"><div class="ml-env" aria-hidden="true">💌</div><p class="ml-t">Feel Special</p><div class="ml-bar"><i></i></div><p class="ml-p">0%</p><p class="ml-s"></p></div>';document.body.append(ov)}
  const bar=ov.querySelector('.ml-bar i'),pc=ov.querySelector('.ml-p'),msg=ov.querySelector('.ml-s');const M=[[0,'취향 읽는 중…'],[22,'대본 쓰는 중…'],[50,'말투 다듬는 중…'],[72,'초대장 꾸미는 중…'],[88,'거의 다 됐어요…']];
  let p=0,live=true;const t0=performance.now();ov.hidden=false;requestAnimationFrame(()=>ov.classList.add('on'));
@@ -1686,7 +1728,7 @@ function loader(){let ov=document.getElementById('mkload');if(!ov){ov=document.c
 form.addEventListener('submit',async e=>{e.preventDefault();{const f=form.elements,miss=!f.name.value.trim()?f.name:!f.from.value.trim()?f.from:null;if(miss){st.textContent=miss===f.name?'부를 이름을 적어줘.':'보내는 사람(내 이름)을 적어줘.';miss.focus();miss.scrollIntoView({behavior:'smooth',block:'center'});return}}document.body.classList.remove('fresh');persist();const v=read();const base=ruleCfg(v);go.disabled=true;why.textContent='';st.textContent='AI 연결하는 중…';const ld=loader();
  const sample=await sampleP;
  if(!sample){cfg=base;show();drawEditor();st.textContent='AI 서버가 연결 안 돼서 기본 대본으로 만들었어요.';why.textContent=base.reason;go.disabled=false;ld.done();return}
- try{st.textContent='대본 쓰는 중… (보통 10~40초)';const ai=await sample.json(prompt(v,base),{cache:false,onText:({text})=>{st.textContent=`대본 쓰는 중… ${text.length}자`}});cfg=applyTaste(merge(ai,base),v);show();drawEditor();st.textContent='완성! 마음에 안 드는 줄은 아래 "대본 직접 고치기"에서 바꾸면 돼요.';why.textContent=cfg.reason;go.textContent='초대장 다시 만들기';if(matchMedia('(max-width:900px)').matches)$('#pv').scrollIntoView({behavior:'smooth'})}
+ try{st.textContent='대본 쓰는 중… (보통 10~40초)';const pz=pseudo(v);const ai=pz.back(await sample.json(pz.out(prompt(v,base)),{cache:false,onText:({text})=>{st.textContent=`대본 쓰는 중… ${text.length}자`}}));cfg=applyTaste(merge(ai,base),v);show();drawEditor();st.textContent='완성! 마음에 안 드는 줄은 아래 "대본 직접 고치기"에서 바꾸면 돼요.';why.textContent=cfg.reason;go.textContent='초대장 다시 만들기';if(matchMedia('(max-width:900px)').matches)$('#pv').scrollIntoView({behavior:'smooth'})}
  catch(err){const m={not_granted:'AI 사용이 허용되지 않아서 기본 대본으로 만들었어요.',sampling_disabled:'이 계정에선 AI를 못 써서 기본 대본으로 만들었어요.',rate_limited:'잠깐 쉬었다가 다시 눌러주세요.',invalid_json:'AI 답을 못 읽었어요. 한 번 더 눌러주세요.',refused:'이 내용으로는 AI가 못 써요. 정보를 바꿔서 다시 해주세요.'};st.textContent=m[err&&err.code]||'연결이 불안정해요. 기본 대본으로 보여드릴게요.';if(!cfg||cfg.source==='rule'){cfg=base;show();drawEditor();why.textContent=base.reason}}
  finally{go.disabled=false;ld.done()}});
 
@@ -1699,7 +1741,7 @@ bgmBtn.onclick=()=>{if(!inst)return;const on=inst.music();bgmBtn.textContent=on?
 async function standalone(c){const css=$('#fs-css').textContent,eng=$('#engine').textContent,links=[...document.querySelectorAll('link[rel=stylesheet]')].map(l=>`<link rel="stylesheet" href="${esc(l.href)}">`).join('');const tid=bgm==='none'?null:(FS.BGM[bgm]?bgm:FS.BGMD[c.skin]);let au=null;if(tid){try{const b=await(await fetch('music/'+tid+'.mp3')).blob();au=await new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=j;fr.readAsDataURL(b)})}catch(e){au=null}}const data=JSON.stringify({c,m:{photos,stickers:stks,chars,bgm:au?tid:'none',bgmSrc:au,makerUrl:MAKER}}).replace(/</g,'\\u003c');const E='<'+'/script>';
  return`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.invite&&c.invite.title||'초대장')}</title>${links}<style>html,body{margin:0;height:100%;background:#111}#app{position:fixed;inset:0;max-width:480px;margin:0 auto;overflow:hidden}${css}</style></head><body><div id="app"></div><script>${eng}${E}<script>const D=${data};FS.mount(document.getElementById('app'),D.c,D.m);${E}</body></html>`}
 let toastT;const toast=m=>{let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3200)};
-asP.then(()=>{if(document.body.classList.contains('guest'))return;const lb=$('#link');lb.hidden=false;let busy=false;lb.onclick=()=>{if(busy)return;const c=curCfg();if(!c)return;if(!API){toast('n8n 주소가 아직 없어서 링크를 못 만들어요');return}busy=true;lb.disabled=true;lb.textContent='링크 만드는 중…';
+asP.then(()=>{if(document.body.classList.contains('guest'))return;const lb=$('#link');lb.hidden=false;let busy=false;lb.onclick=()=>{if(busy)return;const c=curCfg();if(!c)return;if(!API){toast('서버 주소가 아직 없어서 링크를 못 만들어요');return}busy=true;lb.disabled=true;lb.textContent='링크 만드는 중…';
  const tid=bgm==='none'?'none':(FS.BGM[bgm]?bgm:FS.BGMD[c.skin]||'none');const v=read();const nm=o=>(o&&o.options||[]).map(x=>x.name).join(', ');
  const log={from:v.from||c.from||'',to:c.to||v.name||'',relation:v.rel||'',age:v.age||'',call:callOf(v).call,occasion:v.occ||'',template:(FS.SK[c.skin]||{}).n||c.skin,date_mode:{free:'자유',slots:'가능한 날 체크',fixed:'날짜 고정'}[dmode]||dmode,date_options:dmode==='slots'?dsl.dates.join(' ')+(dsl.times.length?' / '+FS.BK.filter(k=>dsl.times.includes(k)).map(k=>FS.BAND[k][0]).join(' '):''):dmode==='fixed'?(v.date||''):'',menu_options:nm(c.trip||c.place),gift_options:nm(c.gift),closing:String((c.invite&&c.invite.closing)||'').replace(/\{time\}/g,'(시간)')};
  const from=v.from||c.from||'나',msg=(v.note||(c.invite&&c.invite.closing)||'').replace(/\{time\}에/g,'그날').replace(/\{time\}/g,'그날').trim();
@@ -1708,7 +1750,7 @@ asP.then(()=>{if(document.body.classList.contains('guest'))return;const lb=$('#l
  made.then(async x=>{let ok=copied?await copied:false;if(!ok){try{await navigator.clipboard.writeText(x.text);ok=true}catch(e){}}
   $('#sharetxt').textContent=x.text;$('#shareopen').href=x.url;const kb=$('#sharekk');kb.hidden=false;kb.onclick=async()=>{const how=await share({title:`${from}님의 초대장이 도착했어요`,desc:msg||'초대장을 열어서 확인해보세요',url:x.url,btn:'초대장 열어보기'});if(how==='copy')toast('카톡 공유가 안 돼서 링크를 복사했어요')};
   openShare();lb.textContent=ok?'복사됐어요 ✓':'링크로 보내기';toast(ok?'링크가 복사됐어요. 카톡에 붙여넣으면 돼요':'링크를 만들었어요. 메시지 복사를 눌러줘');st.textContent=ok?'링크가 복사됐어요. 카톡에 붙여넣거나 카카오톡 버튼으로 보내면 돼요.':'링크를 만들었어요.';setTimeout(()=>{lb.textContent='링크로 보내기'},2600)})
- .catch(()=>{lb.textContent='링크로 보내기';toast('링크를 못 만들었어요. 잠시 후 다시 눌러주세요');st.textContent='링크를 못 만들었어요. n8n 워크플로를 확인해주세요.'})
+ .catch(()=>{lb.textContent='링크로 보내기';toast('링크를 못 만들었어요. 잠시 후 다시 눌러주세요');st.textContent='링크를 못 만들었어요. 서버 연결을 확인해 주세요.'})
  .finally(()=>{busy=false;lb.disabled=false})}});
 function openShare(){const sh=$('#share');let bg=document.querySelector('.share-bg');if(!bg){bg=document.createElement('div');bg.className='share-bg';bg.onclick=closeShare;document.body.append(bg)}bg.hidden=false;document.body.append(sh);sh.classList.add('pop');sh.hidden=false;$('#sharex').focus({preventScroll:true})}
 function closeShare(){const sh=$('#share'),bg=document.querySelector('.share-bg');sh.hidden=true;if(bg)bg.hidden=true}
