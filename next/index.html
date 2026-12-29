@@ -1539,7 +1539,7 @@ const MSS='https://cdn.jsdelivr.net/npm/modern-screenshot@4.7.0/dist/index.js';
 function loadMS(){return window.modernScreenshot?Promise.resolve(window.modernScreenshot):new Promise((ok,no)=>{const s=document.createElement('script');s.src=MSS;s.onload=()=>window.modernScreenshot?ok(window.modernScreenshot):no(new Error('ms'));s.onerror=no;document.head.append(s)})}
 async function saveShot(root,name,btn){if(!root)return;if(btn){if(btn.dataset.busy)return;btn.dataset.busy='1'}const lb=btn&&btn.textContent;if(btn)btn.textContent='이미지 만드는 중…';
  let url='';try{const ms=await loadMS();try{await document.fonts.ready}catch(e){}root.classList.add('fx-shot');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-  const blob=await ms.domToBlob(root,{scale:3,type:'image/png',filter:n=>!(n.classList&&(n.classList.contains('fx-snd')||n.classList.contains('fx-prog')))});root.classList.remove('fx-shot');if(!blob)throw new Error('blob');
+  let fcss='';try{fcss=await fontCSS(root)}catch(e){}const blob=await ms.domToBlob(root,{scale:3,type:'image/png',...(fcss?{font:{cssText:fcss}}:{}),filter:n=>!(n.classList&&(n.classList.contains('fx-snd')||n.classList.contains('fx-prog')))});root.classList.remove('fx-shot');if(!blob)throw new Error('blob');
   url=URL.createObjectURL(blob);const file=new File([blob],name,{type:'image/png'});
   const ov=document.createElement('div');ov.className='fs-save';ov.innerHTML='<div class="fs-save-in"><img alt="초대장 이미지"><p>이미지를 길게 눌러 저장해도 돼요</p><div class="fs-save-a"><button type="button" class="go">사진에 저장</button><button type="button" class="x">닫기</button></div></div>';
   ov.querySelector('img').src=url;const close=()=>{ov.remove();URL.revokeObjectURL(url)};ov.addEventListener('click',e=>{if(e.target===ov)close()});ov.querySelector('.x').onclick=close;
@@ -1656,6 +1656,22 @@ function CAKE2(age,sk){const P=CAKEP[sk];if(!P)return'';const k=P.ink,w=P.w,SP=[
  if(P.deco==='velvet')for(const[x,y]of[[50,124],[210,124]])s+=`<g class="ck-fw" style="animation-delay:.5s"><path d="M${x} ${y}q4-12 12-14" fill="none" stroke="#3b5a2c" stroke-width="2.2" stroke-linecap="round"/><circle cx="${x}" cy="${y+3}" r="7" fill="#7a0e1c" stroke="${k}" stroke-width="2.2"/><circle cx="${x-2.4}" cy="${y+.6}" r="1.8" fill="#ffffff8c"/></g>`;
  P.cd.forEach((c,j)=>{const x=82+j*24;s+=`<g class="ck-cd" style="animation-delay:${(.55+j*.08).toFixed(2)}s"><rect x="${x-5}" y="48" width="10" height="38" rx="3" fill="${c}" stroke="${k}" stroke-width="${Math.min(3,w)}"/><path d="M${x-4} 60l8-5M${x-4} 72l8-5" stroke="${P.st||'#ffffffb0'}" stroke-width="2.4"/></g><g class="ck-fw" style="animation-delay:${(1+j*.07).toFixed(2)}s"><path class="fx-fl" data-x="${x}" d="M${x} 18q11 15 0 25q-11-10 0-25z" fill="${P.fl||'#ffb02e'}" stroke="${k}" stroke-width="2"/></g>`});
  return s+'</svg>'}
+
+const FCACHE=new Map();
+function fget(u,txt){if(!FCACHE.has(u))FCACHE.set(u,fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return txt?r.text():r.blob()}).then(x=>txt?x:new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=no;fr.readAsDataURL(x)})).catch(()=>{FCACHE.delete(u);return''}));return FCACHE.get(u)}
+async function fontCSS(root){
+ const used={};const add=(el,tx)=>{const cs=getComputedStyle(el),w=parseInt(cs.fontWeight)||400,it=cs.fontStyle!=='normal';for(const f of cs.fontFamily.split(',')){const k=f.trim().replace(/^["']|["']$/g,'').toLowerCase();const u=used[k]||(used[k]={w:new Set(),it:new Set(),c:new Set()});u.w.add(w);u.it.add(it);for(const ch of tx)u.c.add(ch.codePointAt(0))}};
+ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){const t=n.nodeValue;if(t&&t.trim()&&n.parentElement)add(n.parentElement,t)}
+ root.querySelectorAll('input,textarea').forEach(e=>{const t=(e.value||'')+(e.placeholder||'');if(t.trim())add(e,t)});
+ const hrefs=[...new Set([...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.href).filter(h=>/fonts\.googleapis\.com|cdn\.jsdelivr\.net/.test(h)).map(h=>h.replace(/\/static\/pretendard\.css$/,'/static/pretendard-dynamic-subset.css')))];
+ const rng=ur=>ur.split(',').map(s=>s.trim().replace(/^U\+/i,'')).map(s=>{if(s.includes('?'))return[parseInt(s.replace(/\?/g,'0'),16),parseInt(s.replace(/\?/g,'F'),16)];const[a,z]=s.split('-');return[parseInt(a,16),parseInt(z||a,16)]});
+ const pick=[];
+ for(const href of hrefs){const css=await fget(href,1);if(!css)continue;const bl=(css.match(/@font-face\s*{[^}]*}/g)||[]).map(b=>{const fam=((b.match(/font-family:\s*([^;]+)/)||[])[1]||'').trim().replace(/^["']|["']$/g,'').toLowerCase();const wm=((b.match(/font-weight:\s*([0-9 ]+)/)||[])[1]||'400').trim().split(/\s+/).map(Number);const it=/font-style:\s*italic/.test(b);const ur=(b.match(/unicode-range:\s*([^;]+)/)||[])[1];const src=(b.match(/url\(([^)]+)\)\s*format\(['"]?woff2/)||b.match(/url\(([^)]+)\)/)||[])[1];return{b,fam,wm,it,ur,src:src&&new URL(src.replace(/['"]/g,''),href).href}}).filter(x=>x.src&&used[x.fam]);
+  const byFam={};bl.forEach(x=>(byFam[x.fam]=byFam[x.fam]||[]).push(x));
+  for(const fam in byFam){const u=used[fam],L=byFam[fam],ws=[...new Set(L.map(x=>x.wm[0]))];const want=new Set();u.w.forEach(w=>{const hit=L.find(x=>x.wm[1]?w>=x.wm[0]&&w<=x.wm[1]:false);if(hit){want.add(hit.wm[0]);return}let best=ws[0];ws.forEach(v=>{if(Math.abs(v-w)<Math.abs(best-w))best=v});want.add(best)});
+   for(const x of L){if(!want.has(x.wm[0]))continue;if(!u.it.has(x.it)&&!(x.it===false&&!L.some(y=>y.it)))continue;if(x.ur){const rs=rng(x.ur);let hit=false;for(const c of u.c){if(rs.some(([a,z])=>c>=a&&c<=z)){hit=true;break}}if(!hit)continue}pick.push(x)}}}
+ const out=await Promise.all(pick.map(async x=>{const d=await fget(x.src);if(!d)return'';return x.b.replace(/src:[^;]+;/,`src:url(${d}) format('woff2');`)}));
+ return out.filter(Boolean).join('\n')}
 
 function mount(root,C,M,start){
  if(root.__fs)root.__fs.destroy();try{fontsFor(SK[C.skin]?C.skin:'date')}catch(e){}
