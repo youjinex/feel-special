@@ -821,8 +821,8 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .is2-date{font:400 40px/1 'Bagel Fat One',Pretendard,sans-serif;color:#fffdf3;text-shadow:0 4px 0 #f0a64a,0 14px 22px rgba(120,70,20,.3)}
 .fx[data-s=isle] .fx-inv{position:relative}
 .fx[data-s=isle] .fx-close{border-top:2px dashed #e6d6a2;padding-top:12px}
-.is2-bear{position:absolute;right:-6px;top:-84px;width:88px;animation:mo-hop 6.5s linear infinite;transform-origin:50% 100%;pointer-events:none}
-.fx[data-s=isle][data-step=invite] .fx-card{margin-top:64px}
+.is2-bear{position:absolute;right:10px;top:-112px;width:76px;animation:mo-hop 6.5s linear infinite;transform-origin:50% 100%;pointer-events:none}
+.fx[data-s=isle][data-step=invite] .fx-card{margin-top:104px}
 
 /* 팝업스토어 — 성수 화이트 큐브 */
 .mo[data-s=popup]{background:#d2cdc7}
@@ -956,6 +956,8 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .fx[data-s=stadium][data-step=invite] .fx-in{margin:auto 0 0}
 .tp-tag{right:64px}
 
+@container (max-width:380px){.st2-stub{width:23%;padding:14px 4px}.st2-stub b{font-size:28px}.st2-stub span{font-size:17px}.st2-main{padding:18px 14px 16px}.st2-main .fx-kv{font-size:13px}.st2-main h4{font-size:25px!important}}
+
 .fi{display:inline-block;flex:none;width:var(--fiz,40px);height:var(--fiz,40px);--fs:#6b4a35;--fw:2.3}
 .fi svg{display:block;width:100%;height:100%;overflow:visible}
 .fi svg *{stroke:var(--fs);stroke-width:var(--fw);stroke-linejoin:round;stroke-linecap:round}
@@ -969,9 +971,9 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 /* 고르는 화면: 테마별 선택지 */
 .fx[data-s=popup] .fx-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fx[data-s=popup] .fx-grid>.fx-opt{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;min-height:0;background:#fff;border:1px solid #e3e0da;border-radius:3px;box-shadow:none;overflow:hidden;text-align:left;color:#1c1b19}
-.fx[data-s=popup] .fx-grid>.fx-opt .fi{width:auto;height:auto;aspect-ratio:1.45;display:grid;place-items:center;background:#f4f3f0;border-bottom:1px solid #e3e0da}
-.fx[data-s=popup] .fx-grid>.fx-opt .fi svg{width:48px;height:48px}
-.fx[data-s=popup] .fx-grid>.fx-opt .fx-oimg{width:100%;height:auto;aspect-ratio:1.45;margin:0;border-radius:0;object-fit:cover}
+.fx[data-s=popup] .fx-grid>.fx-opt .fi{width:auto;height:auto;aspect-ratio:2.1;display:grid;place-items:center;background:#f4f3f0;border-bottom:1px solid #e3e0da}
+.fx[data-s=popup] .fx-grid>.fx-opt .fi svg{width:44px;height:44px}
+.fx[data-s=popup] .fx-grid>.fx-opt .fx-oimg{width:100%;height:auto;aspect-ratio:2.1;margin:0;border-radius:0;object-fit:cover}
 .fx[data-s=popup] .fx-grid>.fx-opt b{display:block;padding:10px 12px 12px;font-size:15px;font-weight:700;letter-spacing:-.03em}
 .fx[data-s=popup] .fx-grid>.fx-opt small{display:block;margin-top:-9px;padding:0 12px 12px;font-size:12px;color:#8a867f}
 .fx[data-s=popup] .fx-grid>.fx-opt[aria-pressed=true]{outline:2px solid #1c1b19;outline-offset:2px;box-shadow:none;background:#fff;color:#1c1b19}
@@ -1083,7 +1085,7 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 /* 날짜, 시간 고르는 화면 */
 .fx .fx-days{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:6px;overflow:visible;padding:2px 0 6px;scroll-snap-type:none}
 .fx .fx-days .fx-opt.fx-day{min-width:0;min-height:76px;padding:8px 0;justify-content:center}
-.fx .fx-tms{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.fx .fx-tms{grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px}
 .fx .fx-tms .fx-opt.fx-tm{min-height:86px;gap:4px;justify-content:center}
 .fx .fx-tm .fi{--fiz:30px}
 .fx .fx-date{margin-bottom:12px}
