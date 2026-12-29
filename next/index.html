@@ -1404,7 +1404,7 @@ const chk=()=>{if(/^#(terms|privacy)$/.test(location.hash))open(location.hash.sl
 
 <script id="engine">
 window.FS=(()=>{
-const SK={y2k:{n:'Y2K',e:'💿'},game:{n:'게임',e:'🎮'},stadium:{n:'경기장',e:'⚾'},lux:{n:'로열',e:'✉️'},isle:{n:'섬',e:'🌴'},popup:{n:'팝업스토어',e:'🛍️'},cinema:{n:'영화관',e:'🎬'},resort:{n:'여행',e:'✈️'},island:{n:'픽셀 섬',e:'🏝️'},snow:{n:'눈 오는 날',e:'⛄'},ascii:{n:'블랙 아스키',e:'>_'},maltang:{n:'말랑 캐릭터',e:'🐰'},xmas:{n:'크리스마스',e:'🎄',old:1},date:{n:'데이트 신청 카드',e:'💌',old:1},vn:{n:'핑크 게임기',e:'🎮',old:1}};
+const SK={isle:{n:'섬',e:'🌴'},popup:{n:'팝업스토어',e:'🛍️'},cinema:{n:'영화관',e:'🎬'},stadium:{n:'경기장',e:'⚾'},lux:{n:'로열',e:'✉️'},y2k:{n:'Y2K',e:'💿'},game:{n:'게임',e:'🎮'},resort:{n:'여행',e:'✈️'},island:{n:'픽셀 섬',e:'🏝️'},snow:{n:'눈 오는 날',e:'⛄'},ascii:{n:'블랙 아스키',e:'>_'},maltang:{n:'말랑 캐릭터',e:'🐰'},xmas:{n:'크리스마스',e:'🎄',old:1},date:{n:'데이트 신청 카드',e:'💌',old:1},vn:{n:'핑크 게임기',e:'🎮',old:1}};
 function h(t,p,...k){const e=document.createElement(t);for(const[a,v]of Object.entries(p||{})){if(v==null||v===false)continue;if(a==='class')e.className=v;else if(a.slice(0,2)==='on')e.addEventListener(a.slice(2),v);else e.setAttribute(a,v===true?'':v)}for(const c of k.flat(9)){if(c==null||c===false||c==='')continue;e.append(c instanceof Node?c:String(c))}return e}
 const SIL=c=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="${c}"/><circle cx="100" cy="84" r="38" fill="#fff" opacity=".75"/><path d="M34 200c4-46 32-68 66-68s62 22 66 68z" fill="#fff" opacity=".75"/></svg>`);
 const PH=[SIL('#f3a3bd'),SIL('#a3c3f3'),SIL('#b5dfa2')];
