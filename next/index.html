@@ -730,16 +730,16 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 @keyframes mo-in-stadium{0%{opacity:0;transform:translateY(-60%) rotate(9deg)}55%{opacity:1;transform:translateY(4%) rotate(-5deg)}76%{transform:translateY(-1%) rotate(3deg)}100%{opacity:1;transform:none}}
 @keyframes mo-pk-stadium{0%,100%{transform:none}18%{transform:rotate(-11deg)}42%{transform:rotate(8deg)}66%{transform:rotate(-5deg)}84%{transform:rotate(2deg)}}
 @keyframes mo-crowd{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
-.mo-board{position:absolute;left:24.5%;top:19.4%;width:50.2%;height:11.6%;container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqh;text-align:center;white-space:nowrap;font-family:Pretendard,sans-serif}
+.mo-board{position:absolute;left:0;top:0;width:450px;height:180px;transform-origin:0 0;transform:scale(var(--ak,1)) matrix3d(0.849951,-0.146017,0,-0.000212,-0.088251,0.857097,0,-0.000196,0,0,1,0,206.6,321.4,0,1);container-type:size;box-sizing:border-box;padding:0 5%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqh;text-align:center;white-space:nowrap;overflow:hidden;font-family:Pretendard,sans-serif;backface-visibility:hidden}
 .mo-board.flick{animation:mo-flick .8s steps(1) both}
 @keyframes mo-flick{0%{opacity:0}12%{opacity:1}18%{opacity:.25}28%{opacity:1}34%{opacity:.5}44%,100%{opacity:1}}
-.mo-board b{font-weight:900;font-size:min(30cqh,12cqw);line-height:1;color:#fff;letter-spacing:-.05em;text-shadow:0 0 12px rgba(255,255,255,.55)}
-.mo-board em{font:400 min(44cqh,22cqw)/1 Anton,Pretendard,sans-serif;font-style:normal;color:#ffc93d;letter-spacing:.01em;text-shadow:0 0 16px rgba(255,190,60,.65)}
+.mo-board b{font-weight:900;font-size:min(30cqh,12cqw,calc(96cqw/var(--n,6)));line-height:1;color:#fff;letter-spacing:-.05em;text-shadow:0 0 12px rgba(255,255,255,.55)}
+.mo-board em{font:400 min(46cqh,22cqw,calc(180cqw/var(--n,5)))/1 Anton,Pretendard,sans-serif;font-style:normal;color:#ffc93d;letter-spacing:.01em;text-shadow:0 0 16px rgba(255,190,60,.65)}
 .mo-fl{position:absolute;left:var(--x);top:var(--y);width:.7%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 10px 4px rgba(255,255,255,.85);opacity:0;animation:mo-flash var(--t) linear var(--d) infinite}
 @keyframes mo-flash{0%,90%,100%{opacity:0;transform:scale(.4)}92%{opacity:1;transform:scale(1.2)}95%{opacity:.4}}
 .mo.fest .mo-ob[data-k^=fw] .mo-idl{animation-duration:1.5s}
 .mo-jn{position:absolute;inset:0;container-type:inline-size;pointer-events:none}
-.mo-jn b{position:absolute;left:50%;top:27%;transform:translateX(-50%);font:400 11cqw/1 Anton,Pretendard,sans-serif;color:#c8202a;letter-spacing:.06em;white-space:nowrap}
+.mo-jn b{position:absolute;left:50%;top:27%;transform:translateX(-50%);font:400 min(11cqw,calc(88cqw/var(--n,6)))/1 Anton,Pretendard,sans-serif;color:#c8202a;letter-spacing:.06em;white-space:nowrap}
 .mo-jn em{position:absolute;left:50%;top:37%;transform:translateX(-50%);font:400 34cqw/1 Anton,Pretendard,sans-serif;font-style:normal;color:#c8202a}
 .fx[data-s=stadium]{--ink:#fff;--mut:#ffc93d;--tf:900 27px/1.2 Pretendard,sans-serif;--tsh:0 2px 14px rgba(0,0,0,.6);--prg:#ffffff30;--b1:#ffc93d;--b1f:#121212;--bf:900 18px/1 Pretendard,sans-serif;--brad:0;--b2:rgba(255,255,255,.16);--b2f:#fff;--op:rgba(255,255,255,.08);--opb:1.5px solid rgba(255,255,255,.2);--orad:10px;--opf:#fff;--ops:#ffc93d;--opsf:#121212;--opsb:#ffc93d;--in:#fff;--inf:#121212;--inph:#7a7f90;--irad:10px;--dk:#fff}
 .fx[data-s=stadium] .fx-s{font-weight:800}
@@ -1568,11 +1568,11 @@ const MO={
    mid:{star:PP([0,12,0,20,18,-10],[0,26,.5,-14,22,-10]),capsule:PP([1,-12,1,-16,22,10],[1,-26,.5,14,24,10])},
    inv:{star:PP([1,-14,0,20,20,8],[1,-26,0,24,20,8]),capsule:PP([0,14,1,-16,22,-8],[0,26,1,-26,24,-8])}}},
  stadium:{art:[864,1536,'stadium'],bg:()=>`<img class="mo-art-i" src="${IM('stadium_bg')}" alt=""><div class="mo-board"></div>${Array.from({length:18},()=>`<i class="mo-fl" style="--x:${rnd(4,95).toFixed(1)}%;--y:${rnd(33,62).toFixed(1)}%;--t:${rnd(2.4,5.5).toFixed(2)}s;--d:${-rnd(0,5).toFixed(2)}s"></i>`).join('')}`,spark:['#ffc93d','#ffffff','#ff5a4a'],conf:['#ffc93d','#ffffff','#ff5a4a','#4f8dff'],
-  obj:{jersey:{src:'stadium_jersey',idle:'sway',o:'50% 1%',dur:3.6,tilt:4.5,inner:c=>`<div class="mo-jn"><b>${esc2(c.en.toUpperCase())}</b><em>${esc2(c.num)}</em></div>`},fw1:{src:'fw_gold',idle:'burst',dur:3.6,del:0,z:1,enter:'mo-fade'},fw2:{src:'fw_red',idle:'burst',dur:3.6,del:-1.2,z:1,enter:'mo-fade'},fw3:{src:'fw_blue',idle:'burst',dur:3.6,del:-2.4,z:1,enter:'mo-fade'}},
+  obj:{jersey:{src:'stadium_jersey',idle:'sway',o:'50% 1%',dur:3.6,tilt:4.5,inner:c=>`<div class="mo-jn"><b style="--n:${[...c.en].length}">${esc2(c.en.toUpperCase())}</b><em>${esc2(c.num)}</em></div>`},fw1:{src:'fw_gold',idle:'burst',dur:3.6,del:0,z:1,enter:'mo-fade'},fw2:{src:'fw_red',idle:'burst',dur:3.6,del:-1.2,z:1,enter:'mo-fade'},fw3:{src:'fw_blue',idle:'burst',dur:3.6,del:-2.4,z:1,enter:'mo-fade'}},
   pos:{intro:{jersey:PP([.5,0,.5,4,48,0],[0,26,1,-28,40,0]),fw1:PP([0,12,0,9,26,0],[0,22,0,24,32,0]),fw2:PP([1,-12,0,11,24,0],[1,-22,0,22,30,0]),fw3:PP([.5,0,0,5,18,0],[1,-14,.5,4,24,0])},
    mid:{fw1:PP([0,12,0,9,26,0],[0,22,0,24,32,0]),fw2:PP([1,-12,0,11,24,0],[1,-22,0,22,30,0]),fw3:PP([.5,0,0,5,18,0],[1,-14,.5,4,24,0])},
    inv:{fw1:PP([0,12,0,9,26,0],[0,22,0,24,32,0]),fw2:PP([1,-12,0,11,24,0],[1,-22,0,22,30,0]),fw3:PP([.5,0,0,5,18,0],[1,-14,.5,4,24,0])}},
-  board:(c,k)=>k==='intro'?`<b>${esc2(c.title)}</b><em>${esc2(c.md||'TODAY')}</em>`:k==='inv'?`<b>입장권 발급</b><em>${esc2(c.md||'TODAY')}</em>`:`<em>${esc2(c.en.toUpperCase())}</em>`,
+  board:(c,k)=>{const B=t=>`<b style="--n:${[...t].length}">${esc2(t)}</b>`,E=t=>`<em style="--n:${[...t].length}">${esc2(t)}</em>`,d=c.md||'TODAY';return k==='intro'?B(c.title)+E(d):k==='inv'?B('입장권 발급')+E(d):E(c.en.toUpperCase())},
   fest:sc=>{sc.classList.add('fest');setTimeout(()=>sc.classList.remove('fest'),6000)}},
  lux:{bg:()=>`<div class="mo-fill mo-velvet" style="background-image:url(${IM('royal_silk')})"></div>`,spark:[],
   obj:{flowers:{src:'royal_flowers',idle:'sway',o:'50% 100%',dur:6.5,tilt:1.4},ribbon:{src:'royal_ribbon',idle:'sway',o:'15% 10%',dur:7.5,tilt:2.2}},
@@ -1594,7 +1594,7 @@ const esc2=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;'
 function moVars(o){const d=o.dur||6,sd=o.sdur||8;return`--idle:${o.idle?'mo-'+o.idle:'none'};--sp:${o.sp?'mo-'+o.sp:'none'};--dur:${d};--sdur:${sd};--del:${o.del!=null?o.del:-rnd(0,d).toFixed(2)};--sdel:${-rnd(0,sd).toFixed(2)};--amp:${o.amp||4};--tilt:${o.tilt||2};--o:${o.o||'50% 50%'};${o.so?`--so:${o.so};`:''}--spez:${o.spez||'linear'};--z:${o.z||2};${o.enter?`--enter:${o.enter};`:''}`}
 function poke(ent,force){if(!ent||ent.classList.contains('in'))return;if(ent.classList.contains('pk')){if(!force)return;ent.classList.remove('pk');void ent.offsetWidth}ent.classList.add('pk')}
 function sparks(host,x,y,cs,n,spread){if(!cs||!cs.length||RM())return;for(let k=0;k<n;k++){const a=rnd(0,Math.PI*2),r=rnd(spread*.5,spread);const e=h('i',{class:'mo-spk',style:`--x:${x}px;--y:${y}px;--s:${rnd(9,20).toFixed(0)}px;--c:${cs[k%cs.length]};--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px;animation-delay:${rnd(0,.12).toFixed(2)}s`});host.append(e);setTimeout(()=>e.remove(),1400)}}
-function moLayout(sc){const cf=MO[sc.dataset.s];if(!cf||!cf.art)return;const a=sc.querySelector('.mo-bg:not(.out) .mo-art');if(!a)return;const W=sc.clientWidth,H=sc.clientHeight;if(!W||!H)return;const[iw,ih,mode]=cf.art,s=Math.max(W/iw,H/ih),aw=iw*s,ah=ih*s;let top=(H-ah)/2;if(mode==='stadium')top=Math.min(0,Math.max(H-ah,H*(W>=H?.3:.25)-.252*ah));a.style.cssText=`width:${aw.toFixed(1)}px;height:${ah.toFixed(1)}px;left:${((W-aw)/2).toFixed(1)}px;top:${top.toFixed(1)}px`}
+function moLayout(sc){const cf=MO[sc.dataset.s];if(!cf||!cf.art)return;const a=sc.querySelector('.mo-bg:not(.out) .mo-art');if(!a)return;const W=sc.clientWidth,H=sc.clientHeight;if(!W||!H)return;const[iw,ih,mode]=cf.art,s=Math.max(W/iw,H/ih),aw=iw*s,ah=ih*s;let top=(H-ah)/2;if(mode==='stadium')top=Math.min(0,Math.max(H-ah,H*(W>=H?.3:.25)-.252*ah));a.style.cssText=`width:${aw.toFixed(1)}px;height:${ah.toFixed(1)}px;left:${((W-aw)/2).toFixed(1)}px;top:${top.toFixed(1)}px;--ak:${(aw/iw).toFixed(5)}`}
 function moScene(root,sk,kind,ctx){
  let sc=root.querySelector(':scope>.mo');if(sc&&sc.dataset.s!==sk){sc.remove();sc=null}
  const cf=MO[sk];if(!cf){if(sc)sc.remove();return null}
